@@ -1,0 +1,10 @@
+.book_state.md
+_book/
+_build/
+.mdpress/
+.mdpress-cache/
+*.epub
+*.pdf
+__pycache__/
+*.py[cod]
+.DS_Store

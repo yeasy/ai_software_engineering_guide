@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轻邮 · 查快递</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#122846;--muted:#4b6077;
+ --tint:#f2f6fb;--line:#c8d4e4;--link:#1856bd;--action:#1254c6}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#102039;--ink:#f4f6ff;--muted:#b9c8de;--tint:#192e4b;
+ --line:#4d6380;--link:#96c2ff}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+button,input,select{font:inherit;color:inherit;background:var(--paper);
+ border:1px solid var(--line);padding:8px 14px;border-radius:9px}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid #da7511;outline-offset:3px}
+header,main{width:min(880px,89%);margin:auto}
+header,nav,form,section,article,footer{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;min-height:76px}
+strong{font-size:24px;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+nav,small,p,footer{color:var(--muted)}
+nav{font-size:14px;gap:8px}
+select{padding:6px}
+main{display:flex;flex-direction:column;padding:0 0 calc(var(--bar,64px) + 24px)}
+body.bug main{padding-bottom:24px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,5vw,46px);letter-spacing:.04em}
+h2{font-size:19px}
+#hero{display:none;overflow:hidden;position:relative;background:#113f96;
+ padding:40px;color:white;border-radius:20px}
+#hero svg{position:absolute;right:-10px;bottom:0;width:48%}
+#hero b{font-size:30px}
+#hero p{color:#d5e7ff;margin-top:12px}
+.a #hero{display:block}
+.a section{order:0}
+section{order:2;align-items:stretch;margin:30px 0;gap:16px}
+article{flex:1;padding:22px;background:var(--tint);border-radius:14px}
+article b{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+article p{font-size:14px;margin-top:4px}
+#search{order:1;padding:clamp(24px,6vw,68px) 0 18px}
+.a #search{padding-top:0}
+label{display:block;font-weight:600;margin:24px 0 8px}
+input{flex:1;min-width:0;padding:14px;background:var(--tint)}
+button{background:var(--action);color:white;border:0;min-height:54px;
+ padding-inline:40px;font-weight:600}
+small{display:block;margin-top:10px;font-size:14px}
+#result{order:1;border-block:1px solid var(--line);padding:20px 0}
+#result p{margin:10px 0}
+#retry{order:3;min-height:60px;color:var(--link);background:var(--paper);
+ border:1px solid var(--link)}
+footer{position:fixed;inset:auto 0 0;justify-content:center;min-height:44px;
+ background:var(--tint);border-top:1px solid var(--line);font-size:14px}
+footer button,dialog button{min-height:42px;background:none;
+ color:var(--link);font-size:15px;padding:0 10px}
+dialog{max-width:min(90%,440px);background:var(--paper);color:var(--ink);
+ border:1px solid var(--line);border-radius:16px;padding:24px}
+dialog::backdrop{background:#06193488}
+@media(max-width:650px){
+ header{min-height:70px}
+ section,form{flex-direction:column;align-items:stretch}
+ section{gap:12px;margin:24px 0}
+ article{padding:22px 18px;gap:16px;min-height:114px}
+ #hero{padding:24px;height:302px}
+ #hero b{font-size:22px}
+ #hero svg{width:90%}
+ strong{font-size:20px}
+ nav{font-size:13px}
+ #search{padding-top:16px}
+ input{width:100%}
+ #result{min-height:175px}
+}
+</style>
+<header>
+<strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+<rect width="32" height="32" fill="#1254c6" rx="10"/>
+<path d="M5 13 27 6 17 26 14 17 22 11 12 15Z" fill="white"/>
+</svg>轻邮</strong>
+<nav aria-label="练习设置">
+<select id="version" aria-label="首页布局">
+<option value="b">乙版</option><option value="a">甲版</option></select>
+<select id="spacing" aria-label="底部留白">
+<option value="ok">已修复</option><option value="bug">有遮挡</option></select>
+</nav>
+</header>
+<main>
+<div id="hero">
+<b>每一次出发，都值得期待</b><p>轻邮把每一站的消息带给你。</p>
+<svg viewBox="0 0 360 165" aria-hidden="true">
+<circle cx="225" cy="140" r="127" fill="#1e59c7"/>
+<path d="M5 166 Q150 -20 187 89 T95 117 Q88 70 238 69" stroke="#98cbff"
+ fill="none" stroke-width="3" stroke-dasharray="6 6"/>
+<path fill="#fff" d="M178 56 321 20 249 127 238 81 285 45 223 70Z"/>
+<path fill="#89bfff" d="M223 70 231 106 238 81 285 45Z"/>
+</svg>
+</div>
+<section aria-label="三项服务">
+<article><b>01</b><div><h2>上门取件</h2><p>按约定时间取件</p></div></article>
+<article><b>02</b><div><h2>途中跟踪</h2><p>查看沿途转运记录</p></div></article>
+<article><b>03</b><div><h2>网点自提</h2><p>凭取件码领取快件</p></div></article>
+</section>
+<div id="search">
+<h1>查快递</h1>
+<label for="number">快递单号</label>
+<form><input id="number" placeholder="例如 QY001" required autocomplete="off">
+<button>查询</button></form>
+<small>单号见寄件回执或发货通知。</small>
+</div>
+<div id="result" role="status" hidden></div>
+<button id="retry" hidden>重新查询</button>
+</main>
+<footer><button id="help">查件帮助</button>仅供练习 · 数据保存在本页</footer>
+<dialog><h2>查件帮助</h2><p>输入 QY001 查看网点，QY002 模拟服务中断，
+QY003 模拟查无记录。连续查询时第一笔可能更晚返回。</p>
+<button id="close">关闭</button></dialog>
+<script>
+const get = id => document.getElementById(id);
+const version = get('version'), spacing = get('spacing'), field = get('number');
+const result = get('result'), retry = get('retry');
+const params = new URLSearchParams(location.search);
+version.value = params.has('a') ? 'a' : 'b';
+spacing.value = params.has('bug') ? 'bug' : 'ok';
+function layout() {
+  document.body.className = version.value + ' ' + spacing.value;
+}
+version.onchange = spacing.onchange = layout;
+layout();
+const footer = document.querySelector('footer');
+new ResizeObserver(() => document.body.style.setProperty(
+  '--bar', footer.offsetHeight + 'px')).observe(footer);
+const dialog = document.querySelector('dialog');
+get('help').onclick = () => dialog.showModal();
+get('close').onclick = () => dialog.close();
+let serial = 0;
+field.oninput = () => {
+  serial++;
+  result.hidden = retry.hidden = true;
+  field.setCustomValidity('');
+};
+retry.onclick = () => {
+  field.focus();
+  field.select();
+  field.scrollIntoView({block:'center'});
+};
+document.querySelector('form').onsubmit = e => {
+  e.preventDefault();
+  const key = field.value.trim().toUpperCase();
+  if (!key) {
+    field.setCustomValidity('请填写快递单号');
+    field.reportValidity();
+    return;
+  }
+  const ticket = ++serial;
+  result.hidden = false;
+  retry.hidden = true;
+  result.textContent = '正在查询 ' + key + '…';
+  setTimeout(() => {
+    if (ticket !== serial) return;
+    const status = {
+      QY001:['快件已到达滨江新区科创园东区第二综合服务中心',
+        '今天 09:35 · 科创路 18 号东门。请凭取件码领取。'],
+      QY002:['查询服务暂不可用','请稍后再试，单号已保留。']
+    };
+    const [title, info] = Object.hasOwn(status,key) ? status[key] :
+      ['暂时查不到相符记录','请核对单号，或稍后再试。'];
+    const heading = document.createElement('h2');
+    const details = document.createElement('p');
+    heading.textContent = title;
+    details.textContent = info;
+    result.replaceChildren(key, heading, details);
+    retry.hidden = false;
+  }, key === 'QY001' ? 900 : 160);
+};
+</script>
+</html>
