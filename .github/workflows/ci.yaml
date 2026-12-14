@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      latest_mdpress_canary:
+        description: Test the latest stable mdPress release without publishing
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  build:
+    name: Test, build, and verify editions
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Install locked Node dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: npm ci
+
+      - name: Run project tests
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 check_project_rules.py && python3 check_emphasis.py
+
+      - name: Install Chromium
+        id: setupchrome
+        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2.2.0
+        with:
+          chrome-version: stable
+
+      - name: Install CJK fonts and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra poppler-utils
+
+      - name: Install mdPress for this CI build
+        env:
+          MDPRESS_CHANNEL: ${{ inputs.latest_mdpress_canary && 'latest' || 'locked' }}
+        run: bash tools/install-mdpress-ci.sh "$MDPRESS_CHANNEL"
+
+      - name: Install Pandoc 3.5 with checksum verification
+        env:
+          PANDOC_VERSION: "3.5"
+          PANDOC_SHA256: "4f41d817d262ef3d17953a3e6e0fefddb971aa4f2f121544a9a86db449d945e1"
+        run: |
+          package="$RUNNER_TEMP/pandoc-${PANDOC_VERSION}-1-amd64.deb"
+          curl -fsSL --retry 3 \
+            "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb" \
+            -o "$package"
+          echo "${PANDOC_SHA256}  $package" | sha256sum -c -
+          sudo dpkg -i "$package"
+          pandoc --version | head -1
+
+      - name: Build PDF and HTML editions
+        run: |
+          mkdir -p dist "$RUNNER_TEMP/mmsvg"
+          python3 tools/build_pdf.py \
+            --mdpress "$RUNNER_TEMP/mdpress-bin/mdpress" \
+            --output dist/ai_software_engineering_guide.pdf \
+            --log-dir dist/build-logs \
+            --attempts 2 \
+            --timeout 600
+          if ! timeout --signal=TERM 8m env PATH="$GITHUB_WORKSPACE/node_modules/.bin:$PATH" \
+            python3 tools/render_mermaid.py --book-dir . --svg-out "$RUNNER_TEMP/mmsvg" --strict; then
+            echo "::error::Mermaid rendering failed — refusing to publish an edition with raw diagram source."
+            exit 1
+          fi
+          title=$(python3 -c 'import json; print(json.load(open("book.json", encoding="utf-8"))["title"])')
+          python3 tools/build_html_reader.py \
+            --book-dir . \
+            --title "$title" \
+            --svg-dir "$RUNNER_TEMP/mmsvg" \
+            --out dist/ai_software_engineering_guide.html
+
+      - name: Upload PDF build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ai-software-engineering-guide-ci-build-logs
+          path: dist/build-logs/
+          if-no-files-found: warn
+
+      - name: Verify build artifact identity and checksums
+        run: |
+          title=$(python3 -c 'import json; print(json.load(open("book.json", encoding="utf-8"))["title"])')
+          python3 tools/verify_artifacts.py \
+            --title "$title" \
+            --pdf dist/ai_software_engineering_guide.pdf \
+            --html dist/ai_software_engineering_guide.html \
+            --checksums dist/SHA256SUMS
+          (cd dist && sha256sum -c SHA256SUMS)
+
+      - name: Upload verified CI editions
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ai-software-engineering-guide-ci-editions${{ inputs.latest_mdpress_canary && '-canary' || '' }}
+          path: |
+            dist/ai_software_engineering_guide.pdf
+            dist/ai_software_engineering_guide.html
+            dist/SHA256SUMS
+          if-no-files-found: error
