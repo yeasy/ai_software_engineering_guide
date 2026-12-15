@@ -8,7 +8,7 @@
   - [1.1 交付瓶颈的转移](01_intro/1.1_bottleneck.md)
   - [1.2 缩短交付周期](01_intro/1.2_cycle_time.md)
   - [1.3 工程师还要做什么](01_intro/1.3_roles.md)
-  - [1.4 理解不能交给智能体](01_intro/1.4_team.md)
+  - [1.4 代码由 AI 生成，人仍须读懂](01_intro/1.4_team.md)
   - [本章小结](01_intro/summary.md)
 
 - [第二章：零成本代码下的工程经济学](02_economics/README.md)
