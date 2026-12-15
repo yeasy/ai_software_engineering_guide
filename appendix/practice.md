@@ -9,7 +9,7 @@ Python 练习需要 Python 3.10 及以上版本（标准库自带 SQLite）。�
 在仓库根目录启动 [mdPress](https://github.com/yeasy/mdpress) 可本地预览全书或重新构建离线 HTML：
 
 ```bash
-mdpress build --format html --output _book/index.html
+mdpress-cli build --format html --output _book/index.html
 ```
 
 分发离线阅读包时，如需同步运行练习，请一并保留 `examples/` 目录。

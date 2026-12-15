@@ -1,4 +1,4 @@
-"""第 14、16、17 章的离线练习。全部输入为虚构数据，不连接真实服务。"""
+"""第 10、11、12 章的离线练习。全部输入为虚构数据，不连接真实服务。"""
 
 import json
 import shutil
@@ -41,7 +41,7 @@ def reminders():
         if status != template:
             raise RuntimeError("无法核实原操作，暂停发送")
     assert accepted == {"预约甲": template}
-    print("第14章  拦下三项越权或失效操作。应答丢失后查到一次受理，未重发。")
+    print("第11章  拦下三项越权或失效操作。应答丢失后查到一次受理，未重发。")
 
 
 def restore(root):
@@ -85,7 +85,7 @@ def restore(root):
     assert result["东"]["name"] == "东门定稿"
     assert (live / result["东"]["version"]).read_bytes() == b"east:2"
     assert result["西"]["name"] == "西门签字版"
-    print("第16章  独立副本可读写。只恢复东门旧名，保留新版图纸和西门新名。")
+    print("第10章  独立副本可读写。只恢复东门旧名，保留新版图纸和西门新名。")
 
 
 def import_rows(db, book, batch, rows, stop_after=None):
@@ -203,7 +203,7 @@ def address_book(root):
         undo(db, "甲", "A")
         assert names(db, "甲") == [("林青", "101"), ("林青", "204")]
         assert names(db, "乙") == [("沈安", "501"), ("沈安", "503")]
-        print("第17章  中断重试后共三人。撤销后保留林青 101 和 204，周禾未被重加。")
+        print("第12章  中断重试后共三人。撤销后保留林青 101 和 204，周禾未被重加。")
 
 
 def main():

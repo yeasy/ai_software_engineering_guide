@@ -9,7 +9,7 @@ Run the commands below from the `en/` directory. The scripts require Python 3.10
 Use [mdPress](https://github.com/yeasy/mdpress) to preview the book locally or build an offline HTML edition.
 
 ```bash
-mdpress build --format html --output _book/index.html
+mdpress-cli build --format html --output _book/index.html
 ```
 
 Include the `examples/` directory with the offline edition so readers can run the exercises.
