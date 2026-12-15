@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 
@@ -68,12 +71,14 @@ def build_once(
     log_path: Path,
     timeout: float,
     terminate_grace: float,
+    directory: Path,
 ) -> tuple[bool, str]:
     output.unlink(missing_ok=True)
     with log_path.open("w", encoding="utf-8") as log:
         try:
             process = subprocess.Popen(
                 command,
+                cwd=directory,
                 stdout=log,
                 stderr=subprocess.STDOUT,
                 text=True,
@@ -117,8 +122,32 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+@contextmanager
+def single_edition():
+    """Yield a directory that holds only the edition in the current one.
+
+    With LANGS.md beside it, mdPress builds every language at once and puts
+    the PDFs in a folder. Each published PDF is one language at a fixed path.
+    """
+
+    source = Path.cwd()
+    if not (source / "LANGS.md").is_file():
+        yield source
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "book"
+        shutil.copytree(source, copy, ignore=shutil.ignore_patterns(
+            "LANGS.md", "en", "_book", "dist", "node_modules", ".git", ".mdpress*"))
+        yield copy
+
+
 def main() -> int:
     args = parse_args()
+    with single_edition() as directory:
+        return build(args, directory)
+
+
+def build(args: argparse.Namespace, directory: Path) -> int:
     output = args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     log_dir = (args.log_dir or output.parent / "build-logs").resolve()
@@ -134,6 +163,7 @@ def main() -> int:
             log_path,
             args.timeout,
             args.terminate_grace,
+            directory,
         )
         if succeeded:
             print(f"PDF build succeeded on attempt {attempt}: {output}")

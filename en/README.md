@@ -4,7 +4,7 @@
 
 When AI writes the code, what work remains for software engineers? This book explains how to specify what an agent should build, verify its work independently, choose a model, and release software safely.
 
-**[Read online](https://baohua.ai/books/ai_software_engineering_guide/en/index.html)** · [Contents](https://github.com/yeasy/ai_software_engineering_guide/blob/main/en/SUMMARY.md) · [Chinese edition](https://baohua.ai/books/ai_software_engineering_guide/) · [Download PDF](https://github.com/yeasy/ai_software_engineering_guide/releases/latest/download/ai_software_engineering_guide-en.pdf)
+**[Read online](https://baohua.ai/books/ai_software_engineering_guide/en/)** · [Contents](https://github.com/yeasy/ai_software_engineering_guide/blob/main/en/SUMMARY.md) · [Chinese edition](https://baohua.ai/books/ai_software_engineering_guide/) · [Download PDF](https://github.com/yeasy/ai_software_engineering_guide/releases/latest/download/ai_software_engineering_guide-en.pdf)
 
 <img src="cover.jpg" width="210" alt="Cover of Software Engineering in the Age of AI">
 
