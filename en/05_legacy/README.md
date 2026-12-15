@@ -1,6 +1,6 @@
 # Chapter 5. Introducing Coding Agents into Legacy Systems
 
-A company had run its ordering and billing system as a monolith for six years. Impressed by how quickly a coding agent refactored a demo project, an engineer asked it to clean up the 2,400-line `OrderBillingProcessor` and fix an occasional discrepancy in discounts. Fifteen minutes later, the agent proposed a clean division of the code into modules. All 20 unit tests passed. Two hours after deployment, the nightly reconciliation job failed on all 1,200 enterprise orders. The agent had removed an undocumented side effect of rounding and “corrected” the unusual spelling of an error code.
+A company had run its ordering and billing system as a monolith for six years. Impressed by how quickly a coding agent refactored a demo project, an engineer asked it to clean up the 2,400-line `OrderBillingProcessor` and fix an occasional discrepancy in discounts. Fifteen minutes later, the agent proposed a clean division of the code into modules. All 20 unit tests passed. Two hours after deployment, the nightly reconciliation job failed on all 1,200 enterprise orders. The agent had removed an undocumented side effect of rounding and “cleaned up” an awkwardly formatted error code.
 
 A demo on a new project is easy to get right. Most engineering work involves older systems with incomplete documentation, gaps in test coverage, and years of accumulated dependencies.
 

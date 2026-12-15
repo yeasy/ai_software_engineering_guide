@@ -9,7 +9,7 @@
 | 理解债 | comprehension debt | 代码库增长速度超过团队真正理解速度所积累的隐性欠账，常在排障和二次改动时爆发。 | [1.4 节](../01_intro/1.4_team.md) |
 | Vibe Coding | vibe coding | 只凭自然语言提示和运行表象反复让 AI 修改、不细读代码实现也不承担长期维护责任的探索式写法。 | [2.1 节](../02_economics/2.1_two_quadrants.md) |
 | AI Slop | AI slop | 智能体为快速通过眼前测试而生成的臃肿、复制粘贴、局部特判堆叠、长期加速代码库腐化的低质代码。 | [2.3 节](../02_economics/2.3_entropy.md) |
-| 单一真相来源 | single source of truth | 每条关键业务规则或权威数据只在系统一处维护，其余模块统一引用，避免多处副本漂移。 | [2.4 节](../02_economics/2.4_abstraction.md) |
+| 单一事实来源 | single source of truth | 每条关键业务规则或权威数据只在系统一处维护，其余模块统一引用，避免多处副本漂移。 | [2.4 节](../02_economics/2.4_abstraction.md) |
 | 架构决策记录 | architecture decision record (ADR) | 记录某项关键架构决定的背景、最终选择、放弃方案、后果与复查条件的短文档。 | [3.2 节](../03_intent/3.2_design_adr.md) |
 | 规格驱动开发 | spec-driven development (SDD) | 先以可检验的行为规格与验收用例界定预期，再由规格推导实施计划、代码实现与测试的开发方式。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
 | 业务不变式 | business invariant | 无论操作顺序或实现方式如何变化，业务上必须始终成立的硬性条件。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
@@ -35,7 +35,7 @@
 | 视觉回归测试 | visual regression testing | 在固定视口、字体、数据与滚动状态下对比页面新图与基准图，捕捉意外布局与样式退化的测试。 | [7.4 节](../07_verification/7.4_ui_acceptance.md) |
 | 合并队列 | merge queue | 在高频并行提交场景下，对每个待合入 PR 基于最新主干构造候选合并提交并跑完集成检查后再放行的机制。 | [8.4 节](../08_multi_agent/8.4_merge_queue.md) |
 | 留出集 | holdout set | 严格不参与提示词、技能或规则调优的独立评测题集合，用于检验改进是否真正泛化。 | [9.2 节](../09_evals/9.2_dataset.md) |
-| 模型评分 | LLM-as-a-Judge | 使用大模型按评分细则自动评判开放式任务产出的方法，必须定期以人工标注校准偏差。 | [9.3 节](../09_evals/9.3_grading_diagnosis.md) |
+| 模型裁判 | LLM-as-a-Judge | 使用大模型按评分细则自动评判开放式任务产出的方法，必须定期以人工标注校准偏差。 | [9.3 节](../09_evals/9.3_grading_diagnosis.md) |
 | pass@k 与 pass^k | pass@k / pass^k | 同题独立运行 $k$ 次，至少成功 1 次的概率（`pass@k`，衡量探索上限）与 $k$ 次全部成功的概率（`pass^k`，衡量生产可靠性）。 | [9.4 节](../09_evals/9.4_experiments.md) |
 | 消融试验 | ablation study | 冻结其他条件、每次只移除或增补一项说明、技能或工具，测量该组件真实净收益的对照方法。 | [9.4 节](../09_evals/9.4_experiments.md) |
 | 幂等性 | idempotency | 同一业务请求或恢复脚本因中断重试执行多次时，对外部系统产生的结果与执行一次完全相同的性质。 | [11.2 节](../11_autonomy/11.2_permissions.md) |
