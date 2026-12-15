@@ -1,0 +1,4 @@
+Readers download their loan history to check when they returned a book. Use the actual return date.
+The due date is a deadline. Never substitute it for the return date. Leave the field blank for a book still on loan.
+Librarians need to verify how staff handled the loan. Include internal notes only in authorized exports from the staff console.
+This decision applies to loan history. Reminders must tell readers when the book is due.

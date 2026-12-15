@@ -1,0 +1,66 @@
+## Companion Projects and Exercises
+
+The [`examples/` directory](https://github.com/yeasy/ai_software_engineering_guide/tree/main/en/examples) contains four Python scripts, three sample files for documenting a project and its decisions, and a browser exercise. All five exercises use synthetic data and run offline.
+
+Run the commands below from the `en/` directory. The scripts require Python 3.10 or later with the standard library’s SQLite module. They work in memory or in temporary directories that they remove on exit.
+
+### Building a Local Copy
+
+Use [mdPress](https://github.com/yeasy/mdpress) to preview the book locally or build an offline HTML edition.
+
+```bash
+mdpress build --format html --output _book/index.html
+```
+
+Include the `examples/` directory with the offline edition so readers can run the exercises.
+
+### Exercise 1. Instructions, Skills, and Isolation (Chapters 3, 4, 6, and 8)
+
+Review the decision records in [Chapter 3](../03_intent/README.md), the guidance on `AGENTS.md` and skills in [Chapter 4](../04_architecture/4.3_repo_knowledge.md), and the discussion of resources outside the workspace in [Chapter 8](../08_multi_agent/8.3_isolation.md). The sample files are `examples/AGENTS.md.example`, `examples/decision.txt`, and `examples/SKILL.md.example`.
+
+1. Start a new agent session. Give the agent only `examples/AGENTS.md.example` and `examples/decision.txt`. Ask which date the reader’s loan history should show. Can the agent follow the project instructions to the decision that settles the question?
+2. Run the script below. Two concurrent tasks write to the same path. Why do both pass their unit tests even though one overwrites the other’s output? See what changes when each task has its own working directory.
+
+```bash
+python3 examples/evidence.py
+```
+
+### Exercise 2. Out-of-Order Writes and Minimal Failing Cases (Chapters 2 and 7)
+
+[Chapter 2](../02_economics/2.4_abstraction.md) weighs duplication against a shared abstraction. [Chapter 7](../07_verification/7.2_independent_acceptance.md) examines out-of-order writes and shows how property-based testing can simplify a counterexample. Before running the script, predict which arrival orders will defeat each of two strategies. One always overwrites the saved draft. The other keeps only the first draft it receives.
+
+```bash
+python3 examples/verify.py
+```
+
+The script compares four ways to handle out-of-order writes. It then reduces a long sequence of shopping cart operations to three steps that reproduce a failure and checks the fix against 3,298 valid sequences. Finally, it compares how much work two export implementations require when a new requirement arrives or a field changes.
+
+### Exercise 3. Viewports, Scrolling, and Obscured Controls (Section 7.4)
+
+Open `examples/layout.html` to try the parcel tracking page from the [preface](../README.md) and [Section 7.4](../07_verification/7.4_ui_acceptance.md). At 390 × 844 pixels, compare what a reader sees before scrolling when the page leads with a promotion and when it leads with the tracking form. Select the version with the overlap, enter `QY001`, and scroll to the bottom of the results. The fixed help bar covers the lower 20 pixels of **Track again**. Switch to the corrected layout and compare.
+
+If you have Node.js, Playwright, and Chromium installed, run the following check. It compares a click at the center of the button with one two pixels above its lower edge.
+
+```bash
+node examples/check-layout.cjs
+```
+
+### Exercise 4. Scoring, Task Slices, and Model Upgrades (Chapter 9)
+
+[Chapter 9](../09_evals/README.md) distinguishes checking for a problem unprompted from recognizing it when asked. It also shows how to locate regressions by task slice, include rework in delivery costs, and identify instructions that a new model may no longer need.
+
+```bash
+python3 examples/eval.py
+```
+
+Which regression does the overall pass rate conceal? Hold the baseline fixed and compare the results as you remove old workarounds from the prompt one at a time.
+
+### Exercise 5. Safe Retries, Permission Checks, and Selective Undo (Chapters 10–12)
+
+The script combines selective recovery after a batch error in [Chapter 10](../10_operations/10.3_recovery.md), permission checks and idempotent retries in [Chapter 11](../11_autonomy/11.2_permissions.md), and the full contact import workflow in [Chapter 12](../12_organization/12.1_end_to_end.md).
+
+```bash
+python3 examples/recovery.py
+```
+
+Check that the sender blocks unapproved addresses and that retrying an interrupted import creates no duplicates. When you undo a batch, the script skips records that users have since edited, preserving their changes.

@@ -1,0 +1,9 @@
+# Chapter 3. Making Tacit Knowledge Verifiable
+
+An online store planned a storewide promotion offering 30 yuan off purchases of 200 yuan or more. The operations team wrote the requirements, and an engineer handed them to a coding agent. In the checkout code, the agent found a list of brands excluded from such discounts. The requirements said nothing about the list. Taking “storewide” literally, the agent deleted it.
+
+Everyone who had been with the company for years knew that the supply agreements for those brands prohibited storewide discounts. No one thought to mention it. The agent could read the code and the ticket. It had no access to procurement’s contracts or to the informal conversations in which colleagues settled the details.
+
+**Documents written for colleagues often assume knowledge that an agent does not share.**
+
+This chapter explains how to document scope, exceptions, and the reasons for them. It then shows how design documents and architecture decision records preserve the reasoning behind a design, and how specifications, business invariants, and plan reviews resolve ambiguities before coding begins. The final section covers how to maintain a single source of truth as requirements change.
