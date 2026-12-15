@@ -8,7 +8,7 @@
   - [1.1 交付瓶颈的转移](01_intro/1.1_bottleneck.md)
   - [1.2 缩短交付周期](01_intro/1.2_cycle_time.md)
   - [1.3 工程师还要做什么](01_intro/1.3_roles.md)
-  - [1.4 理解不能交给智能体](01_intro/1.4_team.md)
+  - [1.4 代码由 AI 生成，人仍须读懂](01_intro/1.4_team.md)
   - [本章小结](01_intro/summary.md)
 
 - [第二章：零成本代码下的工程经济学](02_economics/README.md)
@@ -21,7 +21,7 @@
 ## 第二部分：意图与架构
 
 - [第三章：把隐性知识写成可验证的意图](03_intent/README.md)
-  - [3.1 写给人的文档，智能体读不懂](03_intent/3.1_requirements.md)
+  - [3.1 写给人的文档，智能体读不透](03_intent/3.1_requirements.md)
   - [3.2 设计文档与架构决策记录](03_intent/3.2_design_adr.md)
   - [3.3 规格、业务不变式与先审计划](03_intent/3.3_spec_plan.md)
   - [3.4 需求变更与单一事实来源](03_intent/3.4_changes.md)

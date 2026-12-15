@@ -371,6 +371,28 @@ class WorkflowSecurityTests(unittest.TestCase):
                 self.assertIn("if-no-files-found: error", text)
                 self.assertNotIn("continue-on-error: true", text)
 
+    def test_builds_verify_and_transfer_both_pdf_editions(self):
+        for workflow in BUILD_WORKFLOWS:
+            with self.subTest(workflow=workflow.name):
+                text = workflow.read_text(encoding="utf-8")
+                build = job_block(text, "build")
+                tagged = workflow.name == "auto-release.yml"
+                chinese = "dist/ai_software_engineering_guide" + ("-zh.pdf" if tagged else ".pdf")
+                english = "dist/ai_software_engineering_guide-en.pdf"
+                self.assertIn("python3 tools/build_english_pdf.py", build)
+                self.assertIn("--output " + chinese, build)
+                self.assertIn("--output " + english, build)
+                self.assertIn("--pdf " + chinese, build)
+                self.assertIn("--english-pdf " + english, build)
+                transfer = build.partition("path: |")[2]
+                if tagged:
+                    self.assertIn("dist/ai_software_engineering_guide-*.pdf", transfer)
+                else:
+                    for pdf in (chinese, english):
+                        self.assertIn(pdf, transfer)
+                        if workflow.name == "preview-pdf.yml":
+                            self.assertIn(pdf, text.partition("gh release upload preview-pdf")[2])
+
     def test_release_has_formal_provenance_for_every_verified_artifact(self):
         release = (WORKFLOW_DIR / "auto-release.yml").read_text(encoding="utf-8")
         build = job_block(release, "build")

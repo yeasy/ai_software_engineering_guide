@@ -1,0 +1,42 @@
+## Glossary
+
+Entries follow the order in which the book introduces the concepts. The last column links to the first detailed discussion of each term.
+
+| Term | Definition | See |
+| --- | --- | --- |
+| coding agent | An AI system that can inspect a codebase, plan and implement changes, use tools, and run checks. This book often shortens the term to *agent*. | [Chapter 1](../01_intro/README.md) |
+| lead time / cycle time | Lead time runs from the request for a change until users can use it. Cycle time starts when work begins. Both include time spent waiting for review, integration, and release. | [1.2](../01_intro/1.2_cycle_time.md) |
+| comprehension debt | The gap that grows when a codebase expands faster than the team can understand it. The cost often surfaces during troubleshooting or subsequent changes. | [1.4](../01_intro/1.4_team.md) |
+| vibe coding | An exploratory way of building software by prompting a model and judging the results by how the program runs, with little attention to the code or its long-term maintenance. | [2.1](../02_economics/2.1_two_quadrants.md) |
+| AI slop | Generated code that passes the immediate tests at the expense of maintainability. Duplication, excessive complexity, and layers of special cases are common signs. | [2.3](../02_economics/2.3_entropy.md) |
+| single source of truth | The one place where a team maintains a business rule or authoritative value. All consumers refer to it so that copies cannot drift apart. | [2.4](../02_economics/2.4_abstraction.md) |
+| architecture decision record (ADR) | A short account of a design decision, its context, the alternatives rejected, the consequences, and the conditions for revisiting it. | [3.2](../03_intent/3.2_design_adr.md) |
+| spec-driven development (SDD) | A development method that starts with verifiable behavior and acceptance cases. The specification guides planning, implementation, and testing. | [3.3](../03_intent/3.3_spec_plan.md) |
+| business invariant | A business rule that must hold regardless of the implementation or the order of operations. | [3.3](../03_intent/3.3_spec_plan.md) |
+| context rot | A decline in reasoning accuracy and instruction following as irrelevant or outdated material fills the context window. | [4.1](../04_architecture/4.1_context_boundary.md) |
+| deep module | A module that hides substantial complexity and internal state behind a small interface. | [4.1](../04_architecture/4.1_context_boundary.md) |
+| AGENTS.md | A repository’s starting point for coding agents. It records conventions and verification commands that the code alone does not reveal. | [4.3](../04_architecture/4.3_repo_knowledge.md) |
+| agent skill | A task guide that an agent loads on demand. A skill typically starts with `SKILL.md` and may include scripts and reference material. | [4.3](../04_architecture/4.3_repo_knowledge.md) |
+| Hyrum’s Law | Given enough users of an interface, someone will come to depend on every observable behavior, including those the documentation leaves unspecified. | [5.1](../05_legacy/5.1_brownfield.md) |
+| characterization test | A test that captures what a system does today, quirks included, so that unintended changes become visible during maintenance. | [5.2](../05_legacy/5.2_archaeology.md) |
+| strangler fig pattern | A gradual migration in which a stable interface lets a team compare old and new implementations and replace the old system one piece at a time. | [5.3](../05_legacy/5.3_incremental.md) |
+| harness engineering | The design of the environment around a coding agent, including tools, automated checks, feedback loops, sandbox permissions, recovery mechanisms, and execution traces. | [Chapter 6](../06_harness/README.md) |
+| hook | A routine the runtime invokes automatically before or after a tool call or when the agent attempts to finish a task. | [6.1](../06_harness/6.1_checks_over_prompts.md) |
+| architectural fitness function | An automated check in continuous integration that enforces an architectural constraint, such as a dependency rule, a module boundary, or a security requirement. | [6.1](../06_harness/6.1_checks_over_prompts.md) |
+| Model Context Protocol (MCP) | An open protocol that gives AI applications a common interface to external data sources and tools. | [6.2](../06_harness/6.2_tools_loops.md) |
+| feedback loop | A cycle in which an agent makes a change, runs deterministic checks, and uses the errors to revise its work until the checks pass or a stopping condition applies. | [6.2](../06_harness/6.2_tools_loops.md) |
+| prompt injection | An attack in which instructions embedded in external material, such as a web page, code comment, or tool result, divert an agent from its assigned task. | [6.3](../06_harness/6.3_sandbox_injection.md) |
+| lethal trifecta | The risk that arises when a single agent can access private data, read untrusted content, and send information outside the system. | [6.3](../06_harness/6.3_sandbox_injection.md) |
+| execution trace | An audit record of a run, including the model used, files read, tools called, results returned, and code changed. | [6.4](../06_harness/6.4_checkpoints_traces.md) |
+| test oracle | An independent basis for deciding whether a system’s observable behavior meets its specification. | [7.2](../07_verification/7.2_independent_acceptance.md) |
+| mutation testing | A way to assess a test suite by introducing small faults into copies of the code and checking whether the tests detect them. | [7.2](../07_verification/7.2_independent_acceptance.md) |
+| property-based testing | A technique in which a framework generates inputs or sequences of operations to find violations of a stated property, then simplifies a failing case to help reproduce it. | [7.2](../07_verification/7.2_independent_acceptance.md) |
+| contract testing | Tests that check a provider and a consumer against the same interface agreement, so their respective mocks cannot drift apart unnoticed. | [7.3](../07_verification/7.3_contracts_regression.md) |
+| visual regression testing | A comparison of a new screenshot with a baseline under the same viewport, fonts, data, and scroll position to detect unintended changes in layout or styling. | [7.4](../07_verification/7.4_ui_acceptance.md) |
+| merge queue | A mechanism that combines each proposed change with the latest target branch and runs integration checks on the result before allowing the merge. | [8.4](../08_multi_agent/8.4_merge_queue.md) |
+| holdout set | Evaluation tasks reserved for testing whether improvements generalize. They play no part in tuning prompts, skills, or rules. | [9.2](../09_evals/9.2_dataset.md) |
+| LLM-as-a-Judge | A grading method that uses a language model to assess open-ended work against a rubric. Periodic calibration against human judgments helps detect bias. | [9.3](../09_evals/9.3_grading_diagnosis.md) |
+| pass@k / pass^k | Over *k* independent attempts at one task, `pass@k` is the probability of at least one success. It measures what exploration can achieve. `pass^k` is the probability that every attempt succeeds. It measures reliability. | [9.4](../09_evals/9.4_experiments.md) |
+| ablation study | A controlled comparison that isolates the contribution of an instruction, skill, or tool by removing or adding it while holding everything else fixed. | [9.4](../09_evals/9.4_experiments.md) |
+| idempotency | The property that repeating a request or recovery procedure has the same external effect as performing it once. | [11.2](../11_autonomy/11.2_permissions.md) |
+| unattended agent | A coding agent that works without live supervision, often overnight. It follows preset completion criteria and sandbox limits, stops at defined thresholds, and submits a pull request for review. | [11.3](../11_autonomy/11.3_unattended.md) |

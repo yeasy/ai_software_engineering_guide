@@ -1,0 +1,43 @@
+@media print {
+  .cover-page .cover-content { display: none; }
+  body > .cover-page {
+    background-image: url("cover.jpg");
+    padding: 0;
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center;
+  }
+  .cover-page .cover-page { background: transparent; }
+  .chapter-content { font-family: Georgia, "Liberation Serif", serif; font-size: 12.5pt; }
+  .chapter-content table { table-layout: auto; }
+  .chapter[id^="chapter-summary"] { break-inside: avoid; }
+  .chapter-content :is(th, td) { font-family: Arial, "Liberation Sans", sans-serif; }
+  .chapter-content p, .chapter-content li {
+    text-align: left;
+    hyphens: manual;
+    orphans: 3;
+    widows: 3;
+  }
+  .chapter-content, .chapter-content :is(ul, ol) { line-height: 1.56; }
+  .chapter-content p { margin: .63em 0; }
+  .chapter-content :is(th, td) { line-height: 1.4; padding: .55em .7em; }
+  .chapter-content :is(tr, pre) { break-inside: avoid; }
+  .chapter-content :is(img, .mermaid-diagram, p:has(> img), p:has(+ table)) { break-after: avoid; }
+  .chapter-content .mermaid-diagram svg { max-height: 180mm; }
+  .chapter-content p:has(> em:only-child) { font-size: .94em; color: #38516a; }
+  body .chapter:not([id^="chapter-"]), body .chapter[id^="chapter-summary"] {
+    break-before: auto;
+  }
+  body .chapter .chapter-title {
+    break-after: avoid;
+    text-wrap: balance;
+    line-height: 1.19;
+    margin-bottom: 1.1rem;
+  }
+  .chapter:not([id^="chapter-"]) > .chapter-title, .chapter[id^="chapter-summary"] > .chapter-title {
+    padding: 1.2rem 0 0;
+    font-size: 1.55rem;
+    border: none;
+  }
+  body .chapter:is(#glossary, #references, #appendices) { break-before: page; }
+}

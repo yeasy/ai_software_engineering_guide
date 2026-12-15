@@ -1,0 +1,9 @@
+---
+name: verify-loans
+description: Check reader and librarian exports after changes to the loan report download, fields, or output path.
+---
+
+Generate one report per role using the same fictional records. Wait for both files to be written before opening either.
+Check the IDs, actual return dates, blank values, and internal notes against decision.txt. Check both output paths.
+Run python3 examples/evidence.py. Confirm that it detects an overwrite with a shared path and that both reports pass with separate paths.
+Report the roles used, the contents of each file, and what remains unverified. The script does not test real sign-in or download permissions.

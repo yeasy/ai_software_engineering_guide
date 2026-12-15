@@ -1,0 +1,4 @@
+Readers download their loan history. Librarians export it from the staff console.
+Read decision.txt before changing any fields. Use only the fictional records in evidence.py.
+Follow SKILL.md.example to check both roles after changes to downloads, fields, or file writes.
+Skip these checks for text-only changes.
