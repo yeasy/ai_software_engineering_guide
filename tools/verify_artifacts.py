@@ -133,8 +133,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--html", type=Path)
     parser.add_argument("--checksums", type=Path)
     args = parser.parse_args()
-    if args.pdf is None and args.html is None:
-        parser.error("at least one of --pdf or --html is required")
+    if not (args.pdf or args.english_pdf or args.html):
+        parser.error("at least one of --pdf, --english-pdf or --html is required")
     return args
 
 

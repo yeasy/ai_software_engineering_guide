@@ -4,10 +4,13 @@ import argparse
 import base64
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+
+import pikepdf
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +31,31 @@ def prepare(directory):
         ('**[Read online]', '<img src="cover.jpg"'))) + "\n", encoding="utf-8")
 
 
+def restore_bookmarks(pdf, directory):
+    # Chromium can repeat the first line or drop spaces in wrapped bookmarks.
+    # Keep its precise destinations and use the manuscript for labels and nesting.
+    entries = re.findall(r"^( *)- \[(.+?)\]\((.+?\.md)\)$",
+                         (directory / "SUMMARY.md").read_text(encoding="utf-8"), re.M)
+    with pdf.open_outline() as outline:
+        contents, *pages = outline.root
+        contents.title = "Contents"
+        outline.root[:] = [contents]
+        for page, (indent, title, path) in zip(pages, entries, strict=True):
+            if not page.title.replace(" ", "").startswith(title.split()[0]):
+                raise ValueError(f"Unexpected bookmark for {path}: {page.title}")
+            page.title = title
+            if page.children:
+                text = (directory / path).read_text(encoding="utf-8")
+                headings = re.findall(r"^#{2,3} (.+)$", text, re.M)
+                labels = [heading for heading in headings if heading != title]
+                for child, label in zip(page.children, labels, strict=True):
+                    child.title = label
+            if indent:
+                outline.root[-1].children.append(page)
+            else:
+                outline.root.append(page)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mdpress", default="mdpress")
@@ -37,10 +65,15 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp) / "english"
         prepare(directory)
+        draft = directory / "draft.pdf"
         subprocess.run([
             sys.executable, ROOT / "tools/build_pdf.py", "--mdpress", args.mdpress,
-            "--output", args.output.resolve(), "--log-dir", args.log_dir.resolve(),
+            "--output", draft, "--log-dir", args.log_dir.resolve(),
         ], cwd=directory, check=True)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with pikepdf.open(draft) as pdf:
+            restore_bookmarks(pdf, directory)
+            pdf.save(args.output)
 
 
 if __name__ == "__main__":
