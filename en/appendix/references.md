@@ -78,7 +78,7 @@
 
 36. [Addy Osmani, Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/) · [6.2](../06_harness/6.2_tools_loops.md)
 
-37. [Anthropic, Making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/claude-code-sandboxing) · [6.3](../06_harness/6.3_sandbox_injection.md)
+37. [Anthropic, Making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/claude-code-sandboxing) · [Jer Crane, The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
 38. [Simon Willison, The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [6.3](../06_harness/6.3_sandbox_injection.md)
 

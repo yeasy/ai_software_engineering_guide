@@ -2,7 +2,7 @@
 
 **用编码智能体交付可靠的软件。** 当代码都由 AI 编写，软件工程师还需要做什么？本书沿软件生命周期，讲解怎样让编码智能体理解需求、独立验证、评测选型和安全发布。
 
-**[在线阅读](https://baohua.ai/books/ai_software_engineering_guide/)** · [English](https://baohua.ai/books/ai_software_engineering_guide/en/index.html) · [全书目录（GitHub）](https://github.com/yeasy/ai_software_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/ai_software_engineering_guide/releases/latest)
+**[在线阅读](https://baohua.ai/books/ai_software_engineering_guide/)** · [English](https://baohua.ai/books/ai_software_engineering_guide/en/index.html) · [全书目录（GitHub）](https://github.com/yeasy/ai_software_engineering_guide/blob/main/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/ai_software_engineering_guide/releases/latest/download/ai_software_engineering_guide-zh.pdf)
 
 <img src="cover.png" width="210" alt="《AI 时代的软件工程》封面">
 
