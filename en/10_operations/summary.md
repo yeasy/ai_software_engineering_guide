@@ -1,6 +1,6 @@
 ## Chapter Summary
 
-**When the pace of change increases tenfold, production operations depend on gradual rollouts, evidence-based troubleshooting, selective recovery, and safeguards that prevent recurrence.**
+**When the pace of change rises sharply, production operations depend on gradual rollouts, evidence-based troubleshooting, selective recovery, and safeguards that prevent recurrence.**
 
 Release changes in small batches behind feature flags. Track business outcomes by group during canary releases and test rollback in advance.
 
