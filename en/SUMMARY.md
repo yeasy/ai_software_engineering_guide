@@ -23,7 +23,7 @@
 - [Chapter 3. Making Tacit Knowledge Verifiable](03_intent/README.md)
   - [3.1 What Agents Miss in Requirements Written for People](03_intent/3.1_requirements.md)
   - [3.2 Design Documents and Architecture Decision Records](03_intent/3.2_design_adr.md)
-  - [3.3 Specifications, Business Invariants, and Plan Reviews](03_intent/3.3_spec_plan.md)
+  - [3.3 Specifications and Business Invariants](03_intent/3.3_spec_plan.md)
   - [3.4 Changing Requirements and a Single Source of Truth](03_intent/3.4_changes.md)
   - [Chapter Summary](03_intent/summary.md)
 

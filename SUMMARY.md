@@ -23,7 +23,7 @@
 - [第三章：把隐性知识写成可验证的意图](03_intent/README.md)
   - [3.1 写给人的文档，智能体读不透](03_intent/3.1_requirements.md)
   - [3.2 设计文档与架构决策记录](03_intent/3.2_design_adr.md)
-  - [3.3 规格、业务不变式与先审计划](03_intent/3.3_spec_plan.md)
+  - [3.3 规格与业务不变式](03_intent/3.3_spec_plan.md)
   - [3.4 需求变更与单一事实来源](03_intent/3.4_changes.md)
   - [本章小结](03_intent/summary.md)
 
