@@ -137,7 +137,7 @@ def single_edition():
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "book"
         shutil.copytree(source, copy, ignore=shutil.ignore_patterns(
-            "LANGS.md", "en", "_book", "dist", "node_modules", ".git", ".mdpress*"))
+            "LANGS.md", "en", "_book", "dist", "node_modules", ".git", ".mdpress*", "mdpress-serve-*.tmp"))
         yield copy
 
 
