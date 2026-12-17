@@ -8,4 +8,4 @@ Merging the changes and testing them together took the entire afternoon. The fro
 
 **Running several agents in parallel can save coding time, but it adds work to coordinate tasks, isolate environments, and integrate changes.**
 
-This chapter explains when one agent is enough, how to split work into tasks that can pass acceptance tests independently, and how to isolate resources beyond the working directory. It concludes with merge queues and integration testing for teams that merge changes frequently.
+This chapter explains when one agent is enough, how to split work into tasks that can pass acceptance tests independently, and how to isolate databases, ports, and other external state. It concludes with merge queues and integration testing for teams that merge changes frequently.

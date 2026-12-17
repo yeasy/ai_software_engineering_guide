@@ -14,7 +14,7 @@
 - [第二章：零成本代码下的工程经济学](02_economics/README.md)
   - [2.1 一次性软件与长期系统](02_economics/2.1_two_quadrants.md)
   - [2.2 哪些旧原则失效了，哪些更值钱](02_economics/2.2_cost_shift.md)
-  - [2.3 AI 时代的系统熵增](02_economics/2.3_entropy.md)
+  - [2.3 智能体加速系统熵增](02_economics/2.3_entropy.md)
   - [2.4 局部最优与全局代价](02_economics/2.4_abstraction.md)
   - [本章小结](02_economics/summary.md)
 
@@ -55,13 +55,13 @@
   - [7.2 独立验收与防“自欺测试”](07_verification/7.2_independent_acceptance.md)
   - [7.3 影响分析、契约与回归防线](07_verification/7.3_contracts_regression.md)
   - [7.4 端到端与页面验收](07_verification/7.4_ui_acceptance.md)
-  - [7.5 按风险分级的现代代码评审](07_verification/7.5_risk_review.md)
+  - [7.5 按风险分级评审与变更证据包](07_verification/7.5_risk_review.md)
   - [本章小结](07_verification/summary.md)
 
 - [第八章：多智能体协作与并行集成](08_multi_agent/README.md)
   - [8.1 什么时候一个智能体就够了](08_multi_agent/8.1_when_single.md)
   - [8.2 按可独立验收的边界拆分任务](08_multi_agent/8.2_task_split.md)
-  - [8.3 工作区之外的隔离](08_multi_agent/8.3_isolation.md)
+  - [8.3 隔离数据库、端口与外部状态](08_multi_agent/8.3_isolation.md)
   - [8.4 高频并发下的合并队列与集成验收](08_multi_agent/8.4_merge_queue.md)
   - [本章小结](08_multi_agent/summary.md)
 

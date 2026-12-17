@@ -55,13 +55,13 @@
   - [7.2 Independent Acceptance Testing and False Confidence](07_verification/7.2_independent_acceptance.md)
   - [7.3 Impact Analysis, Contracts, and Regression Testing](07_verification/7.3_contracts_regression.md)
   - [7.4 End-to-End and UI Acceptance Testing](07_verification/7.4_ui_acceptance.md)
-  - [7.5 Risk-Based Code Review](07_verification/7.5_risk_review.md)
+  - [7.5 Risk-Based Review with Change Evidence](07_verification/7.5_risk_review.md)
   - [Chapter Summary](07_verification/summary.md)
 
 - [Chapter 8. Multi-Agent Collaboration and Parallel Integration](08_multi_agent/README.md)
   - [8.1 When One Agent Is Enough](08_multi_agent/8.1_when_single.md)
   - [8.2 Dividing Work into Independently Testable Tasks](08_multi_agent/8.2_task_split.md)
-  - [8.3 Isolation Beyond the Working Directory](08_multi_agent/8.3_isolation.md)
+  - [8.3 Isolating Databases, Ports, and External State](08_multi_agent/8.3_isolation.md)
   - [8.4 Merge Queues and Integration Testing](08_multi_agent/8.4_merge_queue.md)
   - [Chapter Summary](08_multi_agent/summary.md)
 
