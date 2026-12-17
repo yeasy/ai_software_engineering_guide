@@ -34,7 +34,7 @@
   - [4.4 依赖治理与旧接口下线](04_architecture/4.4_dependencies_retire.md)
   - [本章小结](04_architecture/summary.md)
 
-- [第五章：在存量系统中引入智能体](05_legacy/README.md)
+- [第五章：安全改造存量系统](05_legacy/README.md)
   - [5.1 为什么绿地经验在老系统里会失灵](05_legacy/5.1_brownfield.md)
   - [5.2 先考古，再动手](05_legacy/5.2_archaeology.md)
   - [5.3 隔离改造与渐进替换](05_legacy/5.3_incremental.md)

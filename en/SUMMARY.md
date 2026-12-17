@@ -34,7 +34,7 @@
   - [4.4 Managing Dependencies and Retiring Interfaces Safely](04_architecture/4.4_dependencies_retire.md)
   - [Chapter Summary](04_architecture/summary.md)
 
-- [Chapter 5. Introducing Coding Agents into Legacy Systems](05_legacy/README.md)
+- [Chapter 5. Changing Legacy Systems Safely](05_legacy/README.md)
   - [5.1 Why Greenfield Practices Fail in Legacy Systems](05_legacy/5.1_brownfield.md)
   - [5.2 Investigate Before Editing](05_legacy/5.2_archaeology.md)
   - [5.3 Isolating Changes and Replacing Code Incrementally](05_legacy/5.3_incremental.md)
