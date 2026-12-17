@@ -13,7 +13,7 @@ Entries follow the order in which the book introduces the concepts. The last col
 | architecture decision record (ADR) | A short account of a design decision, its context, the alternatives rejected, the consequences, and the conditions for revisiting it. | [3.2](../03_intent/3.2_design_adr.md) |
 | spec-driven development (SDD) | A development method that starts with verifiable behavior and acceptance cases. The specification guides planning, implementation, and testing. | [3.3](../03_intent/3.3_spec_plan.md) |
 | business invariant | A business rule that must hold regardless of the implementation or the order of operations. | [3.3](../03_intent/3.3_spec_plan.md) |
-| context rot | A decline in reasoning accuracy and instruction following as irrelevant or outdated material fills the context window. | [4.1](../04_architecture/4.1_context_boundary.md) |
+| context rot | A marked decline in model performance as irrelevant or outdated material fills the context window. | [4.1](../04_architecture/4.1_context_boundary.md) |
 | deep module | A module that hides substantial complexity and internal state behind a small interface. | [4.1](../04_architecture/4.1_context_boundary.md) |
 | AGENTS.md | A repository’s starting point for coding agents. It records conventions and verification commands that the code alone does not reveal. | [4.3](../04_architecture/4.3_repo_knowledge.md) |
 | agent skill | A task guide that an agent loads on demand. A skill typically starts with `SKILL.md` and may include scripts and reference material. | [4.3](../04_architecture/4.3_repo_knowledge.md) |

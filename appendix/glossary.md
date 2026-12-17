@@ -13,7 +13,7 @@
 | 架构决策记录 | architecture decision record (ADR) | 记录某项关键架构决定的背景、最终选择、放弃方案、后果与复查条件的短文档。 | [3.2 节](../03_intent/3.2_design_adr.md) |
 | 规格驱动开发 | spec-driven development (SDD) | 先以可检验的行为规格与验收用例界定预期，再由规格推导实施计划、代码实现与测试的开发方式。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
 | 业务不变式 | business invariant | 无论操作顺序或实现方式如何变化，业务上必须始终成立的硬性条件。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
-| 上下文腐化 | context rot | 随着上下文窗口填充大量无关或过期内容，模型推理精度和指令遵循稳定性明显下降的现象。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
+| 上下文腐化 | context rot | 随着上下文窗口填充大量无关或过期内容，模型表现明显下滑的现象。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
 | 深模块 | deep module | 对外暴露极简接口、把复杂逻辑与内部状态严密封装在边界之内的模块结构。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
 | AGENTS.md | AGENTS.md | 放在仓库中、面向编码智能体的项目入口说明文件，交代无法从代码直接看出的约定与验证命令。 | [4.3 节](../04_architecture/4.3_repo_knowledge.md) |
 | 智能体技能 | agent skill | 按需加载的任务操作手册（常以 `SKILL.md` 为入口），可附带检查脚本与参考材料。 | [4.3 节](../04_architecture/4.3_repo_knowledge.md) |
