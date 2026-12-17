@@ -1,16 +1,16 @@
 ## Chapter Summary
 
-**Engineers once had to remember many of the rules an agent needs. Make those rules explicit through module boundaries, types, and verifiable documentation in the repository.**
+**Rules that engineers once kept in their heads belong in module boundaries, type definitions, and repository documents, where agents can read and follow them.**
 
-Longer inputs can degrade model performance. Deep modules organized by domain and one-way dependencies reduce the amount of code an agent must read for each change.
+The longer the context, the more easily irrelevant details distract a model. Split modules by business domain and keep dependencies one-way, and an agent reads less code for each change and is less likely to break something elsewhere.
 
-Express valid state transitions, units of currency, and input checks in static types and schemas. They enforce rules more reliably than comments and stay in sync with the implementation.
+Rules such as invoice states, currency units, and input formats are more reliable as types and schemas than as comments: the compiler reports violations, and the rules stay in sync with the code.
 
-Limit `AGENTS.md` to conventions and an index. Put occasional, complex procedures in reviewed skills that load on demand. Keep handoff notes current and remove obsolete entries.
+Keep `AGENTS.md` to conventions and an index. Turn occasional, complex procedures into reviewed skills that load only when needed. Keep handoff notes current and delete stale entries.
 
-Test dependencies on edge cases, measure peak memory use, and isolate each library behind an adapter. Retire a public interface only after observing zero traffic over a full business cycle.
+Before adding a dependency, test it under realistic load and check where it comes from. If you adopt it, confine it to one module behind an adapter. Retire a public interface only after its real traffic has stayed at zero for a full business cycle.
 
-These practices are straightforward to adopt in a new project. Applying them directly to a five-year-old system with little documentation, few tests, and hidden dependencies can break working software. The [next chapter](../05_legacy/README.md) explains how to introduce agents safely into legacy systems.
+These practices are easy to adopt in a new project. In a five-year-old system with little documentation, few tests, and hidden coupling, applying them directly can break working software. The [next chapter](../05_legacy/README.md) explains how to introduce agents safely into legacy systems.
 
 **Questions for Discussion**
 
