@@ -43,8 +43,8 @@
 ## 全书结构
 
 - **第一部分：范式倒置（第 1–2 章）** · 从[第一章](01_intro/README.md)看清瓶颈从写代码转向验证与理解，再在[第二章](02_economics/README.md)拆解零成本代码下的工程经济学与系统熵增。
-- **第二部分：意图与架构（第 3–5 章）** · 从[第三章](03_intent/README.md)把隐性知识写成可验证的意图，到[第四章](04_architecture/README.md)设计面向智能体的代码库与架构边界，再到[第五章](05_legacy/README.md)在存量遗留系统中安全引入智能体。
-- **第三部分：验证与演进（第 6–9 章）** · 从[第六章](06_harness/README.md)把约束写进运行环境，到[第七章](07_verification/README.md)重构分层验证与代码评审，再到[第八章](08_multi_agent/README.md)多智能体并行集成，以及[第九章](09_evals/README.md)用真实任务评测与选型。
+- **第二部分：意图与架构（第 3–5 章）** · 从[第三章](03_intent/README.md)把隐性知识写成可验证的意图，到[第四章](04_architecture/README.md)把约束写进代码库的模块边界、类型与仓库知识，再到[第五章](05_legacy/README.md)在存量遗留系统中安全引入智能体。
+- **第三部分：约束与验证（第 6–9 章）** · 从[第六章](06_harness/README.md)把约束写进运行环境，到[第七章](07_verification/README.md)搭建分层验证与按风险评审，再到[第八章](08_multi_agent/README.md)多智能体并行集成，以及[第九章](09_evals/README.md)用真实任务评测与选型。
 - **第四部分：放手与组织（第 10–12 章）** · 从[第十章](10_operations/README.md)的渐进发布、AI 排障与误操作恢复，到[第十一章](11_autonomy/README.md)的渐进授权、无人值守与责任归属，最后在[第十二章](12_organization/README.md)贯通端到端交付并探讨研发组织演化与工程素养。
 - **附录** · 查阅[配套项目与练习索引](appendix/practice.md)、[术语表](appendix/glossary.md)和[参考文献](appendix/references.md)。
 

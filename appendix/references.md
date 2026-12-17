@@ -64,7 +64,7 @@
 
 30. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[5.4](../05_legacy/5.4_bulk_migration.md)
 
-### 第三部分：验证与演进
+### 第三部分：约束与验证
 
 31. [Claude Code，Hooks reference](https://code.claude.com/docs/en/hooks)　[6.1](../06_harness/6.1_checks_over_prompts.md)
 

@@ -1,4 +1,4 @@
-# Chapter 7. Rethinking Verification and Code Review
+# Chapter 7. Layered Verification and Risk-Based Review
 
 In five minutes, a coding agent submitted a 1,200-line pull request with 30 passing unit tests. After examining two changes of similar size, the reviewer was too tired to read another. A glance at the API names and the passing test results was enough to approve the change. Two hours after release, every bill exported for an existing customer was missing a page.
 

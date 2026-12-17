@@ -1,4 +1,4 @@
-# Chapter 10. Releases, Troubleshooting, and Recovery in the AI Era
+# Chapter 10. Releases, Troubleshooting, and Recovery
 
 One afternoon, an engineering team used coding agents to merge 18 pull requests. Every automated check passed. Twenty minutes after the release reached all users, enterprise customers began reporting missing line items in billing exports. Some accounts had also been downgraded unexpectedly. The engineer on call checked the change history. Across all 18 changes, no one on the team had written a single line by hand.
 

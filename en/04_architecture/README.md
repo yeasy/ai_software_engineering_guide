@@ -1,4 +1,4 @@
-# Chapter 4. Designing Codebases and Systems for Coding Agents
+# Chapter 4. Encoding Constraints in the Codebase
 
 The requirements and specification for a change to a multitenant SaaS application were precise. The team needed to add a tax ID field (`tax_id`) to the monthly invoice export. A coding agent followed references through 18 files covering billing, permissions, caching, and the front end. It also loaded three months of export logs from the test environment. Every unit test passed. In production, the change broke the format of invoice fields sent to enterprise customers via webhooks. It also introduced a 40 MB reporting dependency.
 

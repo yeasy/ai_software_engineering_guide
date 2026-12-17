@@ -27,7 +27,7 @@
   - [3.4 Changing Requirements and a Single Source of Truth](03_intent/3.4_changes.md)
   - [Chapter Summary](03_intent/summary.md)
 
-- [Chapter 4. Designing Codebases and Systems for Coding Agents](04_architecture/README.md)
+- [Chapter 4. Encoding Constraints in the Codebase](04_architecture/README.md)
   - [4.1 Architectural Boundaries Define the Agent’s Context](04_architecture/4.1_context_boundary.md)
   - [4.2 Rejecting Invalid States at Compile Time](04_architecture/4.2_types_invariants.md)
   - [4.3 AGENTS.md, Skills, and Session Handoffs](04_architecture/4.3_repo_knowledge.md)
@@ -41,7 +41,7 @@
   - [5.4 Automating Routine Changes and Assigning Exceptions to Agents](05_legacy/5.4_bulk_migration.md)
   - [Chapter Summary](05_legacy/summary.md)
 
-## Part III · Verification and Evolution
+## Part III · Constraints and Verification
 
 - [Chapter 6. Enforcing Constraints in the Agent Harness](06_harness/README.md)
   - [6.1 Making Checks Mandatory](06_harness/6.1_checks_over_prompts.md)
@@ -50,7 +50,7 @@
   - [6.4 Recovery and Execution Traces](06_harness/6.4_checkpoints_traces.md)
   - [Chapter Summary](06_harness/summary.md)
 
-- [Chapter 7. Rethinking Verification and Code Review](07_verification/README.md)
+- [Chapter 7. Layered Verification and Risk-Based Review](07_verification/README.md)
   - [7.1 Why Line-by-Line Review Falls Behind](07_verification/7.1_review_crisis.md)
   - [7.2 Independent Acceptance Testing and False Confidence](07_verification/7.2_independent_acceptance.md)
   - [7.3 Impact Analysis, Contracts, and Regression Testing](07_verification/7.3_contracts_regression.md)
@@ -75,7 +75,7 @@
 
 ## Part IV · Autonomy and Organization
 
-- [Chapter 10. Releases, Troubleshooting, and Recovery in the AI Era](10_operations/README.md)
+- [Chapter 10. Releases, Troubleshooting, and Recovery](10_operations/README.md)
   - [10.1 Gradual Rollouts for Frequent AI-Generated Changes](10_operations/10.1_rollout.md)
   - [10.2 Debugging Production Code No One Wrote by Hand](10_operations/10.2_debugging.md)
   - [10.3 Containing and Selectively Reversing Faulty Bulk Updates](10_operations/10.3_recovery.md)
@@ -89,7 +89,7 @@
   - [11.4 Attribution, Licensing, and Accountability](11_autonomy/11.4_accountability.md)
   - [Chapter Summary](11_autonomy/summary.md)
 
-- [Chapter 12. Engineering Teams and Professional Judgment in the Age of AI](12_organization/README.md)
+- [Chapter 12. Engineering Teams and Professional Judgment](12_organization/README.md)
   - [12.1 How Engineers and Agents Share the Work of Delivery](12_organization/12.1_end_to_end.md)
   - [12.2 How Team Roles Are Changing](12_organization/12.2_team_roles.md)
   - [12.3 Comprehension Debt and the Development of Senior Engineers](12_organization/12.3_comprehension_pipeline.md)

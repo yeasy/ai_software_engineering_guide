@@ -1,4 +1,4 @@
-# Chapter 12. Engineering Teams and Professional Judgment in the Age of AI
+# Chapter 12. Engineering Teams and Professional Judgment
 
 The first eleven chapters traced software delivery from the decision to build a feature through design, implementation, verification, release, and recovery. At each stage, teams must decide what to delegate to agents and how to verify their work.
 

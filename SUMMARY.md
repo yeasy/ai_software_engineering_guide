@@ -27,7 +27,7 @@
   - [3.4 需求变更与单一事实来源](03_intent/3.4_changes.md)
   - [本章小结](03_intent/summary.md)
 
-- [第四章：面向智能体的代码库与系统架构](04_architecture/README.md)
+- [第四章：把约束写进代码库](04_architecture/README.md)
   - [4.1 架构边界就是上下文边界](04_architecture/4.1_context_boundary.md)
   - [4.2 用类型系统与编译器消灭非法状态](04_architecture/4.2_types_invariants.md)
   - [4.3 AGENTS.md、技能与跨会话交接](04_architecture/4.3_repo_knowledge.md)
@@ -41,7 +41,7 @@
   - [5.4 规则做批量，智能体处理长尾](05_legacy/5.4_bulk_migration.md)
   - [本章小结](05_legacy/summary.md)
 
-## 第三部分：验证与演进
+## 第三部分：约束与验证
 
 - [第六章：Harness：把约束写进运行环境](06_harness/README.md)
   - [6.1 说明会漏读，检查必执行](06_harness/6.1_checks_over_prompts.md)
@@ -50,7 +50,7 @@
   - [6.4 退路与执行轨迹](06_harness/6.4_checkpoints_traces.md)
   - [本章小结](06_harness/summary.md)
 
-- [第七章：分层验证与代码评审的重构](07_verification/README.md)
+- [第七章：分层验证与按风险评审](07_verification/README.md)
   - [7.1 人工逐行评审为什么失效了](07_verification/7.1_review_crisis.md)
   - [7.2 独立验收与防“自欺测试”](07_verification/7.2_independent_acceptance.md)
   - [7.3 影响分析、契约与回归防线](07_verification/7.3_contracts_regression.md)
@@ -75,7 +75,7 @@
 
 ## 第四部分：放手与组织
 
-- [第十章：AI 时代的发布、排障与误操作恢复](10_operations/README.md)
+- [第十章：发布、排障与误操作恢复](10_operations/README.md)
   - [10.1 面向高速 AI 变更的渐进发布](10_operations/10.1_rollout.md)
   - [10.2 没人手写过代码，线上故障怎么查](10_operations/10.2_debugging.md)
   - [10.3 批量误操作的止血与选择性恢复](10_operations/10.3_recovery.md)
@@ -89,7 +89,7 @@
   - [11.4 署名、许可与最终责任归属](11_autonomy/11.4_accountability.md)
   - [本章小结](11_autonomy/summary.md)
 
-- [第十二章：AI 时代的研发组织与工程素养](12_organization/README.md)
+- [第十二章：研发组织与工程素养](12_organization/README.md)
   - [12.1 端到端贯通：一次完整交付的人机分工](12_organization/12.1_end_to_end.md)
   - [12.2 团队分工的重组](12_organization/12.2_team_roles.md)
   - [12.3 对抗组织级理解债与人才培养断层](12_organization/12.3_comprehension_pipeline.md)

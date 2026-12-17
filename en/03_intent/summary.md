@@ -10,7 +10,7 @@ Executable specifications, business invariants, and shared cases keep independen
 
 Turn each change into a clear statement of scope. Have the agent list every place the rule applies, regardless of wording, and review the list before it edits anything. Add a failing test before changing the implementation, and finish high-risk changes with a blind check in a fresh session. Keep a single copy of volatile lists and configuration, and update current documents and test cases whenever the rule changes.
 
-Even clear requirements cannot prevent a small feature from exhausting an agent’s context window if the agent has to read half the repository. The [next chapter](../04_architecture/README.md) examines how to design codebases and system architectures for coding agents.
+Even clear requirements cannot prevent a small feature from exhausting an agent’s context window if the agent has to read half the repository. The [next chapter](../04_architecture/README.md) examines how to encode constraints in the codebase.
 
 **Questions for Discussion**
 
