@@ -2,7 +2,7 @@
 
 **Engineers once had to remember many of the rules an agent needs. Make those rules explicit through module boundaries, types, and verifiable documentation in the repository.**
 
-Longer contexts can impair reasoning. Deep modules organized by domain and one-way dependencies reduce the amount of code an agent must read for each change.
+Longer inputs can degrade model performance. Deep modules organized by domain and one-way dependencies reduce the amount of code an agent must read for each change.
 
 Express valid state transitions, units of currency, and input checks in static types and schemas. They enforce rules more reliably than comments and stay in sync with the implementation.
 
