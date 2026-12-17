@@ -30,7 +30,7 @@
 - [第四章：面向智能体的代码库与系统架构](04_architecture/README.md)
   - [4.1 架构边界就是上下文边界](04_architecture/4.1_context_boundary.md)
   - [4.2 用类型系统与编译器消灭非法状态](04_architecture/4.2_types_invariants.md)
-  - [4.3 仓库说明、按需技能与跨会话交接](04_architecture/4.3_repo_knowledge.md)
+  - [4.3 AGENTS.md、技能与跨会话交接](04_architecture/4.3_repo_knowledge.md)
   - [4.4 依赖治理与安全退场](04_architecture/4.4_dependencies_retire.md)
   - [本章小结](04_architecture/summary.md)
 

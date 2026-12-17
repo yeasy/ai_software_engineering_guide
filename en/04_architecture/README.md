@@ -6,4 +6,4 @@ The problem lay in the structure of the codebase. Tangled modules can quickly fi
 
 **Module boundaries determine how much code an agent needs to read for a change and how likely it is to break something elsewhere.**
 
-This chapter examines how architectural boundaries limit the context an agent needs and how the compiler can reject invalid states. It then covers repository instructions, skills loaded on demand, and handoff notes between sessions. The final section explains how to assess third-party dependencies and retire old interfaces safely.
+This chapter examines how architectural boundaries limit the context an agent needs and how the compiler can reject invalid states. It then covers `AGENTS.md`, skills, and handoff notes between sessions. The final section explains how to assess third-party dependencies and retire old interfaces safely.
