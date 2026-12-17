@@ -6,7 +6,7 @@ Longer inputs can degrade model performance. Deep modules organized by domain an
 
 Express valid state transitions, units of currency, and input checks in static types and schemas. They enforce rules more reliably than comments and stay in sync with the implementation.
 
-Keep `AGENTS.md` as a map. Put occasional, complex procedures in reviewed skills that load on demand. Keep handoff notes current and remove obsolete entries.
+Limit `AGENTS.md` to conventions and an index. Put occasional, complex procedures in reviewed skills that load on demand. Keep handoff notes current and remove obsolete entries.
 
 Test dependencies on edge cases, measure peak memory use, and isolate each library behind an adapter. Retire a public interface only after observing zero traffic over a full business cycle.
 

@@ -30,7 +30,7 @@
 - [Chapter 4. Designing Codebases and Systems for Coding Agents](04_architecture/README.md)
   - [4.1 Architectural Boundaries Define the Agent’s Context](04_architecture/4.1_context_boundary.md)
   - [4.2 Rejecting Invalid States at Compile Time](04_architecture/4.2_types_invariants.md)
-  - [4.3 Repository Maps, On-Demand Skills, and Session Handoffs](04_architecture/4.3_repo_knowledge.md)
+  - [4.3 Repository Instructions, On-Demand Skills, and Session Handoffs](04_architecture/4.3_repo_knowledge.md)
   - [4.4 Managing Dependencies and Retiring Interfaces Safely](04_architecture/4.4_dependencies_retire.md)
   - [Chapter Summary](04_architecture/summary.md)
 
