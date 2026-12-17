@@ -38,7 +38,7 @@
 
 17. [OpenAI, Harness engineering](https://openai.com/index/harness-engineering/) · [4.3](../04_architecture/4.3_repo_knowledge.md), [6.1](../06_harness/6.1_checks_over_prompts.md), [6.4](../06_harness/6.4_checkpoints_traces.md)
 
-18. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md)
+18. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404) · [9.4](../09_evals/9.4_experiments.md)
 
 19. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
