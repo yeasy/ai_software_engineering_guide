@@ -2,7 +2,7 @@
 
 Early AI coding tools completed lines of code. An engineer typed the first few characters, and the tool predicted the rest.
 
-Today, an engineer can describe a task to a [coding agent](https://link.springer.com/article/10.1007/s41019-026-00371-9), which can read the code, make changes, and run tests on its own.
+Today, an engineer can describe a task to a **coding agent**, which can read the code, make changes, and run tests on its own.
 
 Teams now write code much faster, but the gains in delivery speed are more modest.
 
