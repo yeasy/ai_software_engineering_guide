@@ -76,7 +76,7 @@
 
 35. [Addy Osmani, Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/) · [6.2](../06_harness/6.2_tools_loops.md)
 
-36. [Anthropic, Making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/claude-code-sandboxing) · [Jer Crane, The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248) · [6.3](../06_harness/6.3_sandbox_injection.md)
+36. [Anthropic, Making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/claude-code-sandboxing) · [Jer Crane, The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248) · [Tom's Hardware, Victim of AI agent that deleted company's entire database gets their data back](https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
 37. [Simon Willison, The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
