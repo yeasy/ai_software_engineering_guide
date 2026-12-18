@@ -51,10 +51,10 @@
   - [本章小结](06_harness/summary.md)
 
 - [第七章：分层验证与按风险评审](07_verification/README.md)
-  - [7.1 人工评审为何在失效](07_verification/7.1_review_crisis.md)
+  - [7.1 人工评审为何失效](07_verification/7.1_review_crisis.md)
   - [7.2 独立验收与防“自欺测试”](07_verification/7.2_independent_acceptance.md)
-  - [7.3 影响分析、契约与回归防线](07_verification/7.3_contracts_regression.md)
-  - [7.4 端到端与页面验收](07_verification/7.4_ui_acceptance.md)
+  - [7.3 契约、影响分析与回归防线](07_verification/7.3_contracts_regression.md)
+  - [7.4 页面视觉与交互验收](07_verification/7.4_ui_acceptance.md)
   - [7.5 按风险分级评审与变更证据包](07_verification/7.5_risk_review.md)
   - [本章小结](07_verification/summary.md)
 

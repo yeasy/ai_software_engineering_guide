@@ -100,7 +100,7 @@
 
 47. [GOV.UK，Button](https://design-system.service.gov.uk/components/button/)　[7.4](../07_verification/7.4_ui_acceptance.md)
 
-48. [W3C，Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)　[7.4](../07_verification/7.4_ui_acceptance.md)
+48. [W3C，Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html)　[7.4](../07_verification/7.4_ui_acceptance.md)
 
 49. [Storybook，Visual tests](https://storybook.js.org/docs/writing-tests/visual-testing)　[7.4](../07_verification/7.4_ui_acceptance.md)
 

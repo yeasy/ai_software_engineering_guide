@@ -53,8 +53,8 @@
 - [Chapter 7. Layered Verification and Risk-Based Review](07_verification/README.md)
   - [7.1 Why Line-by-Line Review Falls Behind](07_verification/7.1_review_crisis.md)
   - [7.2 Independent Acceptance Testing and False Confidence](07_verification/7.2_independent_acceptance.md)
-  - [7.3 Impact Analysis, Contracts, and Regression Testing](07_verification/7.3_contracts_regression.md)
-  - [7.4 End-to-End and UI Acceptance Testing](07_verification/7.4_ui_acceptance.md)
+  - [7.3 Contracts, Impact Analysis, and Regression Testing](07_verification/7.3_contracts_regression.md)
+  - [7.4 Visual and Interaction Acceptance Testing](07_verification/7.4_ui_acceptance.md)
   - [7.5 Risk-Based Review with Change Evidence](07_verification/7.5_risk_review.md)
   - [Chapter Summary](07_verification/summary.md)
 
