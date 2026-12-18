@@ -4,9 +4,9 @@
 
 Release changes in small batches behind feature flags. Track business outcomes by group during canary releases and test rollback in advance.
 
-When no one wrote the code by hand, use version information, logs, and execution traces to reproduce the failure in a minimal test. Patching symptoms can conceal the cause.
+When no one wrote the code by hand, contain the damage first. Then use version information, logs, and execution traces to reproduce the failure in a minimal test. Patching symptoms can conceal the cause.
 
-After a faulty bulk update, stop further writes from the job. Compare records with a preincident snapshot and classify them. Apply idempotent repairs in small batches to preserve legitimate edits made since the incident.
+After a faulty bulk update, stop further writes from the job. Compare records with a preincident snapshot and classify them. Repair in small batches with version checks to preserve legitimate edits made since the incident.
 
 For each high-risk production incident, add a regression test, a constraint in the harness, and a new evaluation task. These safeguards outlast verbal reminders.
 

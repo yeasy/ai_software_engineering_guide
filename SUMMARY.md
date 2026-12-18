@@ -79,7 +79,7 @@
   - [10.1 面向高速 AI 变更的渐进发布](10_operations/10.1_rollout.md)
   - [10.2 没人手写过代码，线上故障怎么查](10_operations/10.2_debugging.md)
   - [10.3 批量误操作的止血与选择性恢复](10_operations/10.3_recovery.md)
-  - [10.4 把每次生产事故沉淀为防线](10_operations/10.4_incident_to_defense.md)
+  - [10.4 把生产事故沉淀为工程防线](10_operations/10.4_incident_to_defense.md)
   - [本章小结](10_operations/summary.md)
 
 - [第十一章：渐进授权、无人值守与工程责任](11_autonomy/README.md)
