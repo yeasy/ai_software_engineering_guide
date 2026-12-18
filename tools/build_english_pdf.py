@@ -10,8 +10,6 @@ import subprocess
 import sys
 import tempfile
 
-import pikepdf
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,6 +29,13 @@ def prepare(directory):
         ('**[Read online]', '<img src="cover.jpg"'))) + "\n", encoding="utf-8")
 
 
+def section_headings(text, title):
+    """Return the level-2 and level-3 headings that become a page's child bookmarks."""
+    # Headings shown inside fenced examples are code, not bookmarks.
+    text = re.sub(r"^(```|~~~).*?^\1[ \t]*$", "", text, flags=re.M | re.S)
+    return [heading for heading in re.findall(r"^#{2,3} (.+)$", text, re.M) if heading != title]
+
+
 def restore_bookmarks(pdf, directory):
     # Chromium can repeat the first line or drop spaces in wrapped bookmarks.
     # Keep its precise destinations and use the manuscript for labels and nesting.
@@ -45,9 +50,7 @@ def restore_bookmarks(pdf, directory):
                 raise ValueError(f"Unexpected bookmark for {path}: {page.title}")
             page.title = title
             if page.children:
-                text = (directory / path).read_text(encoding="utf-8")
-                headings = re.findall(r"^#{2,3} (.+)$", text, re.M)
-                labels = [heading for heading in headings if heading != title]
+                labels = section_headings((directory / path).read_text(encoding="utf-8"), title)
                 for child, label in zip(page.children, labels, strict=True):
                     child.title = label
             if indent:
@@ -62,6 +65,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--log-dir", type=Path, required=True)
     args = parser.parse_args()
+    import pikepdf  # Only the release build needs it; tests import this module without it.
+
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp) / "english"
         prepare(directory)
