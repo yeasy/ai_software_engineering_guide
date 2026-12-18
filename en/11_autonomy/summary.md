@@ -4,11 +4,11 @@
 
 Agents should verify facts within their permissions and present clear options when people must decide what to promise customers or how much risk to accept.
 
-Classify permissions into four levels by reversibility and external side effects. For irreversible actions, limit execution to approved targets that still qualify, enforce hard spending limits, and verify the status of requests using idempotency keys.
+Classify permissions into four levels by reversibility and external side effects. For irreversible actions, limit execution to approved targets that still qualify, cap retries and spending, and verify the status of requests using idempotency keys.
 
 Before enabling unattended overnight work, define completion criteria, provide independent checks, isolate the job in a sandbox, and enforce stopping conditions. The person who starts the task cannot approve and merge the result alone.
 
-The submitter and the organization releasing the software are responsible for attribution, open-source license compliance, and production incidents.
+Attribution, license review, and responsibility for incidents cannot be handed to a tool. The engineers who submit and approve the code are accountable for it, and the organization that ships the software answers for it.
 
 When teams use similar agents, how should they divide the work? Which skills will new engineers need most? The [final chapter](../12_organization/README.md) explores these questions through a change from requirements to release.
 
