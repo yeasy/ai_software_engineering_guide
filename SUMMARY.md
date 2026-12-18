@@ -92,7 +92,7 @@
 - [第十二章：研发组织与工程素养](12_organization/README.md)
   - [12.1 端到端贯通：一次完整交付的人机分工](12_organization/12.1_end_to_end.md)
   - [12.2 团队分工的重组](12_organization/12.2_team_roles.md)
-  - [12.3 对抗组织级理解债与人才培养断层](12_organization/12.3_comprehension_pipeline.md)
+  - [12.3 应对组织级理解债与人才培养断层](12_organization/12.3_comprehension_pipeline.md)
   - [12.4 重新定义软件工程师的价值](12_organization/12.4_craft.md)
   - [本章小结](12_organization/summary.md)
 
