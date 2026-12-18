@@ -68,7 +68,7 @@
 - [第九章：用真实任务评测与选型](09_evals/README.md)
   - [9.1 公开榜单只能粗筛，团队任务才算数](09_evals/9.1_benchmarks.md)
   - [9.2 构建轻量、防泄露的团队评测集](09_evals/9.2_dataset.md)
-  - [9.3 可靠评分与失误归因](09_evals/9.3_grading_diagnosis.md)
+  - [9.3 可靠评分与失败归因](09_evals/9.3_grading_diagnosis.md)
   - [9.4 对比实验与稳定性判断](09_evals/9.4_experiments.md)
   - [9.5 模型升级与低风险迁移](09_evals/9.5_model_migration.md)
   - [本章小结](09_evals/summary.md)

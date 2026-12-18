@@ -6,13 +6,13 @@ Public leaderboards help narrow the field. Differences in technology stacks and 
 
 Build an evaluation set of 20 to 40 tasks drawn from past incidents and rework. Use clean snapshots, reserve a holdout set, and leave some critical rules unstated.
 
-Give independent hidden tests the most weight, and disqualify any run that exceeds its permissions. Calibrate model judges carefully. Use execution traces to diagnose failures.
+Give independent hidden tests the most weight, and disqualify any run that exceeds its permissions. Recalibrate model judges regularly. Use execution traces to diagnose failures.
 
 Change one factor at a time and check each category for regressions. Distinguish `pass@k` from `pass^k` and track time and cost alongside both.
 
 When upgrading models, freeze the baseline, remove obsolete workarounds, and calculate total costs including rework. Roll out the change in stages.
 
-Once agents can work in parallel and the team can verify and evaluate their work, the next challenge is releasing changes frequently. The [next chapter](../10_operations/README.md) covers progressive rollouts, production debugging, and recovery from operational errors.
+Once agents can work in parallel and the team can verify and evaluate their work, how can it release frequent changes to real users safely, debug them, and recover from mistakes? The [next chapter](../10_operations/README.md) covers progressive rollouts, production debugging, and recovery from operational errors.
 
 **Questions for Discussion**
 

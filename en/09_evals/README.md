@@ -8,4 +8,4 @@ The benchmark scores could be perfectly valid. The tasks simply did not reflect 
 
 **Use public benchmarks to shortlist candidates. Decide whether a model and its workflow are ready for production by testing them on the team’s own work.**
 
-This chapter explains the limits of public benchmarks and how to build a small, inexpensive evaluation set without leaking the answers. It then covers scoring, diagnosing failures, running controlled comparisons, assessing reliability, and migrating to a new model with minimal risk.
+This chapter explains the limits of public benchmarks and how to build a small, inexpensive evaluation set without leaking the answers. It then covers scoring and diagnosing failures, then controlled comparisons and reliability, and finally migrating to a new model with minimal risk.
