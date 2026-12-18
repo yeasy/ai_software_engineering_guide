@@ -19,8 +19,8 @@
 | 智能体技能 | agent skill | 按需加载的任务操作手册（常以 `SKILL.md` 为入口），可附带检查脚本与参考材料。 | [4.3 节](../04_architecture/4.3_repo_knowledge.md) |
 | 海勒姆定律 | Hyrum's Law | 当接口的调用方足够多时，无论文档是否承诺，系统所有可观察的行为都会被某些下游依赖。 | [5.1 节](../05_legacy/5.1_brownfield.md) |
 | 刻画测试 | characterization test | 改造遗留代码前，用来如实记录并锁住系统现有外部行为（含历史怪癖）的保护性测试。 | [5.2 节](../05_legacy/5.2_archaeology.md) |
-| 绞杀者模式 | strangler fig pattern | 通过稳定接缝与旁路对照，把新实现逐块替换老系统模块，而非一次性推倒重写的渐进迁移策略。 | [5.3 节](../05_legacy/5.3_incremental.md) |
-| Harness 工程 | harness engineering | 在模型之外，为编码智能体设计工具、自动检查、反馈回路、沙箱权限、退路与轨迹记录的工程实践。 | [第六章导读](../06_harness/README.md) |
+| 绞杀者模式 | strangler fig pattern | 通过稳定接缝与影子比对，把新实现逐块替换老系统模块，而非一次性推倒重写的渐进迁移策略。 | [5.3 节](../05_legacy/5.3_incremental.md) |
+| Harness 工程 | harness engineering | 在模型之外，为编码智能体设计工具、自动检查、反馈回路、沙箱权限、检查点与轨迹记录的工程实践。 | [第六章导读](../06_harness/README.md) |
 | 钩子 | hook | 在智能体调用工具前后或准备结束任务时由运行环境强制触发的拦截程序。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
 | 架构适应度函数 | architectural fitness function | 嵌入 CI 的自动化检查，持续验证依赖方向、模块边界或安全规范未被破坏。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
 | 模型上下文协议 | Model Context Protocol (MCP) | 将 AI 应用与外部数据源、业务工具以统一接口连接的开放协议。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
@@ -30,7 +30,7 @@
 | 执行轨迹 | execution trace | 完整记录智能体读过的文件、工具调用、返回输出、代码变更与模型标识的可审计日志。 | [6.4 节](../06_harness/6.4_checkpoints_traces.md) |
 | 测试判据 | test oracle | 用来判定软件外部可观察行为是否符合约定的客观依据。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
 | 变异测试 | mutation testing | 在副本中故意注入微小逻辑错误（变异体），以此检验现有测试集能否真正识破缺陷的方法。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
-| 基于性质的测试 | property-based testing | 定义必须恒成立的业务不变式，由框架自动生成大量输入或状态操作序列寻找反例并缩减最小复现步骤的测试方法。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
+| 基于属性的测试 | property-based testing | 定义必须恒成立的业务不变式，由框架自动生成大量输入或状态操作序列寻找反例并缩减最小复现步骤的测试方法。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
 | 契约测试 | contract testing | 围绕跨服务或前后端共享的接口契约分别验证消费方与提供方，防止各自 mock 漂移的测试方式。 | [7.3 节](../07_verification/7.3_contracts_regression.md) |
 | 视觉回归测试 | visual regression testing | 在固定视口、字体、数据与滚动状态下对比页面新图与基准图，捕捉意外布局与样式退化的测试。 | [7.4 节](../07_verification/7.4_ui_acceptance.md) |
 | 合并队列 | merge queue | 在高频并行提交场景下，对每个待合入 PR 基于最新主干构造候选合并提交并跑完集成检查后再放行的机制。 | [8.4 节](../08_multi_agent/8.4_merge_queue.md) |
@@ -39,4 +39,4 @@
 | pass@k 与 pass^k | pass@k / pass^k | 同题独立运行 $k$ 次，至少成功 1 次的概率（`pass@k`，衡量探索上限）与 $k$ 次全部成功的概率（`pass^k`，衡量生产可靠性）。 | [9.4 节](../09_evals/9.4_experiments.md) |
 | 消融试验 | ablation study | 冻结其他条件、每次只移除或增补一项说明、技能或工具，测量该组件真实净收益的对照方法。 | [9.4 节](../09_evals/9.4_experiments.md) |
 | 幂等性 | idempotency | 同一业务请求或恢复脚本因中断重试执行多次时，对外部系统产生的结果与执行一次完全相同的性质。 | [11.2 节](../11_autonomy/11.2_permissions.md) |
-| 无人值守智能体 | unattended agent | 在夜间或后台脱离实时人工交互、按预设完成标准、沙箱边界与熔断上限自主执行并提交待签收 PR 的编码智能体。 | [11.3 节](../11_autonomy/11.3_unattended.md) |
+| 无人值守智能体 | unattended agent | 在夜间或后台脱离实时人工交互、按预设完成标准、沙箱边界与熔断上限自主执行并提交待人工审批 PR 的编码智能体。 | [11.3 节](../11_autonomy/11.3_unattended.md) |

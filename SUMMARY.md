@@ -47,7 +47,7 @@
   - [6.1 说明会漏读，检查必执行](06_harness/6.1_checks_over_prompts.md)
   - [6.2 为智能体设计工具与反馈回路](06_harness/6.2_tools_loops.md)
   - [6.3 沙箱、凭据与提示注入防线](06_harness/6.3_sandbox_injection.md)
-  - [6.4 退路与执行轨迹](06_harness/6.4_checkpoints_traces.md)
+  - [6.4 检查点与执行轨迹](06_harness/6.4_checkpoints_traces.md)
   - [本章小结](06_harness/summary.md)
 
 - [第七章：分层验证与按风险评审](07_verification/README.md)
