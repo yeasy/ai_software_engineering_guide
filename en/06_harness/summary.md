@@ -6,7 +6,7 @@ An agent can miss an instruction. Required checks run every time. When mistakes 
 
 Give the agent a small set of tools tailored to its task. Keep their output relevant and set clear stopping conditions to prevent false passes.
 
-Restrict both file and network access, issue short-lived credentials with minimal privileges, and break the lethal trifecta. Test that these controls prevent accidental deletion and limit the damage from prompt injection.
+Restrict both file and network access and issue short-lived credentials with minimal privileges to prevent accidental deletion. Break one element of the lethal trifecta to stop prompt injection from leaking data. Test that these controls work.
 
 Before a large change, make sure the team can rebuild the environment and knows what checkpoints cover. Keep redacted execution traces to diagnose failures and build evaluation cases.
 

@@ -1,6 +1,6 @@
 ## Companion Projects and Exercises
 
-The [`examples/` directory](https://github.com/yeasy/ai_software_engineering_guide/tree/main/en/examples) contains four Python scripts, three sample files for documenting a project and its decisions, and a browser exercise. All five exercises use synthetic data and run offline.
+The [`examples/` directory](https://github.com/yeasy/ai_software_engineering_guide/tree/main/en/examples) contains four Python scripts, one sample each of `AGENTS.md`, a skill, and a decision record, and a browser exercise. All five exercises use synthetic data and run offline.
 
 Run the commands below from the `en/` directory. The scripts require Python 3.10 or later with the standard library’s SQLite module. They work in memory or in temporary directories that they remove on exit.
 
@@ -14,7 +14,7 @@ mdpress-cli build --format html --output _book/index.html
 
 Include the `examples/` directory with the offline edition so readers can run the exercises.
 
-### Exercise 1. Instructions, Skills, and Isolation (Chapters 3, 4, 6, and 8)
+### Exercise 1. Instructions, Skills, and Isolation (Chapters 3, 4, and 8)
 
 Review the decision records in [Chapter 3](../03_intent/README.md), the guidance on `AGENTS.md` and skills in [Chapter 4](../04_architecture/4.3_repo_knowledge.md), and the discussion of resources outside the workspace in [Chapter 8](../08_multi_agent/8.3_isolation.md). The sample files are `examples/AGENTS.md.example`, `examples/decision.txt`, and `examples/SKILL.md.example`.
 
@@ -27,7 +27,7 @@ python3 examples/evidence.py
 
 ### Exercise 2. Out-of-Order Writes and Minimal Failing Cases (Chapters 2 and 7)
 
-[Chapter 2](../02_economics/2.4_abstraction.md) weighs duplication against a shared abstraction. [Chapter 7](../07_verification/7.2_independent_acceptance.md) examines out-of-order writes and shows how property-based testing can simplify a counterexample. Before running the script, predict which arrival orders will defeat each of two strategies. One always overwrites the saved draft. The other keeps only the first draft it receives.
+[Chapter 2](../02_economics/2.4_abstraction.md) weighs duplication against a shared abstraction. [Chapter 7](../07_verification/7.2_independent_acceptance.md) examines out-of-order writes and shows how property-based testing can simplify a counterexample. Before running the script, predict which arrival orders will defeat each of two strategies. “Always overwrite” replaces the saved draft every time. “Keep first arrival” keeps only the first draft it receives.
 
 ```bash
 python3 examples/verify.py
@@ -63,4 +63,4 @@ The script combines selective recovery after a batch error in [Chapter 10](../10
 python3 examples/recovery.py
 ```
 
-Check that the sender blocks unapproved addresses and that retrying an interrupted import creates no duplicates. When you undo a batch, the script skips records that users have since edited, preserving their changes.
+Check that the sender blocks unapproved recipients, obsolete reminders, and edited message text, and that retrying an interrupted import creates no duplicates. When you undo a batch, the script skips records that users have since edited, preserving their changes.

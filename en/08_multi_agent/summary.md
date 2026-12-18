@@ -8,7 +8,7 @@ Define contracts before assigning parallel work. Give each subagent exclusive re
 
 Worktrees isolate source files. Isolate shared state separately, including databases, queues, caches, and ports.
 
-When merges are frequent, use a merge queue to run stateful integration tests on candidate commits. Verify the provenance of the artifact before release.
+When merges are frequent, use a merge queue to run stateful integration tests on candidate commits and protect the main branch. Use provenance to confirm that the artifact released is the one that passed those tests.
 
 Once the environment, verification, and parallel integration are reliable, how can a team demonstrate that a new model or rule improves delivery? The [next chapter](../09_evals/README.md) explains how to evaluate and select models using the team’s own tasks.
 
