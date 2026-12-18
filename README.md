@@ -50,18 +50,18 @@
 
 ## 延伸阅读
 
-- [大模型上下文工程权威指南](https://yeasy.gitbook.io/context_engineering_guide) · 深入学习检索、记忆和上下文压缩的技术实现。
-- [智能体 Harness 工程指南](https://yeasy.gitbook.io/harness_engineering_guide) · 了解智能体运行时、工具层和安全机制的工程实现。
-- [大模型安全权威指南](https://yeasy.gitbook.io/ai_security_guide) · 查阅提示注入、工具调用风险和纵深防御。
+- [大模型上下文工程权威指南](https://baohua.ai/books/context_engineering_guide/) · 深入学习检索、记忆和上下文压缩的技术实现。
+- [智能体 Harness 工程指南](https://baohua.ai/books/harness_engineering_guide/) · 了解智能体运行时、工具层和安全机制的工程实现。
+- [大模型安全权威指南](https://baohua.ai/books/ai_security_guide/) · 查阅提示注入、工具调用风险和纵深防御。
 
 <details>
 
 <summary>更多系列图书</summary>
 
-- [智能体 AI 权威指南](https://yeasy.gitbook.io/agentic_ai_guide) · 学习智能体的架构、推理与协作。
-- [大模型提示词工程指南](https://yeasy.gitbook.io/prompt_engineering_guide) · 练习提示词的设计与评估。
-- [Claude 技术指南](https://yeasy.gitbook.io/claude_guide) · 学习 Claude API、工具调用和编程工作流。
-- [大模型原理与架构](https://yeasy.gitbook.io/llm_internals) · 理解大语言模型的原理与架构。
+- [智能体 AI 权威指南](https://baohua.ai/books/agentic_ai_guide/) · 学习智能体的架构、推理与协作。
+- [大模型提示词工程指南](https://baohua.ai/books/prompt_engineering_guide/) · 练习提示词的设计与评估。
+- [Claude 技术指南](https://baohua.ai/books/claude_guide/) · 学习 Claude API、工具调用和编程工作流。
+- [大模型原理与架构](https://baohua.ai/books/llm_internals/) · 理解大语言模型的原理与架构。
 
 </details>
 

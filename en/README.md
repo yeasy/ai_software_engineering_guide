@@ -50,18 +50,18 @@ This book is for software engineers, architects, and engineering leads who have 
 
 ## Further Reading
 
-- [Context Engineering Guide](https://yeasy.gitbook.io/context_engineering_guide) · Retrieval, memory, and context compression.
-- [Harness Engineering Guide](https://yeasy.gitbook.io/harness_engineering_guide) · Agent runtimes, tools, and security controls.
-- [AI Security Guide](https://yeasy.gitbook.io/ai_security_guide) · Prompt injection, the risks of tool use, and defense in depth.
+- [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/) · Retrieval, memory, and context compression.
+- [Harness Engineering Guide](https://baohua.ai/books/harness_engineering_guide/en/) · Agent runtimes, tools, and security controls.
+- [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) · Prompt injection, the risks of tool use, and defense in depth.
 
 <details>
 
 <summary>More books in the series</summary>
 
-- [Agentic AI Guide](https://yeasy.gitbook.io/agentic_ai_guide) · Agent architecture, reasoning, and collaboration.
-- [Prompt Engineering Guide](https://yeasy.gitbook.io/prompt_engineering_guide) · Exercises in prompt design and evaluation.
-- [Claude Technical Guide](https://yeasy.gitbook.io/claude_guide) · The Claude API, tool use, and coding workflows.
-- [LLM Internals](https://yeasy.gitbook.io/llm_internals) · The principles and architecture of large language models.
+- [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/) · Agent architecture, reasoning, and collaboration.
+- [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/) · Exercises in prompt design and evaluation.
+- [Claude Technical Guide](https://baohua.ai/books/claude_guide/en/) · The Claude API, tool use, and coding workflows.
+- [LLM Internals](https://baohua.ai/books/llm_internals/en/) · The principles and architecture of large language models.
 
 </details>
 
