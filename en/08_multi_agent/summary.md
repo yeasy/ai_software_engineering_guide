@@ -4,7 +4,7 @@
 
 Multiple agents require coordination and consume extra tokens. Keep a task intact when one agent can finish it in sequence within an acceptable time.
 
-Define contracts before assigning parallel work. Give each subagent exclusive responsibility for its directories and a brief that specifies what it must leave alone and how to run acceptance tests independently.
+Define contracts before assigning parallel work. Give each subagent exclusive responsibility for its directories and a brief that specifies what it must leave alone, how to run acceptance tests independently, and when to stop.
 
 Worktrees isolate source files. Isolate shared state separately, including databases, queues, caches, and ports.
 

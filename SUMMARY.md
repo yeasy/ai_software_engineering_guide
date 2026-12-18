@@ -62,7 +62,7 @@
   - [8.1 什么时候一个智能体就够了](08_multi_agent/8.1_when_single.md)
   - [8.2 按可独立验收的边界拆分任务](08_multi_agent/8.2_task_split.md)
   - [8.3 隔离数据库、端口与外部状态](08_multi_agent/8.3_isolation.md)
-  - [8.4 高频并发下的合并队列与集成验收](08_multi_agent/8.4_merge_queue.md)
+  - [8.4 合并队列与集成验收](08_multi_agent/8.4_merge_queue.md)
   - [本章小结](08_multi_agent/summary.md)
 
 - [第九章：用真实任务评测与选型](09_evals/README.md)
