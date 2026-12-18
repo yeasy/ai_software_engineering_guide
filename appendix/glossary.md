@@ -7,7 +7,7 @@
 | 编码智能体 | coding agent | 能自行阅读代码库、规划并修改程序、调用工具与运行验证的 AI 系统，文中简称智能体。 | [第一章导读](../01_intro/README.md) |
 | 交付周期 | lead time / cycle time | 从变更提出或开工到可供真实用户使用的完整耗时，包括评审、排队与发布等待。 | [1.2 节](../01_intro/1.2_cycle_time.md) |
 | 理解债 | comprehension debt | 代码库增长速度超过团队真正理解速度所积累的隐性欠账，常在排障和二次改动时爆发。 | [1.4 节](../01_intro/1.4_team.md) |
-| Vibe Coding | vibe coding | 只凭自然语言提示和运行表象反复让 AI 修改、不细读代码实现也不承担长期维护责任的探索式写法。 | [2.1 节](../02_economics/2.1_two_quadrants.md) |
+| 氛围编程 | vibe coding | 只凭自然语言提示和运行表象反复让 AI 修改、不细读代码实现也不承担长期维护责任的探索式写法。 | [2.1 节](../02_economics/2.1_two_quadrants.md) |
 | AI Slop | AI slop | 智能体为快速通过眼前测试而生成的臃肿、复制粘贴、局部特判堆叠、长期加速代码库腐化的低质代码。 | [2.3 节](../02_economics/2.3_entropy.md) |
 | 单一事实来源 | single source of truth | 每条关键业务规则或权威数据只在系统一处维护，其余模块统一引用，避免多处副本漂移。 | [2.4 节](../02_economics/2.4_abstraction.md) |
 | 架构决策记录 | architecture decision record (ADR) | 记录某项关键架构决定的背景、最终选择、放弃方案、后果与复查条件的短文档。 | [3.2 节](../03_intent/3.2_design_adr.md) |

@@ -1,6 +1,6 @@
 ## 配套项目与练习索引
 
-随书 `examples/` 目录提供 4 份离线可运行的 Python 练习脚本、3 份 `AGENTS.md`、技能与决策样例，以及 1 套浏览器页面验收练习。所有练习均使用合成数据，不依赖外部网络或正式服务。
+随书 `examples/` 目录提供 4 份离线可运行的 Python 练习脚本、`AGENTS.md`、技能与决策样例各 1 份，以及 1 套浏览器页面验收练习。所有练习均使用合成数据，不依赖外部网络或正式服务。
 
 Python 练习需要 Python 3.10 及以上版本（标准库自带 SQLite）。在仓库根目录运行命令，脚本仅使用内存或临时目录，结束后会自动清理。
 
@@ -14,7 +14,7 @@ mdpress-cli build --format html --output _book/index.html
 
 分发离线阅读包时，如需同步运行练习，请一并保留 `examples/` 目录。
 
-### 练习一：仓库入口、技能与隔离冲突（对应第 3、4、6、8 章）
+### 练习一：仓库入口、技能与隔离冲突（对应第 3、4、8 章）
 
 结合[第三章](../03_intent/README.md)的决策记录、[第四章](../04_architecture/4.3_repo_knowledge.md)的 `AGENTS.md` 与技能规范，以及[第八章](../08_multi_agent/8.3_isolation.md)的工作区外资源隔离，用 `examples/AGENTS.md.example`、`examples/decision.txt` 和 `examples/SKILL.md.example` 做两次实验：
 
@@ -27,7 +27,7 @@ python3 examples/evidence.py
 
 ### 练习二：并发乱序、状态机缩减与抽象代价（对应第 2、7 章）
 
-对应[第二章](../02_economics/2.4_abstraction.md)关于规则重复与公共抽象的取舍，以及[第七章](../07_verification/7.2_independent_acceptance.md)关于并发乱序保存和基于属性的测试自动缩减反例的讨论。运行前先预测“总是覆盖”和“只存首稿”两种实现各自会在什么到达顺序下失败，再执行脚本验证：
+对应[第二章](../02_economics/2.4_abstraction.md)关于规则重复与公共抽象的取舍，以及[第七章](../07_verification/7.2_independent_acceptance.md)关于并发乱序保存和基于属性的测试自动缩减反例的讨论。运行前先预测“总是覆盖”和“只存第一份”两种实现各自会在什么到达顺序下失败，再执行脚本验证：
 
 ```bash
 python3 examples/verify.py
@@ -63,4 +63,4 @@ python3 examples/eval.py
 python3 examples/recovery.py
 ```
 
-重点观察三件事：未获批准的地址在发送端被强制拦截；导入任务中途中断后重跑不会写入重复记录；按批次执行选择性撤销时，会准确跳过撤销前已被用户正常编辑过的记录，避免二次破坏。
+重点观察三件事：未获批准的对象、已失效的提醒和被改过的正文都在发送端被强制拦截；导入任务中途中断后重跑不会写入重复记录；按批次执行选择性撤销时，会准确跳过撤销前已被用户正常编辑过的记录，避免二次破坏。
