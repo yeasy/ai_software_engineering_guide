@@ -38,7 +38,7 @@
   - [5.1 为什么新项目的经验在老系统里会失灵](05_legacy/5.1_brownfield.md)
   - [5.2 先考古，再动手](05_legacy/5.2_archaeology.md)
   - [5.3 隔离改造与渐进替换](05_legacy/5.3_incremental.md)
-  - [5.4 规则做批量，智能体处理长尾](05_legacy/5.4_bulk_migration.md)
+  - [5.4 大规模迁移：确定性工具与智能体分工](05_legacy/5.4_bulk_migration.md)
   - [本章小结](05_legacy/summary.md)
 
 ## 第三部分：约束与验证

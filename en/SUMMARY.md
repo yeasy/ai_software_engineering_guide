@@ -38,7 +38,7 @@
   - [5.1 Why Greenfield Practices Fail in Legacy Systems](05_legacy/5.1_brownfield.md)
   - [5.2 Investigate Before Editing](05_legacy/5.2_archaeology.md)
   - [5.3 Isolating Changes and Replacing Code Incrementally](05_legacy/5.3_incremental.md)
-  - [5.4 Automating Routine Changes and Assigning Exceptions to Agents](05_legacy/5.4_bulk_migration.md)
+  - [5.4 Large-Scale Migration: Dividing Work Between Deterministic Tools and Agents](05_legacy/5.4_bulk_migration.md)
   - [Chapter Summary](05_legacy/summary.md)
 
 ## Part III · Constraints and Verification
