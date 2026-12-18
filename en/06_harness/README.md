@@ -6,6 +6,6 @@ After reviewing the incident, the team added the rule “Customer exports must n
 
 **Agents can overlook reminders in a prompt. To prevent repeat failures, enforce the rules in the execution environment.**
 
-The environment around a coding agent is called a **harness**. It includes automated checks, tools with controlled access, a sandbox that limits permissions, feedback loops, and execution traces. For details on the execution loop and sandbox internals, see *Harness Engineering Guide*.
+The environment around a coding agent is called a **harness**. It includes automated checks, tools with controlled access, a sandbox that limits permissions, feedback loops, and execution traces. For details on the execution loop and sandbox internals, see [*Harness Engineering Guide*](https://baohua.ai/books/harness_engineering_guide/en/).
 
 This chapter explains why automated checks are more reliable than written instructions, how to design tools and feedback loops for agents, and how to use sandboxes and credentials to limit the damage from prompt injection. It concludes with ways to prepare for recovery before a large change and use execution traces to investigate failures.
