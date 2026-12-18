@@ -18,7 +18,7 @@
 | AGENTS.md | AGENTS.md | 放在仓库中、面向编码智能体的项目入口说明文件，交代无法从代码直接看出的约定与验证命令。 | [4.3 节](../04_architecture/4.3_repo_knowledge.md) |
 | 智能体技能 | agent skill | 按需加载的任务操作手册（常以 `SKILL.md` 为入口），可附带检查脚本与参考材料。 | [4.3 节](../04_architecture/4.3_repo_knowledge.md) |
 | 海勒姆定律 | Hyrum's Law | 当接口的调用方足够多时，无论文档是否承诺，系统所有可观察的行为都会被某些下游依赖。 | [5.1 节](../05_legacy/5.1_brownfield.md) |
-| 刻画测试 | characterization test | 改造遗留代码前，用来如实记录并锁住系统现有外部行为（含历史怪癖）的保护性测试。 | [5.2 节](../05_legacy/5.2_archaeology.md) |
+| 特征测试 | characterization test | 改造遗留代码前，用来如实记录并锁住系统现有外部行为（含历史怪癖）的保护性测试。 | [5.2 节](../05_legacy/5.2_archaeology.md) |
 | 绞杀者模式 | strangler fig pattern | 通过稳定接缝与影子比对，把新实现逐块替换老系统模块，而非一次性推倒重写的渐进迁移策略。 | [5.3 节](../05_legacy/5.3_incremental.md) |
 | Harness 工程 | harness engineering | 在模型之外，为编码智能体设计工具、自动检查、反馈回路、沙箱权限、检查点与轨迹记录的工程实践。 | [第六章导读](../06_harness/README.md) |
 | 钩子 | hook | 在智能体调用工具前后或准备结束任务时由运行环境强制触发的拦截程序。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
