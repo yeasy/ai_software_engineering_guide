@@ -6,7 +6,7 @@ An agent can miss an instruction. Required checks run every time. When mistakes 
 
 Give the agent a small set of tools tailored to its task. Keep their output relevant and set clear stopping conditions to prevent false passes.
 
-Restrict both file and network access and issue short-lived credentials with minimal privileges to prevent accidental deletion. Break one element of the lethal trifecta to stop prompt injection from leaking data. Test that these controls work.
+Restrict both file and network access and issue short-lived credentials with minimal privileges to prevent accidental deletion. Break one element of the lethal trifecta to stop prompt injection from leaking data, and treat write access that changes state, such as pushing, deleting, or editing CI, as another outlet that needs isolation or approval. Test that these controls work.
 
 Before a large change, make sure the team can rebuild the environment and knows what checkpoints cover. Keep redacted execution traces to diagnose failures and build evaluation cases.
 
@@ -15,4 +15,4 @@ The harness prevents many unauthorized actions and simple mistakes. Human review
 **Questions for Discussion**
 
 1. Which three rules in your team’s prompts or `AGENTS.md` do agents violate most often? Which could you turn into automated checks or fitness tests? Which should remain advisory?
-2. Examine the tools and credentials available to your coding agent. Are all three elements of the lethal trifecta present? Which would be easiest to remove?
+2. Examine the tools and credentials available to your coding agent. Are all three elements of the lethal trifecta present? If the ability to change state also counts, how many does a single session hold? Which would be easiest to remove?
