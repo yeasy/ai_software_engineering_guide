@@ -84,7 +84,7 @@
 
 39. [Simon Willison，The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)　[6.3](../06_harness/6.3_sandbox_injection.md)
 
-40. [Meta，Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/)　[6.3](../06_harness/6.3_sandbox_injection.md)
+40. [OWASP，Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)　[6.3](../06_harness/6.3_sandbox_injection.md)
 
 41. [Git，git-stash Documentation](https://git-scm.com/docs/git-stash)　[6.4](../06_harness/6.4_checkpoints_traces.md)
 
