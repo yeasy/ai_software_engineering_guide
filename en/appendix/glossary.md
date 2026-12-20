@@ -5,7 +5,7 @@ Entries follow the order in which the book introduces the concepts. The last col
 | Term | Definition | See |
 | --- | --- | --- |
 | coding agent | An AI system that can inspect a codebase, plan and implement changes, use tools, and run checks. This book often shortens the term to *agent*. | [Chapter 1](../01_intro/README.md) |
-| lead time / cycle time | Lead time runs from the request for a change until users can use it. Cycle time starts when work begins. Both include time spent waiting for review, integration, and release. | [1.2](../01_intro/1.2_cycle_time.md) |
+| cycle time | In this book, the time from the start of work on a change until users can use it, including time spent waiting for review, integration, and release. DORA's change lead time is narrower: it runs from commit to production deployment. | [1.2](../01_intro/1.2_cycle_time.md) |
 | comprehension debt | The gap that grows when a codebase expands faster than the team can understand it. The cost often surfaces during troubleshooting or subsequent changes. | [1.4](../01_intro/1.4_team.md) |
 | vibe coding | An exploratory way of building software by prompting a model and judging the results by how the program runs, with little attention to the code or its long-term maintenance. | [2.1](../02_economics/2.1_two_quadrants.md) |
 | AI slop | Generated code that passes the immediate tests at the expense of maintainability. Duplication, excessive complexity, and layers of special cases are common signs. | [2.3](../02_economics/2.3_entropy.md) |
