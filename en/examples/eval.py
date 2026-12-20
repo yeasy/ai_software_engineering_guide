@@ -173,7 +173,7 @@ if __name__ == "__main__":
         a, m, o, n, h = score(batch)
         print(f"{name:<9}{a}/6         {m}/6     {o}/4     {n}/10   {h}")
     gained, lost = paired(OLD, NEW)
-    # Separate batch of 20 tasks for Section 9.5. Include costs of undelivered work.
+    # Practice cost calculation: 20 tasks, including costs of undelivered work (made-up numbers, not from the text).
     for version, fee, minutes, delivered in [
         ("Old approach:", 60, 90 + 20 + 40, 18),
         ("New approach:", 36, 90 + 32 + 40, 16),

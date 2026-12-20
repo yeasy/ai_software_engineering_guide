@@ -19,15 +19,15 @@
 | 智能体技能 | agent skill | 按需加载的任务操作手册（常以 `SKILL.md` 为入口），可附带检查脚本与参考材料。 | [4.3 节](../04_architecture/4.3_repo_knowledge.md) |
 | 海勒姆定律 | Hyrum's Law | 当接口的调用方足够多时，无论文档是否承诺，系统所有可观察的行为都会被某些下游依赖。 | [5.1 节](../05_legacy/5.1_brownfield.md) |
 | 特征测试 | characterization test | 改造遗留代码前，用来如实记录并锁住系统现有外部行为（含历史怪癖）的保护性测试。 | [5.2 节](../05_legacy/5.2_archaeology.md) |
-| 绞杀者模式 | strangler fig pattern | 通过稳定接缝与影子比对，把新实现逐块替换老系统模块，而非一次性推倒重写的渐进迁移策略。 | [5.3 节](../05_legacy/5.3_incremental.md) |
+| 绞杀者模式 | strangler fig pattern | 在稳定接缝后用新实现逐块接管老系统功能，而非一次性推倒重写的渐进迁移策略。 | [5.3 节](../05_legacy/5.3_incremental.md) |
 | Harness 工程 | harness engineering | 在模型之外，为编码智能体设计工具、自动检查、反馈回路、沙箱权限、检查点与轨迹记录的工程实践。 | [第六章导读](../06_harness/README.md) |
-| 钩子 | hook | 在智能体调用工具前后或准备结束任务时由运行环境强制触发的拦截程序。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
-| 架构适应度函数 | architectural fitness function | 嵌入 CI 的自动化检查，持续验证依赖方向、模块边界或安全规范未被破坏。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
+| 钩子 | hook | 在智能体调用工具前后或准备结束任务时由运行环境自动触发的程序：执行前可拒绝调用，执行后只能回传结果，结束前可阻止收工。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
+| 架构适应度函数 | architecture fitness function | 嵌入 CI 的自动化检查，持续验证依赖方向、模块边界或安全规范未被破坏。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
 | 模型上下文协议 | Model Context Protocol (MCP) | 将 AI 应用与外部数据源、业务工具以统一接口连接的开放协议。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
 | 反馈回路 | feedback loop | 智能体按“修改 → 运行确定性检查 → 根据报错修正”迭代直至达标或触发停止条件的闭环。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
 | 提示注入 | prompt injection | 攻击者将恶意指令藏入外部资料、网页、注释或工具返回中，诱骗智能体偏离原任务的攻击方式。 | [6.3 节](../06_harness/6.3_sandbox_injection.md) |
 | 致命三要素 | lethal trifecta | 同一个智能体同时具备接触私密数据、读取不可信内容与对外发送信息三种能力的高危组合。 | [6.3 节](../06_harness/6.3_sandbox_injection.md) |
-| 执行轨迹 | execution trace | 完整记录智能体读过的文件、工具调用、返回输出、代码变更与模型标识的可审计日志。 | [6.4 节](../06_harness/6.4_checkpoints_traces.md) |
+| 执行轨迹 | execution trace | 完整记录所用模型与配置版本、智能体读过的文件、工具调用、返回输出与代码变更的可审计日志。 | [6.4 节](../06_harness/6.4_checkpoints_traces.md) |
 | 测试判据 | test oracle | 用来判定软件外部可观察行为是否符合约定的客观依据。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
 | 变异测试 | mutation testing | 在副本中故意注入微小逻辑错误（变异体），以此检验现有测试集能否真正识破缺陷的方法。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
 | 基于属性的测试 | property-based testing | 定义必须恒成立的业务不变式，由框架自动生成大量输入或状态操作序列寻找反例并缩减最小复现步骤的测试方法。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |

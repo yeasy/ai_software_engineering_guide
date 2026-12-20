@@ -172,7 +172,7 @@ if __name__ == "__main__":
         a, m, o, n, h = score(batch)
         print(f"{name}       {a}/6         {m}/6        {o}/4        {n}/10       {h}")
     gained, lost = paired(OLD, NEW)
-    # 第 9.5 节的另一批二十项工作，包含未交付任务的花费。
+    # 练习用的成本核算：二十项工作，含未交付任务的花费（数字为虚构，与正文无关）。
     for version, fee, minutes, delivered in [
         ("旧方案", 60, 90 + 20 + 40, 18),
         ("新方案", 36, 90 + 32 + 40, 16),

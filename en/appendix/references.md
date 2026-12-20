@@ -52,7 +52,7 @@
 
 24. [Agent Skills, Specification](https://agentskills.io/specification) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
-25. [SkillsBench](https://arxiv.org/abs/2602.12670) · [9.4](../09_evals/9.4_experiments.md)
+25. [SkillsBench](https://arxiv.org/abs/2602.12670) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md)
 
 26. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md)
 
@@ -92,98 +92,104 @@
 
 43. [OWASP, Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
-44. [Git, git-stash Documentation](https://git-scm.com/docs/git-stash) · [6.4](../06_harness/6.4_checkpoints_traces.md)
+44. [Claude Code, Bash sandboxing overview](https://code.claude.com/docs/en/sandboxing) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
-45. [Git, git-bundle](https://git-scm.com/docs/git-bundle) · [6.4](../06_harness/6.4_checkpoints_traces.md)
+45. [Git, git-stash Documentation](https://git-scm.com/docs/git-stash) · [6.4](../06_harness/6.4_checkpoints_traces.md)
 
-46. [Claude Code, Checkpointing](https://code.claude.com/docs/en/checkpointing) · [6.4](../06_harness/6.4_checkpoints_traces.md)
+46. [Git, git-bundle](https://git-scm.com/docs/git-bundle) · [6.4](../06_harness/6.4_checkpoints_traces.md)
 
-47. [Meta, Diff Risk Score: AI-Driven Risk-Aware Software Development](https://engineering.fb.com/2025/08/06/developer-tools/diff-risk-score-drs-ai-risk-aware-software-development-meta/) · [7.1](../07_verification/7.1_review_crisis.md)
+47. [Claude Code, Checkpointing](https://code.claude.com/docs/en/checkpointing) · [6.4](../06_harness/6.4_checkpoints_traces.md)
 
-48. [Addy Osmani, Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/) · [7.1](../07_verification/7.1_review_crisis.md)
+48. [Meta, Diff Risk Score: AI-Driven Risk-Aware Software Development](https://engineering.fb.com/2025/08/06/developer-tools/diff-risk-score-drs-ai-risk-aware-software-development-meta/) · [7.1](../07_verification/7.1_review_crisis.md)
 
-49. [PITest, Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/) · [7.2](../07_verification/7.2_independent_acceptance.md)
+49. [Addy Osmani, Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/) · [7.1](../07_verification/7.1_review_crisis.md)
 
-50. [OpenAI, Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) · [7.2](../07_verification/7.2_independent_acceptance.md), [9.1](../09_evals/9.1_benchmarks.md)
+50. [PITest, Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/) · [7.2](../07_verification/7.2_independent_acceptance.md)
 
-51. [Hypothesis, Stateful tests](https://hypothesis.readthedocs.io/en/latest/stateful.html) · [7.2](../07_verification/7.2_independent_acceptance.md)
+51. [OpenAI, Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) · [7.2](../07_verification/7.2_independent_acceptance.md), [9.1](../09_evals/9.1_benchmarks.md)
 
-52. [Pact](https://pact.io/) · [7.3](../07_verification/7.3_contracts_regression.md)
+52. [Hypothesis, Stateful tests](https://hypothesis.readthedocs.io/en/latest/stateful.html) · [7.2](../07_verification/7.2_independent_acceptance.md)
 
-53. [Git, git-bisect Documentation](https://git-scm.com/docs/git-bisect) · [7.3](../07_verification/7.3_contracts_regression.md)
+53. [Pact](https://pact.io/) · [7.3](../07_verification/7.3_contracts_regression.md)
 
-54. [GOV.UK, Button](https://design-system.service.gov.uk/components/button/) · [7.4](../07_verification/7.4_ui_acceptance.md)
+54. [Git, git-bisect Documentation](https://git-scm.com/docs/git-bisect) · [7.3](../07_verification/7.3_contracts_regression.md)
 
-55. [W3C, Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html) · [7.4](../07_verification/7.4_ui_acceptance.md)
+55. [GOV.UK, Button](https://design-system.service.gov.uk/components/button/) · [7.4](../07_verification/7.4_ui_acceptance.md)
 
-56. [Storybook, Visual tests](https://storybook.js.org/docs/writing-tests/visual-testing) · [7.4](../07_verification/7.4_ui_acceptance.md)
+56. [W3C, Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html) · [7.4](../07_verification/7.4_ui_acceptance.md)
 
-57. [Uber, Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/) · [7.5](../07_verification/7.5_risk_review.md)
+57. [Storybook, Visual tests](https://storybook.js.org/docs/writing-tests/visual-testing) · [7.4](../07_verification/7.4_ui_acceptance.md)
 
-58. [DORA, Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/) · [7.5](../07_verification/7.5_risk_review.md)
+58. [Uber, Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/) · [7.5](../07_verification/7.5_risk_review.md)
 
-59. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893) · [8.1](../08_multi_agent/8.1_when_single.md)
+59. [DORA, Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/) · [7.5](../07_verification/7.5_risk_review.md)
 
-60. [CooperBench](https://arxiv.org/abs/2601.13295) · [8.1](../08_multi_agent/8.1_when_single.md)
+60. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893) · [8.1](../08_multi_agent/8.1_when_single.md)
 
-61. [Anthropic, Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) · [8.1](../08_multi_agent/8.1_when_single.md)
+61. [CooperBench](https://arxiv.org/abs/2601.13295) · [8.1](../08_multi_agent/8.1_when_single.md)
 
-62. [Cursor, Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) · [8.1](../08_multi_agent/8.1_when_single.md)
+62. [Anthropic, Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) · [8.1](../08_multi_agent/8.1_when_single.md)
 
-63. [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) · [8.1](../08_multi_agent/8.1_when_single.md)
+63. [Cursor, Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) · [8.1](../08_multi_agent/8.1_when_single.md)
 
-64. [GitHub, Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) · [8.4](../08_multi_agent/8.4_merge_queue.md)
+64. [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) · [8.1](../08_multi_agent/8.1_when_single.md)
 
-65. [SLSA, Provenance](https://slsa.dev/spec/v1.2/provenance) · [8.4](../08_multi_agent/8.4_merge_queue.md), [11.4](../11_autonomy/11.4_accountability.md)
+65. [GitHub, Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) · [8.4](../08_multi_agent/8.4_merge_queue.md)
 
-66. [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [9.1](../09_evals/9.1_benchmarks.md)
+66. [SLSA, Provenance](https://slsa.dev/spec/v1.2/provenance) · [8.4](../08_multi_agent/8.4_merge_queue.md), [11.4](../11_autonomy/11.4_accountability.md)
 
-67. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md)
+67. [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [9.1](../09_evals/9.1_benchmarks.md)
 
-68. [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [9.1](../09_evals/9.1_benchmarks.md), [9.3](../09_evals/9.3_grading_diagnosis.md), [9.4](../09_evals/9.4_experiments.md)
+68. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md)
 
-69. [SWE-bench, GitHub Repository](https://github.com/SWE-bench/SWE-bench) · [9.2](../09_evals/9.2_dataset.md)
+69. [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [9.1](../09_evals/9.1_benchmarks.md), [9.3](../09_evals/9.3_grading_diagnosis.md), [9.4](../09_evals/9.4_experiments.md)
 
-70. [Trustworthiness of Coding Agents](https://arxiv.org/abs/2612.11858) · [9.3](../09_evals/9.3_grading_diagnosis.md)
+70. [SWE-bench, GitHub Repository](https://github.com/SWE-bench/SWE-bench) · [9.2](../09_evals/9.2_dataset.md)
 
-71. [Anthropic, Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) · [9.3](../09_evals/9.3_grading_diagnosis.md), [11.1](../11_autonomy/11.1_ask_or_check.md)
+71. [Trustworthiness of Coding Agents](https://arxiv.org/abs/2612.11858) · [9.3](../09_evals/9.3_grading_diagnosis.md)
 
-72. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) · [9.3](../09_evals/9.3_grading_diagnosis.md)
+72. [Anthropic, Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) · [9.3](../09_evals/9.3_grading_diagnosis.md), [11.1](../11_autonomy/11.1_ask_or_check.md)
 
-73. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198) · [9.3](../09_evals/9.3_grading_diagnosis.md)
+73. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) · [9.3](../09_evals/9.3_grading_diagnosis.md)
 
-74. [OpenAI, Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) · [9.5](../09_evals/9.5_model_migration.md)
+74. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198) · [9.3](../09_evals/9.3_grading_diagnosis.md)
+
+75. [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640) · [9.4](../09_evals/9.4_experiments.md)
+
+76. [OpenAI, Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) · [9.5](../09_evals/9.5_model_migration.md)
 
 ### Part IV · Autonomy and Organization
 
-75. [Google SRE Workbook, Canarying Releases](https://sre.google/workbook/canarying-releases/) · [10.1](../10_operations/10.1_rollout.md)
+77. [Google SRE Workbook, Canarying Releases](https://sre.google/workbook/canarying-releases/) · [10.1](../10_operations/10.1_rollout.md)
 
-76. [Google SRE, Postmortem Culture](https://sre.google/sre-book/postmortem-culture/) · [10.4](../10_operations/10.4_incident_to_defense.md)
+78. [Google SRE, Postmortem Culture](https://sre.google/sre-book/postmortem-culture/) · [10.4](../10_operations/10.4_incident_to_defense.md)
 
-77. [GitHub Actions, Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) · [11.2](../11_autonomy/11.2_permissions.md)
+79. [GitHub Actions, Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) · [11.2](../11_autonomy/11.2_permissions.md)
 
-78. [GitHub, About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [11.2](../11_autonomy/11.2_permissions.md)
+80. [GitHub, About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [11.2](../11_autonomy/11.2_permissions.md)
 
-79. [OpenAI, Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) · [11.2](../11_autonomy/11.2_permissions.md)
+81. [OpenAI, Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) · [11.2](../11_autonomy/11.2_permissions.md)
 
-80. [AWS, Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html) · [11.2](../11_autonomy/11.2_permissions.md)
+82. [AWS, Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html) · [11.2](../11_autonomy/11.2_permissions.md)
 
-81. [Stripe API, Idempotent requests](https://docs.stripe.com/api/idempotent_requests) · [11.2](../11_autonomy/11.2_permissions.md)
+83. [Stripe API, Idempotent requests](https://docs.stripe.com/api/idempotent_requests) · [11.2](../11_autonomy/11.2_permissions.md)
 
-82. [Anthropic, Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [11.3](../11_autonomy/11.3_unattended.md)
+84. [Anthropic, Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [11.3](../11_autonomy/11.3_unattended.md)
 
-83. [GitHub Docs, Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/agents/coding-agent/risks-and-mitigations) · [11.3](../11_autonomy/11.3_unattended.md)
+85. [GitHub Docs, Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/agents/coding-agent/risks-and-mitigations) · [11.3](../11_autonomy/11.3_unattended.md)
 
-84. [Thoughtworks Technology Radar, Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) · [11.3](../11_autonomy/11.3_unattended.md)
+86. [GitHub Docs, Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) · [11.3](../11_autonomy/11.3_unattended.md)
 
-85. [Linux kernel documentation, AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html) · [11.4](../11_autonomy/11.4_accountability.md)
+87. [Thoughtworks Technology Radar, Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) · [11.3](../11_autonomy/11.3_unattended.md)
 
-86. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [11.4](../11_autonomy/11.4_accountability.md)
+88. [Linux kernel documentation, AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html) · [11.4](../11_autonomy/11.4_accountability.md)
 
-87. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/completions/code-referencing) · [11.4](../11_autonomy/11.4_accountability.md)
+89. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [11.4](../11_autonomy/11.4_accountability.md)
 
-88. [OpenSSF, Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) · [11.4](../11_autonomy/11.4_accountability.md)
+90. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/completions/code-referencing) · [11.4](../11_autonomy/11.4_accountability.md)
 
-89. [GOV.UK, Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) · [12.2](../12_organization/12.2_team_roles.md)
+91. [OpenSSF, Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) · [11.4](../11_autonomy/11.4_accountability.md)
 
-90. [Addy Osmani, Comprehension Debt: The Hidden Cost of AI Generated Code](https://addyosmani.com/blog/comprehension-debt/) · [12.3](../12_organization/12.3_comprehension_pipeline.md)
+92. [GOV.UK, Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) · [12.2](../12_organization/12.2_team_roles.md)
+
+93. [Addy Osmani, Comprehension Debt: The Hidden Cost of AI Generated Code](https://addyosmani.com/blog/comprehension-debt/) · [12.3](../12_organization/12.3_comprehension_pipeline.md)

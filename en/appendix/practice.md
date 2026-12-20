@@ -53,7 +53,7 @@ node examples/check-layout.cjs
 python3 examples/eval.py
 ```
 
-Which regression does the overall pass rate conceal? Hold the baseline fixed and compare the results as you remove old workarounds from the prompt one at a time.
+Which regression does the overall pass rate conceal? Pair the old and new versions task by task to find the tasks that newly pass and the ones that regress.
 
 ### Exercise 5. Safe Retries, Permission Checks, and Selective Undo (Chapters 10–12)
 
