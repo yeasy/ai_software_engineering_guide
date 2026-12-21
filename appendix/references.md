@@ -2,15 +2,15 @@
 
 ### 第一部分：范式倒置
 
-1. [Demirer、Musolff、Yang，Writing Code vs. Shipping Code，NBER 工作论文 35275，2026 年 9 月修订](https://www.nber.org/papers/w35275)　[前言](../README.md)
+1. [Demirer、Musolff、Yang，Writing Code vs. Shipping Code，NBER 工作论文 35275，2026 年 9 月修订](https://www.nber.org/papers/w35275)　[前言](../README.md)　前言引用数据：研究覆盖 50 多万名开发者；自主编程智能体使提交次数累计增加 240%，发布次数增加 30%
 
 2. [From Code Completion to Agentic Development](https://link.springer.com/article/10.1007/s41019-026-00371-9)　[第一章导读](../01_intro/README.md)
 
-3. [Chen、Stratton，Artificial Intelligence in the Firm: Bottlenecks in Software Production，工作论文](https://fion.ac/jellyfish.pdf)　[1.1](../01_intro/1.1_bottleneck.md)
+3. [Chen、Stratton，Artificial Intelligence in the Firm: Bottlenecks in Software Production，工作论文](https://fion.ac/jellyfish.pdf)　[1.1](../01_intro/1.1_bottleneck.md)　1.1 引用数据：655 家企业
 
 4. [DORA，State of AI-assisted Software Development 2025](https://dora.dev/research/2025/dora-report/)　[1.1](../01_intro/1.1_bottleneck.md)
 
-5. [METR，Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)　[1.2](../01_intro/1.2_cycle_time.md)
+5. [METR，Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)　[1.2](../01_intro/1.2_cycle_time.md)　1.2 引用数据：自我评估提速 20%，实际耗时增加 19%
 
 6. [METR，We are Changing our Developer Productivity Experiment Design，2026 年 2 月](https://metr.org/blog/2026-02-24-uplift-update/)　[1.2](../01_intro/1.2_cycle_time.md)
 
@@ -18,15 +18,15 @@
 
 8. [Anthropic，How AI Is Transforming Work at Anthropic](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)　[1.3](../01_intro/1.3_roles.md)
 
-9. [Anthropic，How AI Assistance Impacts the Formation of Coding Skills](https://www.anthropic.com/research/AI-assistance-coding-skills)　[1.4](../01_intro/1.4_team.md)、[12.3](../12_organization/12.3_comprehension_pipeline.md)
+9. [Anthropic，How AI Assistance Impacts the Formation of Coding Skills](https://www.anthropic.com/research/AI-assistance-coding-skills)　[1.4](../01_intro/1.4_team.md)、[12.3](../12_organization/12.3_comprehension_pipeline.md)　1.4、12.3 引用数据：52 名工程师，测验平均得分 50% 与 67%
 
 10. [DORA，Clear and Communicated AI Stance](https://dora.dev/capabilities/clear-and-communicated-ai-stance/)　[1.4](../01_intro/1.4_team.md)、[12.3](../12_organization/12.3_comprehension_pipeline.md)
 
-11. [GitClear，AI Copilot Code Quality: 2025 Data Suggests 4x Growth in Code Clones](https://www.gitclear.com/ai_assistant_code_quality_2025_research)　[2.3](../02_economics/2.3_entropy.md)
+11. [GitClear，AI Copilot Code Quality: 2025 Data Suggests 4x Growth in Code Clones](https://www.gitclear.com/ai_assistant_code_quality_2025_research)　[2.3](../02_economics/2.3_entropy.md)　2.3 引用数据：2024 年复制粘贴占比首次超过移动代码
 
-12. [GitClear，The Maintainability Gap: AI Code Quality in 2026](https://www.gitclear.com/the_ai_code_quality_maintainability_gap)　[2.3](../02_economics/2.3_entropy.md)
+12. [GitClear，The Maintainability Gap: AI Code Quality in 2026](https://www.gitclear.com/the_ai_code_quality_maintainability_gap)　[2.3](../02_economics/2.3_entropy.md)　2.3 引用数据：2022 年至 2026 年上半年，移动代码占比从 21% 降至 3.8%，复制粘贴占比从 9.4% 升至 15.7%；2 周内返工率比 2023 年高 15%；统计 6.23 亿处代码变更
 
-13. [Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability](https://arxiv.org/abs/2507.00788)　[2.3](../02_economics/2.3_entropy.md)
+13. [Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability](https://arxiv.org/abs/2507.00788)　[2.3](../02_economics/2.3_entropy.md)　2.3 引用数据：151 名参与者的两阶段受控实验，接手者的完成时间与代码质量无显著差异
 
 ### 第二部分：意图与架构
 
@@ -46,15 +46,15 @@
 
 21. [OpenAI，Harness engineering](https://openai.com/index/harness-engineering/)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[6.1](../06_harness/6.1_checks_over_prompts.md)、[6.4](../06_harness/6.4_checkpoints_traces.md)
 
-22. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404)　[9.4](../09_evals/9.4_experiments.md)
+22. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404)　[9.4](../09_evals/9.4_experiments.md)　9.4 引用数据：运行耗时中位数降低 28.64%，输出 token 中位数降低 16.58%（10 个仓库、124 个 PR）
 
-23. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)
+23. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　9.4 引用数据：推理成本平均上升 20% 以上，任务成功率总体未提高
 
 24. [Agent Skills，Specification](https://agentskills.io/specification)　[4.3](../04_architecture/4.3_repo_knowledge.md)
 
-25. [SkillsBench](https://arxiv.org/abs/2602.12670)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)
+25. [SkillsBench](https://arxiv.org/abs/2602.12670)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　4.3、9.4 引用数据：精选技能使平均通过率从 33.9% 升至 50.5%（8 个领域、87 项任务）
 
-26. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)
+26. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　4.3、9.4 引用数据：98 个技能中 92 个没有统计上显著的效果
 
 27. [Thoughtworks 技术雷达，Agent Skill Cognitive Surrender](https://www.thoughtworks.com/radar/techniques/agent-skill-cognitive-surrender)　[4.3](../04_architecture/4.3_repo_knowledge.md)
 
@@ -62,15 +62,15 @@
 
 29. [RFC 4180，Common Format and MIME Type for CSV Files](https://www.rfc-editor.org/rfc/rfc4180.html)　[4.4](../04_architecture/4.4_dependencies_retire.md)
 
-30. [Spotify Engineering，1,500+ PRs Later: Spotify's Journey with Our Background Coding Agent（Honk, Part 1）](https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1)　[5.4](../05_legacy/5.4_bulk_migration.md)
+30. [Spotify Engineering，1,500+ PRs Later: Spotify's Journey with Our Background Coding Agent（Honk, Part 1）](https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：单个升级脚本超过 20,000 行
 
-31. [Airbnb Tech，Accelerating Large-Scale Test Migration with LLMs](https://airbnb.tech/?p=366)　[5.4](../05_legacy/5.4_bulk_migration.md)
+31. [Airbnb Tech，Accelerating Large-Scale Test Migration with LLMs](https://airbnb.tech/?p=366)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：近 3,500 个测试文件，自动完成率从 75% 升至 97%，全程 6 周
 
 32. [Spotify Engineering，Background Coding Agents: Supercharging Downstream Consumer Dataset Migrations（Honk, Part 4）](https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4)　[5.4](../05_legacy/5.4_bulk_migration.md)
 
-33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972)　[5.4](../05_legacy/5.4_bulk_migration.md)
+33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：约 87% 的 AI 生成代码未经修改即提交
 
-34. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[5.4](../05_legacy/5.4_bulk_migration.md)
+34. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：数千次运行中约 25% 的输出被否决
 
 ### 第三部分：约束与验证
 
@@ -82,7 +82,7 @@
 
 38. [MCP，What is the Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro)　[6.2](../06_harness/6.2_tools_loops.md)
 
-39. [Stripe，Minions: Stripe's One-Shot, End-to-End Coding Agents（第二篇）](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2)　[6.2](../06_harness/6.2_tools_loops.md)
+39. [Stripe，Minions: Stripe's One-Shot, End-to-End Coding Agents（第二篇）](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2)　[6.2](../06_harness/6.2_tools_loops.md)　6.2 引用数据：近 500 个内部工具，最多 2 轮持续集成
 
 40. [Addy Osmani，Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/)　[6.2](../06_harness/6.2_tools_loops.md)
 
@@ -106,7 +106,7 @@
 
 50. [PITest，Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/)　[7.2](../07_verification/7.2_independent_acceptance.md)
 
-51. [OpenAI，Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)　[7.2](../07_verification/7.2_independent_acceptance.md)、[9.1](../09_evals/9.1_benchmarks.md)
+51. [OpenAI，Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)　[7.2](../07_verification/7.2_independent_acceptance.md)、[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：SWE-Bench Pro 约 30% 的题目有缺陷
 
 52. [Hypothesis，Stateful tests](https://hypothesis.readthedocs.io/en/latest/stateful.html)　[7.2](../07_verification/7.2_independent_acceptance.md)
 
@@ -124,13 +124,13 @@
 
 59. [DORA，Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/)　[7.5](../07_verification/7.5_risk_review.md)
 
-60. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893)　[8.1](../08_multi_agent/8.1_when_single.md)
+60. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893)　[8.1](../08_multi_agent/8.1_when_single.md)　8.1 引用数据：隐藏测试通过率提高约 1 到 5 个百分点，费用最高 3.8 倍
 
-61. [CooperBench](https://arxiv.org/abs/2601.13295)　[8.1](../08_multi_agent/8.1_when_single.md)
+61. [CooperBench](https://arxiv.org/abs/2601.13295)　[8.1](../08_multi_agent/8.1_when_single.md)　8.1 引用数据：协作时成功率平均低 30%
 
-62. [Anthropic，Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler)　[8.1](../08_multi_agent/8.1_when_single.md)
+62. [Anthropic，Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler)　[8.1](../08_multi_agent/8.1_when_single.md)　8.1 引用数据：16 个智能体修复同一个 bug 并互相覆盖
 
-63. [Cursor，Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents)　[8.1](../08_multi_agent/8.1_when_single.md)
+63. [Cursor，Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents)　[8.1](../08_multi_agent/8.1_when_single.md)　8.1 引用数据：20 个智能体的吞吐相当于两三个
 
 64. [Cognition，Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working)　[8.1](../08_multi_agent/8.1_when_single.md)
 
@@ -138,9 +138,9 @@
 
 66. [SLSA，Provenance](https://slsa.dev/spec/v1.2/provenance)　[8.4](../08_multi_agent/8.4_merge_queue.md)、[11.4](../11_autonomy/11.4_accountability.md)
 
-67. [OpenAI，Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)　[9.1](../09_evals/9.1_benchmarks.md)
+67. [OpenAI，Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：500 道经人工确认的题目
 
-68. [METR，Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)　[9.1](../09_evals/9.1_benchmarks.md)
+68. [METR，Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：3 个仓库的 4 位维护者复核 296 个补丁，约一半不会被合并
 
 69. [Anthropic，Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)　[9.1](../09_evals/9.1_benchmarks.md)、[9.3](../09_evals/9.3_grading_diagnosis.md)、[9.4](../09_evals/9.4_experiments.md)
 

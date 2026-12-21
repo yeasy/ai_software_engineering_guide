@@ -1,6 +1,6 @@
 ## 配套项目与练习索引
 
-随书 `examples/` 目录提供 4 份离线可运行的 Python 练习脚本、`AGENTS.md`、技能与决策样例各 1 份，以及 1 套浏览器页面验收练习。所有练习均使用合成数据，不依赖外部网络或正式服务。
+随书 `examples/` 目录提供 6 份离线可运行的 Python 练习脚本、1 份共享测试夹具、`AGENTS.md`、技能与决策样例各 1 份，以及 1 套浏览器页面验收练习。所有练习均使用合成数据，不依赖外部网络或正式服务。
 
 Python 练习需要 Python 3.10 及以上版本（标准库自带 SQLite）。在仓库根目录运行命令，脚本仅使用内存或临时目录，结束后会自动清理。
 
@@ -16,13 +16,19 @@ mdpress-cli build --format html --output _book/index.html
 
 ### 练习一：仓库入口、技能与隔离冲突（对应第 3、4、8 章）
 
-结合[第三章](../03_intent/README.md)的决策记录、[第四章](../04_architecture/4.3_repo_knowledge.md)的 `AGENTS.md` 与技能规范，以及[第八章](../08_multi_agent/8.3_isolation.md)的工作区外资源隔离，用 `examples/AGENTS.md.example`、`examples/decision.txt` 和 `examples/SKILL.md.example` 做两次实验：
+结合[第三章](../03_intent/README.md)的决策记录、[第四章](../04_architecture/4.3_repo_knowledge.md)的 `AGENTS.md` 与技能规范，以及[第八章](../08_multi_agent/8.3_isolation.md)的工作区外资源隔离，用 `examples/AGENTS.md.example`、`examples/decision.txt` 和 `examples/SKILL.md.example` 做前两次实验，再运行一份共享测试夹具：
 
 1. 新开一个智能体会话，只给它 `examples/AGENTS.md.example` 和 `examples/decision.txt`，问它业务字段应按哪个日期计算，检验它能否顺着入口说明找到权威决策依据。
 2. 运行隔离冲突演示脚本，观察两个并发任务写入同一输出路径时为何会发生“各自单测通过、最终结果被覆盖”，以及按独立工作目录隔离后的变化：
 
 ```bash
 python3 examples/evidence.py
+```
+
+3. `examples/discount_cases.json` 收录 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 与表 3-4，购物车、结算和退货的测试都读取它。运行脚本，看正文提到的 5 种错误各被哪条用例拦下：
+
+```bash
+python3 examples/discount.py
 ```
 
 ### 练习二：并发乱序、状态机缩减与抽象代价（对应第 2、7 章）
@@ -54,6 +60,12 @@ python3 examples/eval.py
 ```
 
 观察输出中“总通过率”为何会掩盖特定类别的退步，以及逐题配对找出的新增合格与退步任务。
+
+[9.4 节](../09_evals/9.4_experiments.md)的 McNemar 检验、按题配对 bootstrap 和 `pass^k` 见下面的脚本，其中的函数可直接用于自己的逐题记录：
+
+```bash
+python3 examples/compare.py
+```
 
 ### 练习五：中断重试幂等、权限拦截与选择性撤销（对应第 10、11、12 章）
 

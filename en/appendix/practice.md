@@ -1,6 +1,6 @@
 ## Companion Projects and Exercises
 
-The [`examples/` directory](https://github.com/yeasy/ai_software_engineering_guide/tree/main/en/examples) contains four Python scripts, one sample each of `AGENTS.md`, a skill, and a decision record, and a browser exercise. All five exercises use synthetic data and run offline.
+The [`examples/` directory](https://github.com/yeasy/ai_software_engineering_guide/tree/main/en/examples) contains six Python scripts, a shared test fixture, one sample each of `AGENTS.md`, a skill, and a decision record, and a browser exercise. All five exercises use synthetic data and run offline.
 
 Run the commands below from the `en/` directory. The scripts require Python 3.10 or later with the standard library’s SQLite module. They work in memory or in temporary directories that they remove on exit.
 
@@ -23,6 +23,12 @@ Review the decision records in [Chapter 3](../03_intent/README.md), the guidance
 
 ```bash
 python3 examples/evidence.py
+```
+
+3. `examples/discount_cases.json` holds the cases from Tables 3-3 and 3-4 in [Section 3.3](../03_intent/3.3_spec_plan.md). The cart, checkout, and returns tests all read it. Run the script to see which case catches each of the five errors described in that section.
+
+```bash
+python3 examples/discount.py
 ```
 
 ### Exercise 2. Out-of-Order Writes and Minimal Failing Cases (Chapters 2 and 7)
@@ -54,6 +60,12 @@ python3 examples/eval.py
 ```
 
 Which regression does the overall pass rate conceal? Pair the old and new versions task by task to find the tasks that newly pass and the ones that regress.
+
+The next script implements McNemar’s test, the paired bootstrap across tasks, and `pass^k` from [Section 9.4](../09_evals/9.4_experiments.md). You can call its functions on your own task results.
+
+```bash
+python3 examples/compare.py
+```
 
 ### Exercise 5. Safe Retries, Permission Checks, and Selective Undo (Chapters 10–12)
 

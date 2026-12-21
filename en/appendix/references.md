@@ -2,15 +2,15 @@
 
 ### Part I · The Shifting Bottleneck
 
-1. [Demirer, Musolff, and Yang, Writing Code vs. Shipping Code, NBER Working Paper 35275, revised September 2026](https://www.nber.org/papers/w35275) · [Preface](../README.md)
+1. [Demirer, Musolff, and Yang, Writing Code vs. Shipping Code, NBER Working Paper 35275, revised September 2026](https://www.nber.org/papers/w35275) · [Preface](../README.md) · Data in the preface: more than 500,000 developers; autonomous agents raised commits by a cumulative 240% and releases by 30%
 
 2. [From Code Completion to Agentic Development](https://link.springer.com/article/10.1007/s41019-026-00371-9) · [Chapter 1](../01_intro/README.md)
 
-3. [Chen and Stratton, Artificial Intelligence in the Firm: Bottlenecks in Software Production, working paper](https://fion.ac/jellyfish.pdf) · [1.1](../01_intro/1.1_bottleneck.md)
+3. [Chen and Stratton, Artificial Intelligence in the Firm: Bottlenecks in Software Production, working paper](https://fion.ac/jellyfish.pdf) · [1.1](../01_intro/1.1_bottleneck.md) · Data in 1.1: 655 firms
 
 4. [DORA, State of AI-assisted Software Development 2025](https://dora.dev/research/2025/dora-report/) · [1.1](../01_intro/1.1_bottleneck.md)
 
-5. [METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) · [1.2](../01_intro/1.2_cycle_time.md)
+5. [METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) · [1.2](../01_intro/1.2_cycle_time.md) · Data in 1.2: a perceived 20% speedup against a measured 19% slowdown
 
 6. [METR, We are Changing our Developer Productivity Experiment Design, February 2026](https://metr.org/blog/2026-02-24-uplift-update/) · [1.2](../01_intro/1.2_cycle_time.md)
 
@@ -18,15 +18,15 @@
 
 8. [Anthropic, How AI Is Transforming Work at Anthropic](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic) · [1.3](../01_intro/1.3_roles.md)
 
-9. [Anthropic, How AI Assistance Impacts the Formation of Coding Skills](https://www.anthropic.com/research/AI-assistance-coding-skills) · [1.4](../01_intro/1.4_team.md), [12.3](../12_organization/12.3_comprehension_pipeline.md)
+9. [Anthropic, How AI Assistance Impacts the Formation of Coding Skills](https://www.anthropic.com/research/AI-assistance-coding-skills) · [1.4](../01_intro/1.4_team.md), [12.3](../12_organization/12.3_comprehension_pipeline.md) · Data in 1.4 and 12.3: 52 engineers; average quiz scores of 50% and 67%
 
 10. [DORA, Clear and Communicated AI Stance](https://dora.dev/capabilities/clear-and-communicated-ai-stance/) · [1.4](../01_intro/1.4_team.md), [12.3](../12_organization/12.3_comprehension_pipeline.md)
 
-11. [GitClear, AI Copilot Code Quality: 2025 Data Suggests 4x Growth in Code Clones](https://www.gitclear.com/ai_assistant_code_quality_2025_research) · [2.3](../02_economics/2.3_entropy.md)
+11. [GitClear, AI Copilot Code Quality: 2025 Data Suggests 4x Growth in Code Clones](https://www.gitclear.com/ai_assistant_code_quality_2025_research) · [2.3](../02_economics/2.3_entropy.md) · Data in 2.3: 2024 as the first year in which copied and pasted code exceeded moved code
 
-12. [GitClear, The Maintainability Gap: AI Code Quality in 2026](https://www.gitclear.com/the_ai_code_quality_maintainability_gap) · [2.3](../02_economics/2.3_entropy.md)
+12. [GitClear, The Maintainability Gap: AI Code Quality in 2026](https://www.gitclear.com/the_ai_code_quality_maintainability_gap) · [2.3](../02_economics/2.3_entropy.md) · Data in 2.3: from 2022 to the first half of 2026, moved code fell from 21% to 3.8% and copied and pasted code rose from 9.4% to 15.7%; two-week churn rose 15% from 2023; 623 million changes analyzed
 
-13. [Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability](https://arxiv.org/abs/2507.00788) · [2.3](../02_economics/2.3_entropy.md)
+13. [Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability](https://arxiv.org/abs/2507.00788) · [2.3](../02_economics/2.3_entropy.md) · Data in 2.3: a two-phase controlled experiment with 151 participants; no significant difference in completion time or code quality for the developers who took over
 
 ### Part II · Intent and Architecture
 
@@ -46,15 +46,15 @@
 
 21. [OpenAI, Harness engineering](https://openai.com/index/harness-engineering/) · [4.3](../04_architecture/4.3_repo_knowledge.md), [6.1](../06_harness/6.1_checks_over_prompts.md), [6.4](../06_harness/6.4_checkpoints_traces.md)
 
-22. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404) · [9.4](../09_evals/9.4_experiments.md)
+22. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404) · [9.4](../09_evals/9.4_experiments.md) · Data in 9.4: median runtime down 28.64% and median output tokens down 16.58% (10 repositories, 124 pull requests)
 
-23. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md)
+23. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md) · Data in 9.4: inference cost up by more than 20% on average, with no general improvement in success rates
 
 24. [Agent Skills, Specification](https://agentskills.io/specification) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
-25. [SkillsBench](https://arxiv.org/abs/2602.12670) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md)
+25. [SkillsBench](https://arxiv.org/abs/2602.12670) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md) · Data in 4.3 and 9.4: curated skills raised the average pass rate from 33.9% to 50.5% (87 tasks in 8 domains)
 
-26. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md)
+26. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md) · Data in 4.3 and 9.4: 92 of 98 skills had no statistically significant effect
 
 27. [Thoughtworks Technology Radar, Agent Skill Cognitive Surrender](https://www.thoughtworks.com/radar/techniques/agent-skill-cognitive-surrender) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
@@ -62,15 +62,15 @@
 
 29. [RFC 4180, Common Format and MIME Type for CSV Files](https://www.rfc-editor.org/rfc/rfc4180.html) · [4.4](../04_architecture/4.4_dependencies_retire.md)
 
-30. [Spotify Engineering, 1,500+ PRs Later: Spotify's Journey with Our Background Coding Agent (Honk, Part 1)](https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1) · [5.4](../05_legacy/5.4_bulk_migration.md)
+30. [Spotify Engineering, 1,500+ PRs Later: Spotify's Journey with Our Background Coding Agent (Honk, Part 1)](https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: a single upgrade script of more than 20,000 lines
 
-31. [Airbnb Tech, Accelerating Large-Scale Test Migration with LLMs](https://airbnb.tech/?p=366) · [5.4](../05_legacy/5.4_bulk_migration.md)
+31. [Airbnb Tech, Accelerating Large-Scale Test Migration with LLMs](https://airbnb.tech/?p=366) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: nearly 3,500 test files; automated completion rose from 75% to 97%; six weeks in total
 
 32. [Spotify Engineering, Background Coding Agents: Supercharging Downstream Consumer Dataset Migrations (Honk, Part 4)](https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4) · [5.4](../05_legacy/5.4_bulk_migration.md)
 
-33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972) · [5.4](../05_legacy/5.4_bulk_migration.md)
+33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: about 87% of AI-generated code committed without changes
 
-34. [Spotify Engineering, Background Coding Agents: Predictable Results Through Strong Feedback Loops (Honk, Part 3)](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) · [5.4](../05_legacy/5.4_bulk_migration.md)
+34. [Spotify Engineering, Background Coding Agents: Predictable Results Through Strong Feedback Loops (Honk, Part 3)](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: about 25% of outputs vetoed across thousands of sessions
 
 ### Part III · Constraints and Verification
 
@@ -82,7 +82,7 @@
 
 38. [MCP, What is the Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) · [6.2](../06_harness/6.2_tools_loops.md)
 
-39. [Stripe, Minions: Stripe's One-Shot, End-to-End Coding Agents (Part 2)](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) · [6.2](../06_harness/6.2_tools_loops.md)
+39. [Stripe, Minions: Stripe's One-Shot, End-to-End Coding Agents (Part 2)](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) · [6.2](../06_harness/6.2_tools_loops.md) · Data in 6.2: nearly 500 internal tools; at most two CI rounds
 
 40. [Addy Osmani, Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/) · [6.2](../06_harness/6.2_tools_loops.md)
 
@@ -106,7 +106,7 @@
 
 50. [PITest, Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/) · [7.2](../07_verification/7.2_independent_acceptance.md)
 
-51. [OpenAI, Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) · [7.2](../07_verification/7.2_independent_acceptance.md), [9.1](../09_evals/9.1_benchmarks.md)
+51. [OpenAI, Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) · [7.2](../07_verification/7.2_independent_acceptance.md), [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: about 30% of SWE-Bench Pro tasks are broken
 
 52. [Hypothesis, Stateful tests](https://hypothesis.readthedocs.io/en/latest/stateful.html) · [7.2](../07_verification/7.2_independent_acceptance.md)
 
@@ -124,13 +124,13 @@
 
 59. [DORA, Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/) · [7.5](../07_verification/7.5_risk_review.md)
 
-60. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893) · [8.1](../08_multi_agent/8.1_when_single.md)
+60. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: hidden test pass rate up by about 1 to 5 percentage points at up to 3.8 times the cost
 
-61. [CooperBench](https://arxiv.org/abs/2601.13295) · [8.1](../08_multi_agent/8.1_when_single.md)
+61. [CooperBench](https://arxiv.org/abs/2601.13295) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: success rates 30% lower on average when agents collaborate
 
-62. [Anthropic, Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) · [8.1](../08_multi_agent/8.1_when_single.md)
+62. [Anthropic, Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: 16 agents fixing the same bug and overwriting one another
 
-63. [Cursor, Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) · [8.1](../08_multi_agent/8.1_when_single.md)
+63. [Cursor, Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: 20 agents with the throughput of two or three
 
 64. [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) · [8.1](../08_multi_agent/8.1_when_single.md)
 
@@ -138,9 +138,9 @@
 
 66. [SLSA, Provenance](https://slsa.dev/spec/v1.2/provenance) · [8.4](../08_multi_agent/8.4_merge_queue.md), [11.4](../11_autonomy/11.4_accountability.md)
 
-67. [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [9.1](../09_evals/9.1_benchmarks.md)
+67. [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: 500 tasks validated by human annotators
 
-68. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md)
+68. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: four maintainers from three repositories reviewed 296 patches; about half would not be merged
 
 69. [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [9.1](../09_evals/9.1_benchmarks.md), [9.3](../09_evals/9.3_grading_diagnosis.md), [9.4](../09_evals/9.4_experiments.md)
 
