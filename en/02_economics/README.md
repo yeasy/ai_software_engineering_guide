@@ -8,4 +8,6 @@ The first team built a system that would evolve for years as if it were a dispos
 
 **As the marginal cost of writing code approaches zero, the economics of engineering decisions change.**
 
+That cost is the labor of writing code. It excludes model usage, review, and verification, which may well cost more than before.
+
 This chapter distinguishes two kinds of software by lifespan and risk. It examines which assumptions no longer hold, which constraints become more valuable, and why AI can accelerate the growth of complexity in a codebase. It closes by weighing the speed of a single change against the cost of maintaining the whole system.

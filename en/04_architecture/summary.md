@@ -8,7 +8,7 @@ Rules such as invoice states, currency units, and input formats are more reliabl
 
 Keep `AGENTS.md` to conventions and an index. Turn occasional, complex procedures into reviewed skills that load only when needed. Keep handoff notes current and delete stale entries.
 
-Before adding a dependency, test it under realistic load and check where it comes from. If you adopt it, confine it to one module behind an adapter. Retire a public interface only after its real traffic has stayed at zero for a full business cycle.
+Before adding a dependency, check where it comes from, then test it under realistic load. If you adopt it, confine it to one module behind an adapter. Retire a public interface only after its real traffic has stayed at zero for a full business cycle.
 
 These practices are easy to adopt in a new project. In a five-year-old system with little documentation, few tests, and hidden coupling, applying them directly can break working software. The [next chapter](../05_legacy/README.md) explains how to introduce agents safely into legacy systems.
 

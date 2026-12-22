@@ -68,9 +68,9 @@
 
 32. [Spotify Engineering, Background Coding Agents: Supercharging Downstream Consumer Dataset Migrations (Honk, Part 4)](https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4) · [5.4](../05_legacy/5.4_bulk_migration.md)
 
-33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: about 87% of AI-generated code committed without changes
+33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: about 87% of AI-generated code committed without changes in the JUnit3 to JUnit4 migration
 
-34. [Spotify Engineering, Background Coding Agents: Predictable Results Through Strong Feedback Loops (Honk, Part 3)](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: about 25% of outputs vetoed across thousands of sessions
+34. [Spotify Engineering, Background Coding Agents: Predictable Results Through Strong Feedback Loops (Honk, Part 3)](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: about 25% of outputs vetoed by a model judge across thousands of sessions
 
 ### Part III · Constraints and Verification
 
@@ -184,7 +184,7 @@
 
 88. [Linux kernel documentation, AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html) · [11.4](../11_autonomy/11.4_accountability.md)
 
-89. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [11.4](../11_autonomy/11.4_accountability.md)
+89. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [Gentoo, AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy) · [11.4](../11_autonomy/11.4_accountability.md)
 
 90. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/completions/code-referencing) · [11.4](../11_autonomy/11.4_accountability.md)
 

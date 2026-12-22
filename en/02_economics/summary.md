@@ -2,7 +2,7 @@
 
 **When generating code costs almost nothing, the key decision is where to invest engineering effort for the long term.**
 
-Vibe coding can speed up experiments with disposable prototypes. Rework the design and implementation before relying on a prototype in production.
+Vibe coding can speed up experiments with disposable prototypes. Never promote a prototype directly to production. Reimplement it under a proper architecture first.
 
 Local implementations and boilerplate are easy to replace. Data models, public interfaces, business invariants, and system boundaries remain expensive to change.
 

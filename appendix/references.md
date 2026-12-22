@@ -68,9 +68,9 @@
 
 32. [Spotify Engineering，Background Coding Agents: Supercharging Downstream Consumer Dataset Migrations（Honk, Part 4）](https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4)　[5.4](../05_legacy/5.4_bulk_migration.md)
 
-33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：约 87% 的 AI 生成代码未经修改即提交
+33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：JUnit3 迁移到 JUnit4 时，约 87% 的 AI 生成代码未经修改即提交
 
-34. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：数千次运行中约 25% 的输出被否决
+34. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：数千次运行中约 25% 的输出被模型裁判否决
 
 ### 第三部分：约束与验证
 
@@ -184,7 +184,7 @@
 
 88. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
 
-89. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[11.4](../11_autonomy/11.4_accountability.md)
+89. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
 
 90. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/completions/code-referencing)　[11.4](../11_autonomy/11.4_accountability.md)
 

@@ -10,7 +10,7 @@
 | 氛围编程 | vibe coding | 只凭自然语言提示和运行表象反复让 AI 修改、不细读代码实现也不承担长期维护责任的探索式写法。 | [2.1 节](../02_economics/2.1_two_quadrants.md) |
 | AI Slop | AI slop | 智能体为快速通过眼前测试而生成的臃肿、复制粘贴、局部特判堆叠、长期加速代码库腐化的低质代码。 | [2.3 节](../02_economics/2.3_entropy.md) |
 | 单一事实来源 | single source of truth | 每条关键业务规则或权威数据只在系统一处维护，其余模块统一引用，避免多处副本漂移。 | [2.4 节](../02_economics/2.4_abstraction.md) |
-| 架构决策记录 | architecture decision record (ADR) | 记录某项关键架构决定的背景、最终选择、放弃方案、后果与复查条件的短文档。 | [3.2 节](../03_intent/3.2_design_adr.md) |
+| 架构决策记录 | architecture decision record (ADR) | 记录某项关键架构取舍的背景、决定、状态与后果的短文档，常附放弃的方案与复查条件。 | [3.2 节](../03_intent/3.2_design_adr.md) |
 | 规格驱动开发 | spec-driven development (SDD) | 先以可检验的行为规格与验收用例界定预期，再由规格推导实施计划、代码实现与测试的开发方式。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
 | 业务不变式 | business invariant | 无论操作顺序或实现方式如何变化，业务上必须始终成立的硬性条件。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
 | 上下文腐化 | context rot | 随着上下文窗口填充大量无关或过期内容，模型表现明显下滑的现象。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
@@ -33,10 +33,10 @@
 | 基于属性的测试 | property-based testing | 定义必须恒成立的业务不变式，由框架自动生成大量输入或状态操作序列寻找反例并缩减最小复现步骤的测试方法。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
 | 契约测试 | contract testing | 围绕跨服务或前后端共享的接口契约分别验证消费方与提供方，防止各自 mock 漂移的测试方式。 | [7.3 节](../07_verification/7.3_contracts_regression.md) |
 | 视觉回归测试 | visual regression testing | 在固定视口、字体、数据与滚动状态下对比页面新图与基准图，捕捉意外布局与样式退化的测试。 | [7.4 节](../07_verification/7.4_ui_acceptance.md) |
-| 合并队列 | merge queue | 在高频并行提交场景下，对每个待合入 PR 基于最新主干构造候选合并提交并跑完集成检查后再放行的机制。 | [8.4 节](../08_multi_agent/8.4_merge_queue.md) |
+| 合并队列 | merge queue | 在高频并行提交场景下让待合入的 PR 排队，把最新主干、排在前面的 PR 与当前 PR 合成候选提交，跑完集成检查后再放行的机制。 | [8.4 节](../08_multi_agent/8.4_merge_queue.md) |
 | 留出集 | holdout set | 严格不参与提示词、技能或规则调优的独立评测题集合，用于检验改进是否真正泛化。 | [9.2 节](../09_evals/9.2_dataset.md) |
 | 模型裁判 | LLM-as-a-Judge | 使用大模型按评分细则自动评判开放式任务产出的方法，必须定期以人工标注校准偏差。 | [9.3 节](../09_evals/9.3_grading_diagnosis.md) |
 | pass@k 与 pass^k | pass@k / pass^k | 同题独立运行 $k$ 次，至少成功 1 次的概率（`pass@k`，衡量探索上限）与 $k$ 次全部成功的概率（`pass^k`，衡量生产可靠性）。 | [9.4 节](../09_evals/9.4_experiments.md) |
 | 消融试验 | ablation study | 冻结其他条件、每次只移除或增补一项说明、技能或工具，测量该组件真实净收益的对照方法。 | [9.4 节](../09_evals/9.4_experiments.md) |
-| 幂等性 | idempotency | 同一业务请求或恢复脚本因中断重试执行多次时，对外部系统产生的结果与执行一次完全相同的性质。 | [11.2 节](../11_autonomy/11.2_permissions.md) |
+| 幂等性 | idempotency | 同一业务请求或恢复脚本因中断重试执行多次时，对外部系统产生的结果与执行一次完全相同的性质。 | [10.3 节](../10_operations/10.3_recovery.md) |
 | 无人值守智能体 | unattended agent | 在夜间或后台脱离实时人工交互、按预设完成标准、沙箱边界与熔断上限自主执行并提交待人工审批 PR 的编码智能体。 | [11.3 节](../11_autonomy/11.3_unattended.md) |

@@ -19,7 +19,7 @@ Include the `examples/` directory with the offline edition so readers can run th
 Review the decision records in [Chapter 3](../03_intent/README.md), the guidance on `AGENTS.md` and skills in [Chapter 4](../04_architecture/4.3_repo_knowledge.md), and the discussion of resources outside the workspace in [Chapter 8](../08_multi_agent/8.3_isolation.md). The sample files are `examples/AGENTS.md.example`, `examples/decision.txt`, and `examples/SKILL.md.example`.
 
 1. Start a new agent session. Give the agent only `examples/AGENTS.md.example` and `examples/decision.txt`. Ask which date the reader’s loan history should show. Can the agent follow the project instructions to the decision that settles the question?
-2. Run the script below. Two concurrent tasks write to the same path. Why do both pass their unit tests even though one overwrites the other’s output? See what changes when each task has its own working directory.
+2. Run the script below, or have an agent follow the steps in `examples/SKILL.md.example`. Two concurrent tasks write to the same path. Why do both pass their unit tests even though one overwrites the other’s output? See what changes when each task has its own working directory.
 
 ```bash
 python3 examples/evidence.py
@@ -45,7 +45,7 @@ The script compares four ways to handle out-of-order writes. It then reduces a l
 
 Open `examples/layout.html` to try the parcel tracking page from the [preface](../README.md) and [Section 7.4](../07_verification/7.4_ui_acceptance.md). At 390 × 844 pixels, compare what a reader sees before scrolling when the page leads with a promotion and when it leads with the tracking form. Select the version with the overlap, enter `QY001`, and scroll to the bottom of the results. The fixed help bar covers the lower 20 pixels of **Track again**. Switch to the corrected layout and compare.
 
-If you have Node.js, Playwright, and Chromium installed, run the following check. It compares a click at the center of the button with one two pixels above its lower edge.
+If you have Node.js, Playwright, and Chromium installed, run the following check. It verifies whether a click two pixels above the button’s lower edge reaches the button.
 
 ```bash
 node examples/check-layout.cjs

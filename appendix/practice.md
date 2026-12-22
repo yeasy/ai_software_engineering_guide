@@ -19,7 +19,7 @@ mdpress-cli build --format html --output _book/index.html
 结合[第三章](../03_intent/README.md)的决策记录、[第四章](../04_architecture/4.3_repo_knowledge.md)的 `AGENTS.md` 与技能规范，以及[第八章](../08_multi_agent/8.3_isolation.md)的工作区外资源隔离，用 `examples/AGENTS.md.example`、`examples/decision.txt` 和 `examples/SKILL.md.example` 做前两次实验，再运行一份共享测试夹具：
 
 1. 新开一个智能体会话，只给它 `examples/AGENTS.md.example` 和 `examples/decision.txt`，问它业务字段应按哪个日期计算，检验它能否顺着入口说明找到权威决策依据。
-2. 运行隔离冲突演示脚本，观察两个并发任务写入同一输出路径时为何会发生“各自单测通过、最终结果被覆盖”，以及按独立工作目录隔离后的变化：
+2. 运行隔离冲突演示脚本，或把 `examples/SKILL.md.example` 交给智能体按步骤核对，观察两个并发任务写入同一输出路径时为何会发生“各自单测通过、最终结果被覆盖”，以及按独立工作目录隔离后的变化：
 
 ```bash
 python3 examples/evidence.py
@@ -43,9 +43,9 @@ python3 examples/verify.py
 
 ### 练习三：浏览器视口、滚动遮挡与页面自查（对应第 7 章 7.4 节）
 
-对应[前言](../README.md)与[7.4 节](../07_verification/7.4_ui_acceptance.md)的快递查件页验收。在浏览器中打开 `examples/layout.html`（内置宣传优先版、查询优先版与已修复版三个版本），先在 390 × 844 手机视口下对比首屏信息顺序，再输入测试单号 `QY001` 滚到页底，观察底部固定帮助条对“重新查询”按钮下边框的 20 像素遮挡。
+对应[前言](../README.md)与[7.4 节](../07_verification/7.4_ui_acceptance.md)的快递查件页验收。在浏览器中打开 `examples/layout.html`，页面右上角有两个下拉框，一个切换甲版（宣传优先）与乙版（查询优先），另一个切换“有遮挡”与“已修复”。先在 390 × 844 手机视口下对比甲、乙两版的首屏信息顺序；再选“有遮挡”，查询测试单号 `QY001` 并滚到页底，观察底部固定帮助条对“重新查询”按钮下边框的 20 像素遮挡；最后切到“已修复”对比。
 
-如本机已安装 Node.js 与 Playwright，可运行自动化布局与点击重叠检查脚本，对比点击按钮中心与点击按钮底边上方 2 像素处的差异：
+如本机已安装 Node.js 与 Playwright，可运行自动化布局检查脚本，核对按钮底边上方 2 像素处能否接收点击：
 
 ```bash
 node examples/check-layout.cjs
