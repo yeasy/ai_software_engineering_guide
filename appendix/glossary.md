@@ -22,7 +22,7 @@
 | 绞杀者模式 | strangler fig pattern | 在稳定接缝后用新实现逐块接管老系统功能，而非一次性推倒重写的渐进迁移策略。 | [5.3 节](../05_legacy/5.3_incremental.md) |
 | Harness 工程 | harness engineering | 在模型之外，为编码智能体设计工具、自动检查、反馈回路、沙箱权限、检查点与轨迹记录的工程实践。 | [第六章导读](../06_harness/README.md) |
 | 钩子 | hook | 在智能体调用工具前后或准备结束任务时由运行环境自动触发的程序：执行前可拒绝调用，执行后只能回传结果，结束前可阻止收工。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
-| 架构适应度函数 | architecture fitness function | 嵌入 CI 的自动化检查，持续验证依赖方向、模块边界或安全规范未被破坏。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
+| 架构适应度函数 | architectural fitness function | 嵌入 CI 的自动化检查，持续验证依赖方向、模块边界或安全规范未被破坏。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
 | 模型上下文协议 | Model Context Protocol (MCP) | 将 AI 应用与外部数据源、业务工具以统一接口连接的开放协议。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
 | 反馈回路 | feedback loop | 智能体按“修改 → 运行确定性检查 → 根据报错修正”迭代直至达标或触发停止条件的闭环。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
 | 提示注入 | prompt injection | 攻击者将恶意指令藏入外部资料、网页、注释或工具返回中，诱骗智能体偏离原任务的攻击方式。 | [6.3 节](../06_harness/6.3_sandbox_injection.md) |
@@ -37,6 +37,6 @@
 | 留出集 | holdout set | 严格不参与提示词、技能或规则调优的独立评测题集合，用于检验改进是否真正泛化。 | [9.2 节](../09_evals/9.2_dataset.md) |
 | 模型裁判 | LLM-as-a-Judge | 使用大模型按评分细则自动评判开放式任务产出的方法，必须定期以人工标注校准偏差。 | [9.3 节](../09_evals/9.3_grading_diagnosis.md) |
 | pass@k 与 pass^k | pass@k / pass^k | 同题独立运行 $k$ 次，至少成功 1 次的概率（`pass@k`，衡量探索上限）与 $k$ 次全部成功的概率（`pass^k`，衡量生产可靠性）。 | [9.4 节](../09_evals/9.4_experiments.md) |
-| 消融试验 | ablation study | 冻结其他条件、每次只移除或增补一项说明、技能或工具，测量该组件真实净收益的对照方法。 | [9.4 节](../09_evals/9.4_experiments.md) |
+| 消融对照 | ablation study | 冻结其他条件、每次只移除或增补一项说明、技能或工具，测量该组件真实净收益的对照方法。 | [9.4 节](../09_evals/9.4_experiments.md) |
 | 幂等性 | idempotency | 同一业务请求或恢复脚本因中断重试执行多次时，对外部系统产生的结果与执行一次完全相同的性质。 | [10.3 节](../10_operations/10.3_recovery.md) |
 | 无人值守智能体 | unattended agent | 在夜间或后台脱离实时人工交互、按预设完成标准、沙箱边界与熔断上限自主执行并提交待人工审批 PR 的编码智能体。 | [11.3 节](../11_autonomy/11.3_unattended.md) |

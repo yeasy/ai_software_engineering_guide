@@ -34,9 +34,9 @@
 
 15. [GitHub, Spec Kit](https://github.com/github/spec-kit) · [3.3](../03_intent/3.3_spec_plan.md)
 
-16. [Kiro, Specs](https://kiro.dev/docs/specs/) · [3.3](../03_intent/3.3_spec_plan.md)
+16. [Kiro, Feature Specs](https://kiro.dev/docs/specs/feature-specs/) · [3.3](../03_intent/3.3_spec_plan.md)
 
-17. [Cursor, Best Practices for Coding with Agents](https://cursor.com/blog/agent-best-practices) · [3.3](../03_intent/3.3_spec_plan.md)
+17. [Cursor (now Grok Build), Best Practices for Coding with Agents](https://cursor.com/blog/agent-best-practices) · [3.3](../03_intent/3.3_spec_plan.md)
 
 18. [Spec-Driven Development as Prescribed and as Practiced](https://arxiv.org/abs/2608.25202) · [3.4](../03_intent/3.4_changes.md)
 
@@ -58,13 +58,13 @@
 
 27. [Thoughtworks Technology Radar, Agent Skill Cognitive Surrender](https://www.thoughtworks.com/radar/techniques/agent-skill-cognitive-surrender) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
-28. [Tom's Hardware, Coverage of Amazon outages and AI-assisted changes, including Amazon’s statement](https://www.tomshardware.com/tech-industry/artificial-intelligence/amazon-calls-engineers-to-address-issues-caused-by-use-of-ai-tools-report-claims-company-says-recent-incidents-had-high-blast-radius-and-were-allegedly-related-to-gen-ai-assisted-changes) · [4.3](../04_architecture/4.3_repo_knowledge.md)
+28. [Amazon, Correcting the Financial Times report about recent Amazon.com service incidents and AI](https://www.aboutamazon.com/news/company-news/amazon-outage-ai-financial-times-correction) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
 29. [RFC 4180, Common Format and MIME Type for CSV Files](https://www.rfc-editor.org/rfc/rfc4180.html) · [4.4](../04_architecture/4.4_dependencies_retire.md)
 
 30. [Spotify Engineering, 1,500+ PRs Later: Spotify's Journey with Our Background Coding Agent (Honk, Part 1)](https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: a single upgrade script of more than 20,000 lines
 
-31. [Airbnb Tech, Accelerating Large-Scale Test Migration with LLMs](https://airbnb.tech/?p=366) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: nearly 3,500 test files; automated completion rose from 75% to 97%; six weeks in total
+31. [Airbnb Tech, Accelerating Large-Scale Test Migration with LLMs](https://airbnb.tech/infrastructure/accelerating-large-scale-test-migration-with-llms/) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: nearly 3,500 test files; automated completion rose from 75% to 97%; six weeks in total
 
 32. [Spotify Engineering, Background Coding Agents: Supercharging Downstream Consumer Dataset Migrations (Honk, Part 4)](https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4) · [5.4](../05_legacy/5.4_bulk_migration.md)
 
@@ -78,7 +78,7 @@
 
 36. [GitHub Docs, About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [6.1](../06_harness/6.1_checks_over_prompts.md)
 
-37. [Anthropic, Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents) · [6.2](../06_harness/6.2_tools_loops.md)
+37. [Anthropic, Writing effective tools for AI agents](https://www.anthropic.com/research/writing-tools-for-agents) · [6.2](../06_harness/6.2_tools_loops.md)
 
 38. [MCP, What is the Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) · [6.2](../06_harness/6.2_tools_loops.md)
 
@@ -86,7 +86,7 @@
 
 40. [Addy Osmani, Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/) · [6.2](../06_harness/6.2_tools_loops.md)
 
-41. [Anthropic, Making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/claude-code-sandboxing) · [Jer Crane, The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248) · [Tom's Hardware, Victim of AI agent that deleted company's entire database gets their data back](https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy) · [6.3](../06_harness/6.3_sandbox_injection.md)
+41. [Anthropic, Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing) · [Jer Crane, The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248) · [Tom's Hardware, Victim of AI agent that deleted company's entire database gets their data back](https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
 42. [Simon Willison, The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
@@ -126,9 +126,9 @@
 
 60. [CooperBench](https://arxiv.org/abs/2601.13295) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: success rates 30% lower on average when agents collaborate
 
-61. [Anthropic, Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: 16 agents fixing the same bug and overwriting one another
+61. [Anthropic, Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) · [8.1](../08_multi_agent/8.1_when_single.md), [8.2](../08_multi_agent/8.2_task_split.md) · Data in 8.1: 16 agents fixing the same bug and overwriting one another
 
-62. [Cursor, Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: 20 agents with the throughput of two or three
+62. [Cursor, Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) · [8.1](../08_multi_agent/8.1_when_single.md), [8.2](../08_multi_agent/8.2_task_split.md) · Data in 8.1: 20 agents with the throughput of two or three
 
 63. [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) · [8.1](../08_multi_agent/8.1_when_single.md)
 
@@ -140,7 +140,7 @@
 
 67. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: four maintainers from three repositories reviewed 296 patches; about half would not be merged
 
-68. [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [9.1](../09_evals/9.1_benchmarks.md), [9.3](../09_evals/9.3_grading_diagnosis.md), [9.4](../09_evals/9.4_experiments.md)
+68. [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [9.1](../09_evals/9.1_benchmarks.md), [9.2](../09_evals/9.2_dataset.md), [9.3](../09_evals/9.3_grading_diagnosis.md), [9.4](../09_evals/9.4_experiments.md)
 
 69. [SWE-bench, GitHub Repository](https://github.com/SWE-bench/SWE-bench) · [9.2](../09_evals/9.2_dataset.md)
 
@@ -174,7 +174,7 @@
 
 83. [Anthropic, Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [11.3](../11_autonomy/11.3_unattended.md)
 
-84. [GitHub Docs, Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/agents/coding-agent/risks-and-mitigations) · [11.3](../11_autonomy/11.3_unattended.md)
+84. [GitHub Docs, Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations) · [11.3](../11_autonomy/11.3_unattended.md)
 
 85. [GitHub Docs, Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) · [11.3](../11_autonomy/11.3_unattended.md)
 
@@ -184,7 +184,7 @@
 
 88. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [Gentoo, AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy) · [11.4](../11_autonomy/11.4_accountability.md)
 
-89. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/completions/code-referencing) · [11.4](../11_autonomy/11.4_accountability.md)
+89. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides) · [11.4](../11_autonomy/11.4_accountability.md)
 
 90. [OpenSSF, Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) · [11.4](../11_autonomy/11.4_accountability.md)
 
