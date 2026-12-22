@@ -8,7 +8,7 @@
 | 交付周期 | cycle time | 本书指从开始修改到变更可供真实用户使用的完整耗时，包括评审、排队与发布等待；DORA 的变更前置时间（change lead time）只从代码提交算到部署上线。 | [1.2 节](../01_intro/1.2_cycle_time.md) |
 | 理解债 | comprehension debt | 代码库增长速度超过团队真正理解速度所积累的隐性欠账，常在排障和二次改动时爆发。 | [1.4 节](../01_intro/1.4_team.md) |
 | 氛围编程 | vibe coding | 只凭自然语言提示和运行表象反复让 AI 修改、不细读代码实现也不承担长期维护责任的探索式写法。 | [2.1 节](../02_economics/2.1_two_quadrants.md) |
-| AI Slop | AI slop | 智能体为快速通过眼前测试而生成的臃肿、复制粘贴、局部特判堆叠、长期加速代码库腐化的低质代码。 | [2.3 节](../02_economics/2.3_entropy.md) |
+| AI 垃圾代码 | AI slop | 智能体为快速通过眼前测试而生成的臃肿、复制粘贴、局部特判堆叠、长期加速代码库腐化的低质代码。 | [2.3 节](../02_economics/2.3_entropy.md) |
 | 单一事实来源 | single source of truth | 每条关键业务规则或权威数据只在系统一处维护，其余模块统一引用，避免多处副本漂移。 | [2.4 节](../02_economics/2.4_abstraction.md) |
 | 架构决策记录 | architecture decision record (ADR) | 记录某项关键架构取舍的背景、决定、状态与后果的短文档，常附放弃的方案与复查条件。 | [3.2 节](../03_intent/3.2_design_adr.md) |
 | 规格驱动开发 | spec-driven development (SDD) | 先以可检验的行为规格与验收用例界定预期，再由规格推导实施计划、代码实现与测试的开发方式。 | [3.3 节](../03_intent/3.3_spec_plan.md) |

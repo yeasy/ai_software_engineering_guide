@@ -25,7 +25,7 @@ mdpress-cli build --format html --output _book/index.html
 python3 examples/evidence.py
 ```
 
-3. `examples/discount_cases.json` 收录 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 与表 3-4，购物车、结算和退货的测试都读取它。运行脚本，看正文提到的 5 种错误各被哪条用例拦下：
+3. `examples/discount_cases.json` 收录 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 与表 3-4，购物车、结算和退货的测试都读取它。运行脚本，看正文提到的五种错误各被哪条用例拦下：
 
 ```bash
 python3 examples/discount.py
@@ -39,7 +39,7 @@ python3 examples/discount.py
 python3 examples/verify.py
 ```
 
-脚本会演示：乱序保存下的 4 种实现对比、把复杂购物车失败序列缩减成 3 步最小复现路径（并在修复后通过 3,298 条有效序列验证），以及两套导出实现在新增需求与字段变更时的修改成本对比。
+脚本会演示：乱序保存下的四种实现对比、把复杂购物车失败序列缩减成 3 步最小复现路径（并在修复后通过 3,298 条有效序列验证），以及两套导出实现在新增需求与字段变更时的修改成本对比。
 
 ### 练习三：浏览器视口、滚动遮挡与页面自查（对应第 7 章 7.4 节）
 
@@ -53,7 +53,7 @@ node examples/check-layout.cjs
 
 ### 练习四：评测评分、按类别对照与模型升级归因（对应第 9 章）
 
-对应[第九章](../09_evals/README.md)关于检验没有提醒时能否主动守住红线、按任务类别定位退步、核对含返工在内的总交付成本，以及排查旧配置中冗余补丁指令的方法。运行离线评测与模型迁移对照脚本：
+对应[第九章](../09_evals/README.md)的四项内容：检验智能体在没有提醒时能否守住红线，按任务类别定位退步，核对含返工在内的总交付成本，找出旧配置里多余的补丁指令。运行离线评测与模型迁移对照脚本：
 
 ```bash
 python3 examples/eval.py
