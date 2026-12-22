@@ -25,7 +25,7 @@ Review the decision records in [Chapter 3](../03_intent/README.md), the guidance
 python3 examples/evidence.py
 ```
 
-3. `examples/discount_cases.json` holds the cases from Tables 3-3 and 3-4 in [Section 3.3](../03_intent/3.3_spec_plan.md). The cart, checkout, and returns tests all read it. Run the script to see which case catches each of the five errors described in that section.
+3. `examples/discount_cases.json` holds the cases from Tables 3-3 and 3-4 in [Section 3.3](../03_intent/3.3_spec_plan.md). The cart, checkout, and returns tests all read it. Run the script to see which case catches each of the five errors it injects.
 
 ```bash
 python3 examples/discount.py

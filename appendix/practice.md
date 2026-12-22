@@ -25,7 +25,7 @@ mdpress-cli build --format html --output _book/index.html
 python3 examples/evidence.py
 ```
 
-3. `examples/discount_cases.json` 收录 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 与表 3-4，购物车、结算和退货的测试都读取它。运行脚本，看正文提到的五种错误各被哪条用例拦下：
+3. `examples/discount_cases.json` 收录 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 与表 3-4，购物车、结算和退货的测试都读取它。运行脚本，看它注入的五种错误各被哪条用例拦下：
 
 ```bash
 python3 examples/discount.py
