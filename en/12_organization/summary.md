@@ -10,7 +10,7 @@ To limit comprehension debt and train future senior engineers, require PR author
 
 As the marginal cost of writing code approaches zero, engineers remain indispensable for defining problems, managing complexity, checking evidence independently, and taking ultimate responsibility.
 
-Whatever tools you use, I hope these principles and practices help you and your team build reliable software that stands the test of time.
+Whatever tools you use, I hope these principles and practices help you and your team build software people can rely on.
 
 **Questions for Discussion**
 

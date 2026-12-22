@@ -12,7 +12,7 @@ Have agents check their work in a real browser with fixed viewports, scrolling, 
 
 Match review effort to the risks in each module. Require evidence with every PR, keep changes small, and scrutinize changes to test assertions that could let an agent pass without fixing the underlying problem.
 
-Once a team can reliably verify one agent’s work, it may try to shorten delivery time by assigning work to several agents in parallel. Even human developers can interfere with each other’s work. What happens when several agents edit the same repository? The [next chapter](../08_multi_agent/README.md) examines multi-agent collaboration and parallel integration.
+Once a team can reliably verify one agent’s work, it may try to shorten delivery time by assigning work to several agents in parallel. Agents editing the same repository can interfere with one another, just as human developers do. The [next chapter](../08_multi_agent/README.md) examines multi-agent collaboration and parallel integration.
 
 **Questions for Discussion**
 

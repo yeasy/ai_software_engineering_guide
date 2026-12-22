@@ -12,7 +12,7 @@ Change one factor at a time and check each category for regressions. Distinguish
 
 When upgrading models, freeze the baseline, remove obsolete workarounds, and calculate total costs including rework. Roll out the change in stages.
 
-Once agents can work in parallel and the team can verify and evaluate their work, how can it release frequent changes to real users safely, debug them, and recover from mistakes? The [next chapter](../10_operations/README.md) covers progressive rollouts, production debugging, and recovery from operational errors.
+Agents can now work in parallel, and the team can verify and evaluate their work. The [next chapter](../10_operations/README.md) covers what happens after the merge: progressive rollouts, production debugging, and recovery from operational errors.
 
 **Questions for Discussion**
 

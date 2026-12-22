@@ -8,7 +8,7 @@ Local implementations and boilerplate are easy to replace. Data models, public i
 
 Coding agents tend to copy code and patch local symptoms. Left unchecked, these habits fill the codebase with AI slop and accelerate the growth of software entropy.
 
-Distinguish a shared business rule from a coincidental resemblance. Judge simplicity by how much of the system a rule change affects. Line counts tell you little.
+Distinguish a shared business rule from a coincidental resemblance. Judge simplicity by how much of the system a rule change affects. Line counts are a poor measure.
 
 The next step is to make the team’s knowledge of business rules and boundaries explicit. An agent cannot infer unspoken agreements or read meeting notes it has no access to. The [next chapter](../03_intent/README.md) shows how to express this tacit knowledge in a form the team can verify.
 

@@ -10,7 +10,7 @@ Engineers remain responsible for defining requirements, setting up the execution
 
 Engineers can delegate coding to an agent. They remain responsible for understanding the code.
 
-Some engineering decisions remain costly even as coding gets faster. The [next chapter](../02_economics/README.md) examines the economics of software engineering when code costs almost nothing to produce. Which assumptions no longer hold? Which assets become more valuable?
+Some engineering decisions remain costly even as coding gets faster. The [next chapter](../02_economics/README.md) examines which assumptions no longer hold, and which assets become more valuable, when code costs almost nothing to produce.
 
 **Questions for Discussion**
 

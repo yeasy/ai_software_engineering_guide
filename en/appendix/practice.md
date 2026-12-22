@@ -51,9 +51,9 @@ If you have Node.js, Playwright, and Chromium installed, run the following check
 node examples/check-layout.cjs
 ```
 
-### Exercise 4. Scoring, Task Slices, and Model Upgrades (Chapter 9)
+### Exercise 4. Scoring, Task Categories, and Model Upgrades (Chapter 9)
 
-[Chapter 9](../09_evals/README.md) shows how to test whether an agent follows critical rules without prompting. It also shows how to locate regressions by task slice, include rework in delivery costs, and identify instructions that a new model may no longer need.
+[Chapter 9](../09_evals/README.md) shows how to test whether an agent follows critical rules without prompting. It also shows how to locate regressions by task category, include rework in delivery costs, and identify instructions that a new model may no longer need.
 
 ```bash
 python3 examples/eval.py

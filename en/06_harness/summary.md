@@ -1,6 +1,6 @@
 ## Chapter Summary
 
-**Coding agents deliver more reliably when the execution environment enforces rules, stopping conditions, and security boundaries. Longer prompts offer little protection.**
+**Coding agents deliver more reliably when the execution environment enforces rules, stopping conditions, and security boundaries. Longer prompts are no substitute.**
 
 An agent can miss an instruction. Required checks run every time. When mistakes recur, improve the checks and hooks before considering a different model.
 
