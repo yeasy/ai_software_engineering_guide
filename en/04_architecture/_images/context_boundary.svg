@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Mutual dependencies before and one-way dependencies after</title>
+<desc id="d">On the left, before the change, permission checks, CSV formatting, cache access, and tax calculation all depend on one another. Adding a field means reading 18 files across all four modules. On the right, after the change, dependencies run in one direction. Permission checks in the outermost layer depend on CSV formatting in billing/export and on cache access, and both depend on billing/domain, which holds field definitions and tax calculation. Adding the same field means reading 3 files in billing/export and billing/domain. Permission checks and cache access can be skipped.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="372" fill="#FFFFFF"/>
+<rect x="8" y="8" width="344" height="324" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="180" y="36" font-weight="600" text-anchor="middle">Before: all four depend on one another</text>
+<text x="180" y="58" font-size="13" text-anchor="middle" fill="#525252">Adding a field means reading 18 files</text>
+<rect x="368" y="8" width="344" height="324" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="540" y="36" font-weight="600" text-anchor="middle">After: dependencies run one way</text>
+<text x="540" y="58" font-size="13" text-anchor="middle" fill="#525252">Adding the same field means reading 3 files</text>
+<path d="M154 115L206 115" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M154 287L206 287" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M90 140L90 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M270 140L270 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M136 140L224 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M224 140L136 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="26" y="90" width="128" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="90" y="119.9" text-anchor="middle">Permission checks</text>
+<rect x="206" y="90" width="128" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="270" y="119.9" text-anchor="middle">CSV formatting</text>
+<rect x="26" y="262" width="128" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="90" y="291.9" text-anchor="middle">Cache access</text>
+<rect x="206" y="262" width="128" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="270" y="291.9" text-anchor="middle">Tax calculation</text>
+<path d="M520 140L520 150Q520 158 512 158L462 158Q454 158 454 166L454 176" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M560 140L560 150Q560 158 568 158L618 158Q626 158 626 166L626 176" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M454 226L454 236Q454 244 462 244L512 244Q520 244 520 252L520 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M626 226L626 236Q626 244 618 244L568 244Q560 244 560 252L560 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="466" y="90" width="148" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="540" y="119.9" text-anchor="middle">Permission checks</text>
+<rect x="384" y="176" width="140" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="454" y="195.9" font-weight="600" text-anchor="middle">billing/export</text>
+<text x="454" y="215.9" font-size="13" text-anchor="middle">CSV formatting</text>
+<rect x="556" y="176" width="140" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="626" y="205.9" text-anchor="middle">Cache access</text>
+<rect x="446" y="262" width="188" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="540" y="281.9" font-weight="600" text-anchor="middle">billing/domain</text>
+<text x="540" y="301.9" font-size="13" text-anchor="middle">Fields and tax calculation</text>
+<rect x="246" y="344" width="24" height="16" rx="3" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="278" y="357" font-size="13">Must read</text>
+<rect x="362" y="344" width="24" height="16" rx="3" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="394" y="357" font-size="13">Can skip</text>
+</svg>

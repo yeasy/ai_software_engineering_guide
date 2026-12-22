@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" width="720" height="276" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">A merge queue catches a behavioral conflict on a candidate commit</title>
+<desc id="d">PR #1 adds an export cache and PR #2 adds a status filter. Both passed the checks on their own branches and enter the merge queue in order. Candidate 1 is main plus PR #1. Integration tests pass, so the main branch advances to main plus PR #1. Candidate 2 is main plus PR #1 plus PR #2. The test that switches between filters fails, so PR #2 is returned for a cache key fix and the main branch stays as it is.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="276" fill="#FFFFFF"/>
+<text x="196" y="28" font-size="13" text-anchor="middle" fill="#525252">Contents of the candidate (blue: PR under test)</text>
+<text x="446" y="28" font-size="13" text-anchor="middle" fill="#525252">Integration tests</text>
+<text x="626" y="28" font-size="13" text-anchor="middle" fill="#525252">Outcome</text>
+<rect x="8" y="44" width="376" height="100" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="68" font-weight="600">Candidate 1</text>
+<rect x="22" y="82" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="74" y="111.9" font-weight="600" text-anchor="middle">main</text>
+<rect x="144" y="82" width="104" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="196" y="101.9" font-weight="600" text-anchor="middle">PR #1</text>
+<text x="196" y="121.9" font-size="13" text-anchor="middle">Cache</text>
+<text x="135" y="112" font-size="16" text-anchor="middle" fill="#525252">+</text>
+<rect x="8" y="164" width="376" height="100" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="188" font-weight="600">Candidate 2</text>
+<rect x="22" y="202" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="74" y="231.9" font-weight="600" text-anchor="middle">main</text>
+<rect x="144" y="202" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="196" y="221.9" font-weight="600" text-anchor="middle">PR #1</text>
+<text x="196" y="241.9" font-size="13" text-anchor="middle">Cache</text>
+<text x="135" y="232" font-size="16" text-anchor="middle" fill="#525252">+</text>
+<rect x="266" y="202" width="104" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="318" y="221.9" font-weight="600" text-anchor="middle">PR #2</text>
+<text x="318" y="241.9" font-size="13" text-anchor="middle">Status filter</text>
+<text x="257" y="232" font-size="16" text-anchor="middle" fill="#525252">+</text>
+<path d="M384 94L404 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M384 214L404 214" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="404" y="70" width="108" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="458" y="98.9" text-anchor="middle">Pass</text>
+<rect x="404" y="190" width="108" height="48" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="458" y="208.6" font-size="13" text-anchor="middle">Switching</text>
+<text x="458" y="228.6" font-size="13" text-anchor="middle">filters fails</text>
+<path d="M512 94L540 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M512 214L540 214" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<rect x="540" y="66" width="172" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="626" y="88.9" font-weight="600" text-anchor="middle">Advance main</text>
+<text x="626" y="108.9" font-size="13" text-anchor="middle">to main + PR #1</text>
+<rect x="540" y="182" width="172" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="626" y="202.9" font-weight="600" text-anchor="middle">Return PR #2</text>
+<text x="626" y="222.9" font-size="13" text-anchor="middle">for a cache key fix</text>
+<text x="626" y="242.9" font-size="13" text-anchor="middle">main is unchanged</text>
+</svg>

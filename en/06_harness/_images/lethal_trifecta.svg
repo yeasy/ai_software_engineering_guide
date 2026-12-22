@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Two cuts break the path of a leak caused by prompt injection</title>
+<desc id="d">The lethal trifecta is reading untrusted input, access to private data, and sending data out. Untrusted input such as customer tickets, external pages, and tool results reaches the agent session inside the sandbox, and a malicious instruction may arrive with it. Scoped credentials keep private data such as tenant bills and internal keys out, so the agent sees only sanitized logs and synthetic tenant data. The network sandbox stops data the agent tries to send over HTTP, email, or webhooks, because destinations outside the allowlist are blocked by default. Sending email, calling a webhook, or pushing to a protected branch goes through independent approval.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="316" fill="#FFFFFF"/>
+<rect x="272" y="36" width="186" height="272" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="365" y="60" font-size="13" text-anchor="middle" fill="#525252">Sandbox</text>
+<text x="86" y="48" font-size="13" font-weight="600" text-anchor="middle">Reads untrusted input</text>
+<rect x="8" y="60" width="156" height="76" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="86" y="82.9" font-weight="600" text-anchor="middle">Untrusted input</text>
+<text x="86" y="102.9" font-size="13" text-anchor="middle">Tickets, web pages,</text>
+<text x="86" y="122.9" font-size="13" text-anchor="middle">tool results</text>
+<text x="86" y="200" font-size="13" font-weight="600" text-anchor="middle">Accesses private data</text>
+<rect x="8" y="212" width="156" height="76" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="86" y="234.9" font-weight="600" text-anchor="middle">Private data</text>
+<text x="86" y="254.9" font-size="13" text-anchor="middle">Tenant bills,</text>
+<text x="86" y="274.9" font-size="13" text-anchor="middle">internal keys</text>
+<text x="634" y="48" font-size="13" font-weight="600" text-anchor="middle">Sends data out</text>
+<rect x="556" y="60" width="156" height="76" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="634" y="82.9" font-weight="600" text-anchor="middle">Outbound channels</text>
+<text x="634" y="102.9" font-size="13" text-anchor="middle">HTTP, email,</text>
+<text x="634" y="122.9" font-size="13" text-anchor="middle">webhooks</text>
+<rect x="288" y="72" width="154" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="365" y="102.9" font-weight="600" text-anchor="middle">Agent session</text>
+<rect x="288" y="212" width="154" height="76" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="365" y="234.9" font-weight="600" text-anchor="middle">Available data</text>
+<text x="365" y="254.9" font-size="13" text-anchor="middle">Sanitized logs,</text>
+<text x="365" y="274.9" font-size="13" text-anchor="middle">synthetic tenant data</text>
+<path d="M164 98L288 98" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="218" y="54" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">may carry a</text>
+<text x="218" y="71" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">malicious</text>
+<text x="218" y="88" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">instruction</text>
+<path d="M365 212L365 124" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M164 250L208 250" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M228 250L272 250" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#r)"/>
+<circle cx="218" cy="250" r="10" fill="#FFFFFF" stroke="#FA4D56" stroke-width="1.5"/><path d="M214.5 246.5L221.5 253.5M221.5 246.5L214.5 253.5" stroke="#FA4D56" stroke-width="1.8" stroke-linecap="round"/>
+<text x="218" y="211" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">scoped</text>
+<text x="218" y="228" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">credentials</text>
+<path d="M442 98L497 98" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M517 98L556 98" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#r)"/>
+<circle cx="507" cy="98" r="10" fill="#FFFFFF" stroke="#FA4D56" stroke-width="1.5"/><path d="M503.5 94.5L510.5 101.5M510.5 94.5L503.5 101.5" stroke="#FA4D56" stroke-width="1.8" stroke-linecap="round"/>
+<text x="508" y="130" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sandbox blocks</text>
+<text x="508" y="147" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">all but the</text>
+<text x="508" y="164" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">allowlist</text>
+<rect x="556" y="212" width="156" height="76" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="634" y="234.9" font-weight="600" text-anchor="middle">Independent approval</text>
+<text x="634" y="254.9" font-size="13" text-anchor="middle">Email, webhooks, and</text>
+<text x="634" y="274.9" font-size="13" text-anchor="middle">protected branches</text>
+<path d="M424 124L424 182Q424 190 432 190L500 190Q508 190 508 198L508 242Q508 250 516 250L556 250" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M646 212L646 136" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="638" y="180" font-size="13" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">if approved</text>
+</svg>

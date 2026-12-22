@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">改前互相依赖与改后单向依赖的对比</title>
+<desc id="d">左图为改前：权限校验、CSV 拼装、缓存读写、税率计算四个模块两两互相依赖，加一个字段要读 18 个文件，四个模块都要读。右图为改后：依赖只朝一个方向，权限校验在最外层，指向 billing/export 的 CSV 拼装和缓存读写，两者再指向最底层的 billing/domain，即字段定义与税率计算。加同一个字段只读 billing/export 和 billing/domain 中的 3 个文件，权限校验和缓存读写不必读。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="372" fill="#FFFFFF"/>
+<rect x="8" y="8" width="344" height="324" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="180" y="36" font-weight="600" text-anchor="middle">改前：四个模块互相依赖</text>
+<text x="180" y="58" font-size="13" text-anchor="middle" fill="#525252">加一个字段，要读 18 个文件</text>
+<rect x="368" y="8" width="344" height="324" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="540" y="36" font-weight="600" text-anchor="middle">改后：依赖只朝一个方向</text>
+<text x="540" y="58" font-size="13" text-anchor="middle" fill="#525252">加同一个字段，只读 3 个文件</text>
+<path d="M154 115L206 115" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M154 287L206 287" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M90 140L90 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M270 140L270 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M136 140L224 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M224 140L136 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="26" y="90" width="128" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="90" y="119.9" text-anchor="middle">权限校验</text>
+<rect x="206" y="90" width="128" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="270" y="119.9" text-anchor="middle">CSV 拼装</text>
+<rect x="26" y="262" width="128" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="90" y="291.9" text-anchor="middle">缓存读写</text>
+<rect x="206" y="262" width="128" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="270" y="291.9" text-anchor="middle">税率计算</text>
+<path d="M520 140L520 150Q520 158 512 158L462 158Q454 158 454 166L454 176" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M560 140L560 150Q560 158 568 158L618 158Q626 158 626 166L626 176" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M454 226L454 236Q454 244 462 244L512 244Q520 244 520 252L520 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M626 226L626 236Q626 244 618 244L568 244Q560 244 560 252L560 262" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="466" y="90" width="148" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="540" y="119.9" text-anchor="middle">权限校验</text>
+<rect x="384" y="176" width="140" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="454" y="195.9" font-weight="600" text-anchor="middle">billing/export</text>
+<text x="454" y="215.9" font-size="13" text-anchor="middle">CSV 拼装</text>
+<rect x="556" y="176" width="140" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="626" y="205.9" text-anchor="middle">缓存读写</text>
+<rect x="446" y="262" width="188" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="540" y="281.9" font-weight="600" text-anchor="middle">billing/domain</text>
+<text x="540" y="301.9" font-size="13" text-anchor="middle">字段定义与税率计算</text>
+<rect x="250" y="344" width="24" height="16" rx="3" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="282" y="357" font-size="13">需要阅读</text>
+<rect x="366" y="344" width="24" height="16" rx="3" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="398" y="357" font-size="13">不必阅读</text>
+</svg>

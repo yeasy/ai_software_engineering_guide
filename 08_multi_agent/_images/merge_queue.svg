@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" width="720" height="276" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">合并队列在候选提交上拦下语义冲突</title>
+<desc id="d">PR#1 增加导出缓存，PR#2 增加状态筛选，两者在各自分支上都已通过检查，依次进入合并队列。候选提交 1 由 main 加 PR#1 组成，集成验收通过，主干推进到 main 加 PR#1。候选提交 2 由 main 加 PR#1 加 PR#2 组成，连续切换筛选条件的测试失败，PR#2 退回修复缓存键，主干不变。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="276" fill="#FFFFFF"/>
+<text x="196" y="28" font-size="13" text-anchor="middle" fill="#525252">候选提交的内容（蓝色为本次验收的 PR）</text>
+<text x="446" y="28" font-size="13" text-anchor="middle" fill="#525252">集成验收</text>
+<text x="626" y="28" font-size="13" text-anchor="middle" fill="#525252">处理结果</text>
+<rect x="8" y="44" width="376" height="100" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="68" font-weight="600">候选提交 1</text>
+<rect x="22" y="82" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="74" y="111.9" font-weight="600" text-anchor="middle">main</text>
+<rect x="144" y="82" width="104" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="196" y="101.9" font-weight="600" text-anchor="middle">PR#1</text>
+<text x="196" y="121.9" font-size="13" text-anchor="middle">导出缓存</text>
+<text x="135" y="112" font-size="16" text-anchor="middle" fill="#525252">+</text>
+<rect x="8" y="164" width="376" height="100" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="22" y="188" font-weight="600">候选提交 2</text>
+<rect x="22" y="202" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="74" y="231.9" font-weight="600" text-anchor="middle">main</text>
+<rect x="144" y="202" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="196" y="221.9" font-weight="600" text-anchor="middle">PR#1</text>
+<text x="196" y="241.9" font-size="13" text-anchor="middle">导出缓存</text>
+<text x="135" y="232" font-size="16" text-anchor="middle" fill="#525252">+</text>
+<rect x="266" y="202" width="104" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="318" y="221.9" font-weight="600" text-anchor="middle">PR#2</text>
+<text x="318" y="241.9" font-size="13" text-anchor="middle">状态筛选</text>
+<text x="257" y="232" font-size="16" text-anchor="middle" fill="#525252">+</text>
+<path d="M384 94L404 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M384 214L404 214" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="404" y="70" width="108" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="458" y="98.9" text-anchor="middle">通过</text>
+<rect x="404" y="190" width="108" height="48" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="458" y="208.6" font-size="13" text-anchor="middle">连续切换筛选</text>
+<text x="458" y="228.6" font-size="13" text-anchor="middle">测试失败</text>
+<path d="M512 94L540 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M512 214L540 214" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<rect x="540" y="66" width="172" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="626" y="88.9" font-weight="600" text-anchor="middle">推进主干</text>
+<text x="626" y="108.9" font-size="13" text-anchor="middle">main + PR#1</text>
+<rect x="540" y="182" width="172" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="626" y="208.9" font-weight="600" text-anchor="middle">退回 PR#2，修复缓存键</text>
+<text x="626" y="228.9" font-size="13" text-anchor="middle">主干保持不变</text>
+</svg>
