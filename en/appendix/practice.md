@@ -39,7 +39,7 @@ python3 examples/discount.py
 python3 examples/verify.py
 ```
 
-The script compares four ways to handle out-of-order writes. It then reduces a long sequence of shopping cart operations to three steps that reproduce a failure and checks the fix against 3,298 valid sequences. Finally, it compares how much work two export implementations require when a new requirement arrives or a field changes.
+The script compares four ways to handle out-of-order writes. It then reduces a long sequence of shopping cart operations to three steps that reproduce a failure and checks the fix against 3,298 valid sequences. Finally, it counts the incorrect files produced when one of three copies of an export rule is missed and when internal notes leak into the export.
 
 ### Exercise 3. Viewports, Scrolling, and Obscured Controls (Section 7.4)
 
@@ -51,9 +51,9 @@ If you have Node.js, Playwright, and Chromium installed, run the following check
 node examples/check-layout.cjs
 ```
 
-### Exercise 4. Scoring, Task Categories, and Model Upgrades (Chapter 9)
+### Exercise 4. Scoring, Task Categories, and Delivery Costs (Chapter 9)
 
-[Chapter 9](../09_evals/README.md) shows how to test whether an agent follows critical rules without prompting. It also shows how to locate regressions by task category, include rework in delivery costs, and identify instructions that a new model may no longer need.
+[Chapter 9](../09_evals/README.md) shows how to test whether an agent follows critical rules without prompting. It also shows how to locate regressions by task category and include rework in delivery costs.
 
 ```bash
 python3 examples/eval.py

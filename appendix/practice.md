@@ -18,7 +18,7 @@ mdpress-cli build --format html --output _book/index.html
 
 结合[第三章](../03_intent/README.md)的决策记录、[第四章](../04_architecture/4.3_repo_knowledge.md)的 `AGENTS.md` 与技能规范，以及[第八章](../08_multi_agent/8.3_isolation.md)的工作区外资源隔离，用 `examples/AGENTS.md.example`、`examples/decision.txt` 和 `examples/SKILL.md.example` 做前两次实验，再运行一份共享测试夹具：
 
-1. 新开一个智能体会话，只给它 `examples/AGENTS.md.example` 和 `examples/decision.txt`，问它业务字段应按哪个日期计算，检验它能否顺着入口说明找到权威决策依据。
+1. 新开一个智能体会话，只给它 `examples/AGENTS.md.example` 和 `examples/decision.txt`，问它借阅记录里的归还日期应填哪个日期，检验它能否顺着入口说明找到权威决策依据。
 2. 运行隔离冲突演示脚本，或把 `examples/SKILL.md.example` 交给智能体按步骤核对，观察两个并发任务写入同一输出路径时为何会发生“各自单测通过、最终结果被覆盖”，以及按独立工作目录隔离后的变化：
 
 ```bash
@@ -39,7 +39,7 @@ python3 examples/discount.py
 python3 examples/verify.py
 ```
 
-脚本会演示：乱序保存下的四种实现对比、把复杂购物车失败序列缩减成 3 步最小复现路径（并在修复后通过 3,298 条有效序列验证），以及两套导出实现在新增需求与字段变更时的修改成本对比。
+脚本会演示：乱序保存下的四种实现对比、把复杂购物车失败序列缩减成 3 步最小复现路径（并在修复后通过 3,298 条有效序列验证），以及导出规则分放三处时漏改月报、误带内部备注，各产生几份错误文件。
 
 ### 练习三：浏览器视口、滚动遮挡与页面自查（对应第 7 章 7.4 节）
 
@@ -51,9 +51,9 @@ python3 examples/verify.py
 node examples/check-layout.cjs
 ```
 
-### 练习四：评测评分、按类别对照与模型升级归因（对应第 9 章）
+### 练习四：评测评分、按类别对照与交付成本（对应第 9 章）
 
-对应[第九章](../09_evals/README.md)的四项内容：检验智能体在没有提醒时能否守住红线，按任务类别定位退步，核对含返工在内的总交付成本，找出旧配置里多余的补丁指令。运行离线评测与模型迁移对照脚本：
+对应[第九章](../09_evals/README.md)的三项内容：检验智能体在没有提醒时能否守住红线，按任务类别定位退步，核对含返工在内的总交付成本。运行离线评测脚本：
 
 ```bash
 python3 examples/eval.py

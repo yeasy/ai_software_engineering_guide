@@ -40,7 +40,7 @@ async function run() {
         await page.getByRole('button', {name:'查询', exact:true}).click();
         await page.getByText(/东区第二综合服务中心/).waitFor();
         const hidden = await check(page, 'bug', prefix);
-        if (width === 390) assert.ok(hidden, '未能重现窄屏遮挡，请检查场景');
+        assert.equal(hidden, width === 390, '只有窄屏应出现遮挡');
         await check(page, 'ok', prefix);
         console.log(width, colorScheme, '旧版遮挡', hidden, '修复后检查通过');
         await page.close();
