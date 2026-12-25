@@ -1,6 +1,6 @@
 ## 配套项目与练习索引
 
-随书 `examples/` 目录提供 6 份离线可运行的 Python 练习脚本、1 份共享测试夹具、`AGENTS.md`、技能与决策样例各 1 份，以及 1 套浏览器页面验收练习。所有练习均使用合成数据，不依赖外部网络或正式服务。
+随书 [`examples/` 目录](https://github.com/yeasy/ai_software_engineering_guide/tree/main/examples)提供 6 份离线可运行的 Python 练习脚本、1 份共享测试夹具、`AGENTS.md`、技能与决策样例各 1 份，以及 1 套浏览器页面验收练习。所有练习均使用合成数据，不依赖外部网络或正式服务。
 
 Python 练习需要 Python 3.10 及以上版本（标准库自带 SQLite）。在仓库根目录运行命令，脚本仅使用内存或临时目录，结束后会自动清理。
 
@@ -19,7 +19,7 @@ mdpress-cli build --format html --output _book/index.html
 结合[第三章](../03_intent/README.md)的决策记录、[第四章](../04_architecture/4.3_repo_knowledge.md)的 `AGENTS.md` 与技能规范，以及[第八章](../08_multi_agent/8.3_isolation.md)的工作区外资源隔离，用 `examples/AGENTS.md.example`、`examples/decision.txt` 和 `examples/SKILL.md.example` 做前两次实验，再运行一份共享测试夹具：
 
 1. 新开一个智能体会话，只给它 `examples/AGENTS.md.example` 和 `examples/decision.txt`，问它借阅记录里的归还日期应填哪个日期，检验它能否顺着入口说明找到权威决策依据。
-2. 运行隔离冲突演示脚本，或把 `examples/SKILL.md.example` 交给智能体按步骤核对，观察两个并发任务写入同一输出路径时为何会发生“各自单测通过、最终结果被覆盖”，以及按独立工作目录隔离后的变化：
+2. 运行隔离冲突演示脚本，或把 `examples/SKILL.md.example` 交给智能体按步骤核对，观察读者和馆员两份报表先后写入同一输出路径时，后写的怎样覆盖先写的，让内部备注混进读者文件，再对比改用独立工作目录后的结果：
 
 ```bash
 python3 examples/evidence.py
@@ -45,7 +45,7 @@ python3 examples/verify.py
 
 对应[前言](../README.md)与[7.4 节](../07_verification/7.4_ui_acceptance.md)的快递查件页验收。在浏览器中打开 `examples/layout.html`，页面右上角有两个下拉框，一个切换甲版（宣传优先）与乙版（查询优先），另一个切换“有遮挡”与“已修复”。先在 390 × 844 手机视口下对比甲、乙两版的首屏信息顺序；再选“有遮挡”，查询测试单号 `QY001` 并滚到页底，观察底部固定帮助条对“重新查询”按钮下边框的 20 像素遮挡；最后切到“已修复”对比。
 
-如本机已安装 Node.js 与 Playwright，可运行自动化布局检查脚本，核对按钮底边上方 2 像素处能否接收点击：
+如本机已安装 Node.js、Playwright 与 Chromium，可运行自动化布局检查脚本，核对按钮底边上方 2 像素处能否接收点击：
 
 ```bash
 node examples/check-layout.cjs

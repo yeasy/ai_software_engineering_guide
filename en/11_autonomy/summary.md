@@ -10,7 +10,7 @@ Before enabling unattended overnight work, define completion criteria, provide i
 
 Attribution, license review, and responsibility for incidents cannot be handed to a tool. The engineers who submit and approve the code are accountable for it, and the organization that ships the software answers for it.
 
-When teams use similar agents, how should they divide the work? Which skills will new engineers need most? The [final chapter](../12_organization/README.md) explores these questions through a change from requirements to release.
+When every team can use similar agents, how will teams divide the work, how will engineers develop their skills, and what will only engineers be able to contribute? The [final chapter](../12_organization/README.md) first follows one change from requirements to release, then returns to the question that opened this book.
 
 **Questions for Discussion**
 

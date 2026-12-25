@@ -21,6 +21,8 @@ SKIP_DIRS = {
 }
 LINK_RE = re.compile(r"(!?)\[[^\]]*\]\(([^)\s]+(?:\s+\"[^\"]*\")?)\)")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
+# mdPress renders a paragraph that opens with a table or figure number as a caption.
+CAPTION_LIKE_RE = re.compile(r"^ {0,3}(?:表|图|Table|Figure) ?\d+-\d+")
 
 
 def iter_markdown_files() -> list[Path]:
@@ -111,6 +113,15 @@ def check_links(path: Path, text: str) -> list[str]:
     return issues
 
 
+def check_caption_like_paragraphs(path: Path, text: str) -> list[str]:
+    return [
+        f"{path.relative_to(ROOT)}:{line_no}: paragraph opens with a table or figure number "
+        "and would render as a caption; reword the opening"
+        for line_no, line in enumerate(strip_fenced_blocks(text).splitlines(), 1)
+        if CAPTION_LIKE_RE.match(line)
+    ]
+
+
 def check_summary_links() -> list[str]:
     summary = ROOT / "SUMMARY.md"
     if not summary.exists():
@@ -125,6 +136,7 @@ def main() -> int:
         text = path.read_text(encoding="utf-8", errors="ignore")
         issues.extend(check_fences(path, text))
         issues.extend(check_links(path, text))
+        issues.extend(check_caption_like_paragraphs(path, text))
     issues.extend(check_summary_links())
 
     if issues:

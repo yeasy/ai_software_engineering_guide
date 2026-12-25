@@ -1,6 +1,6 @@
 # Chapter 9. Evaluating and Selecting Models on Real Tasks
 
-On release day, a new model scored 8 percentage points higher on a leading public coding benchmark. A team of 12 engineers building a SaaS transaction platform immediately made it the default for all their coding agents.
+On release day, a new model scored 8 percentage points higher than its predecessor on a leading public coding benchmark. A team of 12 engineers building a SaaS transaction platform immediately made it the default for all their coding agents.
 
 The team handled simple tickets faster that first week. By Friday’s review, however, the team had seen the model miss tenant isolation checks four times in a row while working on TypeScript authorization logic and database migration scripts. While refactoring several modules, it also removed a field that older clients still needed. Engineers spent more time on rework that week than before.
 

@@ -6,4 +6,4 @@ The incident exposed a limit of line-by-line review. Reviewers cannot read code 
 
 **To have confidence in code generated at this pace, teams need several layers of verification.**
 
-This chapter examines why manual review falls behind and how to distribute verification across four layers. It shows how independent acceptance testing and mutation testing expose misleading results, then turns to impact analysis, contract testing, and regression diagnosis across modules. It concludes with visual and interaction testing and a risk-based approach to human review.
+This chapter examines why manual review falls behind and how to distribute verification across four layers. It shows how independent acceptance testing and mutation testing expose misleading results, then turns to contract testing, impact analysis, and regression diagnosis across modules. It concludes with visual and interaction testing and a risk-based approach to human review.

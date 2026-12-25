@@ -6,7 +6,7 @@ An agent can miss an instruction. Required checks run every time. When mistakes 
 
 Give the agent a small set of tools tailored to its task. Keep their output relevant and set clear stopping conditions to prevent false passes.
 
-Restrict both file and network access and issue short-lived credentials with minimal privileges to prevent accidental deletion. To defend against injection, isolate the whole agent process, including its tools and hooks. Break one element of the lethal trifecta to stop prompt injection from leaking data, and treat write access that changes state, such as pushing, deleting, or editing CI, as another outlet that needs isolation or approval. Test that these controls work.
+Restrict both file and network access and issue short-lived credentials with minimal privileges to limit the damage from mistakes. To defend against injection, isolate the whole agent process, including its tools and hooks. Break one element of the lethal trifecta to stop prompt injection from leaking data, and treat write access that changes state, such as pushing, deleting, or editing CI, as another outlet that needs isolation or approval. Test that these controls work.
 
 Before a large change, make sure the team can rebuild the environment and knows what checkpoints cover. Keep redacted execution traces to diagnose failures and build evaluation cases.
 

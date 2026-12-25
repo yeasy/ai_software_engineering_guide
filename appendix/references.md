@@ -20,39 +20,39 @@
 
 9. [Anthropic，How AI Assistance Impacts the Formation of Coding Skills](https://www.anthropic.com/research/AI-assistance-coding-skills)　[1.4](../01_intro/1.4_team.md)、[12.3](../12_organization/12.3_comprehension_pipeline.md)　1.4、12.3 引用数据：52 名工程师，测验平均得分 50% 与 67%
 
-10. [DORA，Clear and Communicated AI Stance](https://dora.dev/capabilities/clear-and-communicated-ai-stance/)　[1.4](../01_intro/1.4_team.md)、[12.3](../12_organization/12.3_comprehension_pipeline.md)
+10. [Addy Osmani，Comprehension Debt: The Hidden Cost of AI Generated Code](https://addyosmani.com/blog/comprehension-debt/)　[1.4](../01_intro/1.4_team.md)、[12.3](../12_organization/12.3_comprehension_pipeline.md)
 
-11. [GitClear，AI Copilot Code Quality: 2025 Data Suggests 4x Growth in Code Clones](https://www.gitclear.com/ai_assistant_code_quality_2025_research)　[2.3](../02_economics/2.3_entropy.md)　2.3 引用数据：2024 年复制粘贴占比首次超过移动代码
+11. [DORA，Clear and Communicated AI Stance](https://dora.dev/capabilities/clear-and-communicated-ai-stance/)　[1.4](../01_intro/1.4_team.md)、[12.3](../12_organization/12.3_comprehension_pipeline.md)
 
-12. [GitClear，The Maintainability Gap: AI Code Quality in 2026](https://www.gitclear.com/the_ai_code_quality_maintainability_gap)　[2.3](../02_economics/2.3_entropy.md)　2.3 引用数据：2022 年至 2026 年上半年，移动代码占比从 21% 降至 3.8%，复制粘贴占比从 9.4% 升至 15.7%；2 周内返工率比 2023 年高 15%；统计 6.23 亿处代码变更
+12. [GitClear，AI Copilot Code Quality: 2025 Data Suggests 4x Growth in Code Clones](https://www.gitclear.com/ai_assistant_code_quality_2025_research)　[2.3](../02_economics/2.3_entropy.md)　2.3 引用数据：2024 年复制粘贴占比首次超过移动代码
 
-13. [Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability](https://arxiv.org/abs/2507.00788)　[2.3](../02_economics/2.3_entropy.md)　2.3 引用数据：151 名参与者的两阶段受控实验，接手者的完成时间与代码质量无显著差异
+13. [GitClear，The Maintainability Gap: AI Code Quality in 2026](https://www.gitclear.com/the_ai_code_quality_maintainability_gap)　[2.3](../02_economics/2.3_entropy.md)　原文数据：2022 年至 2026 年上半年，移动代码占比从 21% 降至 3.8%，复制粘贴占比从 9.4% 升至 15.7%；2 周内返工率比 2023 年高 15%；统计 6.23 亿处代码变更
+
+14. [Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability](https://arxiv.org/abs/2507.00788)　[2.3](../02_economics/2.3_entropy.md)　原文数据：151 名参与者的两阶段受控实验，接手者的完成时间与代码质量无显著差异
 
 ### 第二部分：意图与架构
 
-14. [Michael Nygard，Documenting Architecture Decisions，2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)　[3.2](../03_intent/3.2_design_adr.md)
+15. [Michael Nygard，Documenting Architecture Decisions，2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)　[3.2](../03_intent/3.2_design_adr.md)
 
-15. [GitHub，Spec Kit](https://github.com/github/spec-kit)　[3.3](../03_intent/3.3_spec_plan.md)
+16. [GitHub，Spec Kit](https://github.com/github/spec-kit)　[3.3](../03_intent/3.3_spec_plan.md)
 
-16. [Kiro，Feature Specs](https://kiro.dev/docs/specs/feature-specs/)　[3.3](../03_intent/3.3_spec_plan.md)
+17. [Kiro，Feature Specs](https://kiro.dev/docs/specs/feature-specs/)　[3.3](../03_intent/3.3_spec_plan.md)
 
-17. [Cursor（现名 Grok Build），Best Practices for Coding with Agents](https://cursor.com/blog/agent-best-practices)　[3.3](../03_intent/3.3_spec_plan.md)
+18. [Cursor（现名 Grok Build），Best Practices for Coding with Agents](https://cursor.com/blog/agent-best-practices)　[3.3](../03_intent/3.3_spec_plan.md)
 
-18. [Spec-Driven Development as Prescribed and as Practiced](https://arxiv.org/abs/2608.25202)　[3.4](../03_intent/3.4_changes.md)
+19. [Spec-Driven Development as Prescribed and as Practiced](https://arxiv.org/abs/2608.25202)　[3.4](../03_intent/3.4_changes.md)
 
-19. [Chroma，Context Rot](https://www.trychroma.com/research/context-rot)　[4.1](../04_architecture/4.1_context_boundary.md)
+20. [Chroma，Context Rot](https://www.trychroma.com/research/context-rot)　[4.1](../04_architecture/4.1_context_boundary.md)
 
-20. [AGENTS.md](https://agents.md/)　[4.3](../04_architecture/4.3_repo_knowledge.md)
+21. [AGENTS.md](https://agents.md/)　[4.3](../04_architecture/4.3_repo_knowledge.md)
 
-21. [OpenAI，Harness engineering](https://openai.com/index/harness-engineering/)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[6.1](../06_harness/6.1_checks_over_prompts.md)、[6.4](../06_harness/6.4_checkpoints_traces.md)
-
-22. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404)　[9.4](../09_evals/9.4_experiments.md)　9.4 引用数据：运行耗时中位数降低 28.64%，输出 token 中位数降低 16.58%（10 个仓库、124 个 PR）
+22. [OpenAI，Harness engineering](https://openai.com/index/harness-engineering/)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[6.1](../06_harness/6.1_checks_over_prompts.md)、[6.4](../06_harness/6.4_checkpoints_traces.md)
 
 23. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　9.4 引用数据：推理成本平均上升 20% 以上，任务成功率总体未提高
 
 24. [Agent Skills，Specification](https://agentskills.io/specification)　[4.3](../04_architecture/4.3_repo_knowledge.md)
 
-25. [SkillsBench](https://arxiv.org/abs/2602.12670)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　4.3、9.4 引用数据：精选技能使平均通过率从 33.9% 升至 50.5%（8 个领域、87 项任务）
+25. [SkillsBench](https://arxiv.org/abs/2602.12670)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　原文数据：精选技能使平均通过率从 33.9% 升至 50.5%（8 个领域、87 项任务）
 
 26. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　4.3、9.4 引用数据：98 个技能中 92 个没有统计上显著的效果
 
@@ -154,40 +154,40 @@
 
 74. [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640)　[9.4](../09_evals/9.4_experiments.md)
 
-75. [OpenAI，Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)　[9.5](../09_evals/9.5_model_migration.md)
+75. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404)　[9.4](../09_evals/9.4_experiments.md)　原文数据：运行耗时中位数降低 28.64%，输出 token 中位数降低 16.58%（10 个仓库、124 个 PR）
+
+76. [OpenAI，Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)　[9.5](../09_evals/9.5_model_migration.md)
 
 ### 第四部分：放手与组织
 
-76. [Google SRE Workbook，Canarying Releases](https://sre.google/workbook/canarying-releases/)　[10.1](../10_operations/10.1_rollout.md)
+77. [Google SRE Workbook，Canarying Releases](https://sre.google/workbook/canarying-releases/)　[10.1](../10_operations/10.1_rollout.md)
 
-77. [Google SRE，Postmortem Culture](https://sre.google/sre-book/postmortem-culture/)　[10.4](../10_operations/10.4_incident_to_defense.md)
+78. [Google SRE，Postmortem Culture](https://sre.google/sre-book/postmortem-culture/)　[10.4](../10_operations/10.4_incident_to_defense.md)
 
-78. [GitHub Actions，Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)　[11.2](../11_autonomy/11.2_permissions.md)
+79. [GitHub Actions，Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)　[11.2](../11_autonomy/11.2_permissions.md)
 
-79. [GitHub，About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)　[11.2](../11_autonomy/11.2_permissions.md)
+80. [GitHub，About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)　[11.2](../11_autonomy/11.2_permissions.md)
 
-80. [OpenAI，Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)　[11.2](../11_autonomy/11.2_permissions.md)
+81. [OpenAI，Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)　[11.2](../11_autonomy/11.2_permissions.md)
 
-81. [AWS，Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html)　[11.2](../11_autonomy/11.2_permissions.md)
+82. [AWS，Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html)　[11.2](../11_autonomy/11.2_permissions.md)
 
-82. [Stripe API，Idempotent requests](https://docs.stripe.com/api/idempotent_requests)　[11.2](../11_autonomy/11.2_permissions.md)
+83. [Stripe API，Idempotent requests](https://docs.stripe.com/api/idempotent_requests)　[11.2](../11_autonomy/11.2_permissions.md)
 
-83. [Anthropic，Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)　[11.3](../11_autonomy/11.3_unattended.md)
+84. [Anthropic，Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)　[11.3](../11_autonomy/11.3_unattended.md)
 
-84. [GitHub Docs，Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)　[11.3](../11_autonomy/11.3_unattended.md)
+85. [GitHub Docs，Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)　[11.3](../11_autonomy/11.3_unattended.md)
 
-85. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[11.3](../11_autonomy/11.3_unattended.md)
+86. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[11.3](../11_autonomy/11.3_unattended.md)
 
-86. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
+87. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
 
-87. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
+88. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
 
-88. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
+89. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
 
-89. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
+90. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
 
-90. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[11.4](../11_autonomy/11.4_accountability.md)
+91. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[11.4](../11_autonomy/11.4_accountability.md)
 
-91. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)
-
-92. [Addy Osmani，Comprehension Debt: The Hidden Cost of AI Generated Code](https://addyosmani.com/blog/comprehension-debt/)　[12.3](../12_organization/12.3_comprehension_pipeline.md)
+92. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)
