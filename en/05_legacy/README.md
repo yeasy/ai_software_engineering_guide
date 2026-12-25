@@ -1,6 +1,8 @@
 # Chapter 5. Changing Legacy Systems Safely
 
-A company had run its ordering and billing system as a monolith for six years. Impressed by how quickly a coding agent refactored a demo project, an engineer asked it to clean up the core billing class, `OrderBillingProcessor`, and fix an occasional discrepancy in discounts. Fifteen minutes later, the agent proposed a clean division of the code into modules, along with 20 unit tests it had written itself. All of them passed. Two hours after deployment, the nightly reconciliation job failed to balance on all 1,200 multi-currency enterprise orders. Undocumented code in the pricing method wrote an exchange rate rounding cache that the invoice logic in the same class quietly read. The agent had removed that code as an unnecessary side effect.
+A company had run its ordering and billing system as a monolith for six years. Impressed by how quickly a coding agent refactored a demo project, an engineer asked it to clean up the core billing class, `OrderBillingProcessor`, and fix an occasional discrepancy in discounts. Fifteen minutes later, the agent proposed a clean division of the code into modules, along with 20 unit tests it had written itself. All of them passed.
+
+The change shipped that day. That night, the reconciliation job failed to balance on all 1,200 multi-currency enterprise orders. Undocumented code in the pricing method wrote an exchange rate rounding cache that the invoice logic in the same class quietly read. The agent had removed that code as an unnecessary side effect.
 
 A demo on a new project is easy to get right. Most engineering work involves older systems with incomplete documentation, gaps in test coverage, and years of accumulated dependencies.
 

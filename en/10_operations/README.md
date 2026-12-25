@@ -1,8 +1,10 @@
 # Chapter 10. Releases, Troubleshooting, and Recovery
 
-One afternoon, an engineering team used coding agents to merge 18 pull requests. Every automated check passed. Twenty minutes after the release reached all users, enterprise customers began reporting missing line items in billing exports. The engineer on call checked the change history. Across all 18 changes, no one on the team had written a single line by hand.
+On a Thursday morning, at the operations team’s request, an engineer had a coding agent write a batch job to archive trial tenants that had long since expired. The script finished in four seconds. Before long, employees at 420 paying companies could no longer log in. All of those companies had started on a trial years earlier, and the filter had not accounted for it.
 
-Release and troubleshooting practices once assumed that the author was nearby and knew what the change could affect. That assumption breaks down when agents sharply increase the rate of commits.
+The team wanted to restore service at once but hesitated. Rolling the whole database back to last night’s backup would erase every order from that morning. A second script from the agent to reverse the changes might overwrite records that support staff had just repaired.
+
+Release and troubleshooting practices once assumed that the author was nearby and knew what a change could affect. That assumption breaks down when agents sharply increase the pace of change.
 
 **When agents generate code rapidly and modify data directly, teams can no longer rely on the author’s knowledge to release, troubleshoot, or recover a system.**
 

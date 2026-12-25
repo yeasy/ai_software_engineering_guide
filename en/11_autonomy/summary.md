@@ -4,7 +4,7 @@
 
 Agents should verify facts within their permissions and present clear options when people must decide what to promise customers or how much risk to accept.
 
-Classify permissions into four levels by reversibility and external side effects. For irreversible actions, limit execution to approved targets that still qualify, cap retries and spending, and verify the status of requests using idempotency keys.
+Classify permissions into four levels by reversibility and external side effects. For irreversible actions, limit execution to approved targets that still qualify, cap retries and spending, and use idempotency keys or the provider’s records to resume safely after an interruption.
 
 Before enabling unattended overnight work, define completion criteria, provide independent checks, isolate the job in a sandbox, and enforce stopping conditions. The person who starts the task cannot approve and merge the result alone.
 

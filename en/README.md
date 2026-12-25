@@ -10,9 +10,9 @@ When AI writes the code, what work remains for software engineers? This book exp
 
 ## About This Book
 
-A developer asks an AI assistant to design a web page. The assistant produces a layout almost immediately.
+A developer asks an AI assistant to design a web page. The assistant produces a layout almost immediately and reports that it has checked the result.
 
-The developer sends back a screenshot and asks, “What problems do you see?” The assistant finds a long list of flaws.
+The developer opens the page on a phone and finds a button partly covered. Asked to look again, the assistant comes back with a long list of flaws.
 
 **If the flaws were so easy to spot, why did the assistant miss them the first time?**
 

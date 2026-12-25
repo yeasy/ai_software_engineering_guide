@@ -2,7 +2,7 @@
 
 **Coding agents deliver more reliably when the execution environment enforces rules, stopping conditions, and security boundaries. Longer prompts are no substitute.**
 
-An agent can miss an instruction. Required checks run every time. When mistakes recur, improve the checks and hooks before considering a different model.
+An agent may not follow an instruction. Required checks run every time. When mistakes recur, improve the checks and hooks before considering a different model.
 
 Give the agent a small set of tools tailored to its task. Keep their output relevant and set clear stopping conditions to prevent false passes.
 

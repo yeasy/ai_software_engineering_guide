@@ -42,7 +42,7 @@
 
 19. [Spec-Driven Development as Prescribed and as Practiced](https://arxiv.org/abs/2608.25202)　[3.4](../03_intent/3.4_changes.md)
 
-20. [Chroma，Context Rot](https://www.trychroma.com/research/context-rot)　[4.1](../04_architecture/4.1_context_boundary.md)
+20. [Chroma，Context Rot](https://www.trychroma.com/research/context-rot)　[LOCA-bench: Benchmarking Language Agents Under Controllable and Extreme Context Growth](https://arxiv.org/abs/2602.07962)　[4.1](../04_architecture/4.1_context_boundary.md)
 
 21. [AGENTS.md](https://agents.md/)　[4.3](../04_architecture/4.3_repo_knowledge.md)
 
@@ -70,7 +70,7 @@
 
 33. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：JUnit3 迁移到 JUnit4 时，约 87% 的 AI 生成代码未经修改即提交
 
-34. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：数千次运行中约 25% 的输出被模型裁判否决
+34. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[InfoQ，Rewriting All of Spotify's Code Base, All the Time（团队后来撤掉模型裁判）](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：数千次运行中约 25% 的输出被模型裁判否决
 
 ### 第三部分：约束与验证
 
@@ -90,7 +90,7 @@
 
 42. [Simon Willison，The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)　[6.3](../06_harness/6.3_sandbox_injection.md)
 
-43. [OWASP，Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)　[6.3](../06_harness/6.3_sandbox_injection.md)
+43. [OWASP，Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)　[Agent Data Injection Attacks are Realistic Threats to AI Agents](https://arxiv.org/abs/2607.05120)　[Who Is Prompt-Injecting Coding Agents?](https://arxiv.org/abs/2611.28763)　[6.3](../06_harness/6.3_sandbox_injection.md)
 
 44. [Claude Code，Bash sandboxing overview](https://code.claude.com/docs/en/sandboxing)　[6.3](../06_harness/6.3_sandbox_injection.md)
 
@@ -98,13 +98,13 @@
 
 46. [Claude Code，Checkpointing](https://code.claude.com/docs/en/checkpointing)　[6.4](../06_harness/6.4_checkpoints_traces.md)
 
-47. [Meta，Diff Risk Score: AI-Driven Risk-Aware Software Development](https://engineering.fb.com/2025/08/06/developer-tools/diff-risk-score-drs-ai-risk-aware-software-development-meta/)　[7.1](../07_verification/7.1_review_crisis.md)
+47. [Meta，Diff Risk Score: AI-Driven Risk-Aware Software Development](https://engineering.fb.com/2025/08/06/developer-tools/diff-risk-score-drs-ai-risk-aware-software-development-meta/)　[Automating Low-Risk Code Review at Meta](https://arxiv.org/abs/2605.30208)　[7.1](../07_verification/7.1_review_crisis.md)
 
 48. [Addy Osmani，Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/)　[7.1](../07_verification/7.1_review_crisis.md)
 
 49. [PITest，Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/)　[7.2](../07_verification/7.2_independent_acceptance.md)
 
-50. [OpenAI，Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)　[7.2](../07_verification/7.2_independent_acceptance.md)、[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：SWE-Bench Pro 约 30% 的题目有缺陷
+50. [OpenAI，Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)　[SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark](https://arxiv.org/abs/2610.24206)　[7.2](../07_verification/7.2_independent_acceptance.md)、[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：SWE-Bench Pro 约 30% 的题目有缺陷
 
 51. [Hypothesis，Stateful tests](https://hypothesis.readthedocs.io/en/latest/stateful.html)　[7.2](../07_verification/7.2_independent_acceptance.md)
 
@@ -152,7 +152,7 @@
 
 73. [Anthropic，Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy)　[9.3](../09_evals/9.3_grading_diagnosis.md)、[11.1](../11_autonomy/11.1_ask_or_check.md)
 
-74. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)　[9.3](../09_evals/9.3_grading_diagnosis.md)
+74. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)　[Judging the Judges](https://arxiv.org/abs/2604.23178)　[9.3](../09_evals/9.3_grading_diagnosis.md)
 
 75. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198)　[9.3](../09_evals/9.3_grading_diagnosis.md)
 
@@ -176,13 +176,13 @@
 
 84. [AWS，Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html)　[11.2](../11_autonomy/11.2_permissions.md)
 
-85. [Stripe API，Idempotent requests](https://docs.stripe.com/api/idempotent_requests)　[11.2](../11_autonomy/11.2_permissions.md)
+85. [Stripe API，Idempotent requests](https://docs.stripe.com/api/idempotent_requests)　[Stripe，Advanced error handling](https://docs.stripe.com/error-low-level)　[11.2](../11_autonomy/11.2_permissions.md)
 
 86. [Anthropic，Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)　[11.3](../11_autonomy/11.3_unattended.md)
 
 87. [GitHub Docs，Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)　[11.3](../11_autonomy/11.3_unattended.md)
 
-88. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[11.3](../11_autonomy/11.3_unattended.md)
+88. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[GitHub Changelog，Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)　[11.3](../11_autonomy/11.3_unattended.md)
 
 89. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
 
@@ -192,6 +192,6 @@
 
 92. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
 
-93. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[11.4](../11_autonomy/11.4_accountability.md)
+93. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[Veracode，GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/)　[11.4](../11_autonomy/11.4_accountability.md)
 
 94. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)

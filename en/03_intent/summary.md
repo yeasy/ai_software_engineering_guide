@@ -6,7 +6,7 @@ Document the scope, exclusions, and basis for each rule. Before coding, have the
 
 Use the design document to establish who owns the data. Record rejected alternatives and conditions for reconsideration in an ADR so that agents do not repeat past mistakes.
 
-Executable specifications, business invariants, and shared cases keep independent implementations consistent. Review the plan before complex changes and keep documentation light for small fixes.
+Executable specifications, business invariants, and shared cases keep independent implementations consistent. Review the plan before complex changes.
 
 Turn each change into a clear statement of scope. Have the agent list every place the rule applies, regardless of wording, and review the list before it edits anything. Add a failing test before changing the implementation, and finish high-risk changes with a blind check in a fresh session. Keep a single copy of volatile lists and configuration, and update current documents and test cases whenever the rule changes.
 

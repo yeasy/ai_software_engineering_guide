@@ -1,6 +1,6 @@
 # Chapter 7. Layered Verification and Risk-Based Review
 
-In five minutes, a coding agent submitted a 1,200-line pull request with 30 passing unit tests. After examining two changes of similar size, the reviewer was too tired to read another. A glance at the API names and the passing test results was enough to approve the change. Two hours after release, every bill exported for an existing customer was missing a page.
+Users of a collaborative document editor kept reporting the same problem. Text they had just written was reverting to the previous draft. The team traced the fault to a 1,200-line pull request. A coding agent had written it in five minutes, along with 30 passing unit tests. The reviewer had already examined two changes of similar size that day and was too tired to read another, so a glance at the API names and test results was enough to approve it.
 
 The incident exposed a limit of line-by-line review. Reviewers cannot read code as fast as agents can produce it. Even a conscientious reviewer will struggle to keep up.
 

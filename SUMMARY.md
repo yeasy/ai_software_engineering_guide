@@ -44,7 +44,7 @@
 ## 第三部分：约束与验证
 
 - [第六章：Harness：把约束写进运行环境](06_harness/README.md)
-  - [6.1 说明会漏读，检查必执行](06_harness/6.1_checks_over_prompts.md)
+  - [6.1 说明会失效，检查必执行](06_harness/6.1_checks_over_prompts.md)
   - [6.2 为智能体设计工具与反馈回路](06_harness/6.2_tools_loops.md)
   - [6.3 沙箱、凭据与提示注入防线](06_harness/6.3_sandbox_injection.md)
   - [6.4 检查点与执行轨迹](06_harness/6.4_checkpoints_traces.md)

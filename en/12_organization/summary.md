@@ -8,7 +8,7 @@ Product managers, designers, testers, and engineers increasingly concentrate on 
 
 To limit comprehension debt and train future senior engineers, require PR authors to explain their changes. Give engineers regular troubleshooting practice, a chance to observe high-risk reviews, and specific exercises in the fundamentals without AI. Keep useful tools available in daily work.
 
-As the marginal cost of writing code approaches zero, engineers remain indispensable for defining problems, managing complexity, checking evidence independently, and taking ultimate responsibility.
+As code becomes cheap to produce, engineers remain indispensable for defining problems, managing complexity, checking evidence independently, and taking ultimate responsibility.
 
 Whatever tools you use, I hope these principles and practices help you and your team build software people can rely on.
 

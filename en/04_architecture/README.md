@@ -1,6 +1,6 @@
 # Chapter 4. Encoding Constraints in the Codebase
 
-The requirements and specification for a change to a multitenant SaaS application were precise. The team needed to add a tax ID field (`tax_id`) to the monthly invoice export. A coding agent followed references through 18 files covering billing, permissions, caching, and the front end. It also loaded three months of export logs from the test environment. Every unit test passed. In production, the change broke the format of invoice fields sent to enterprise customers via webhooks. It also introduced a 40 MB reporting dependency.
+A team working on a multitenant SaaS application needed to add a tax ID field (`tax_id`) to the monthly invoice export. The requirements and specification were precise. A coding agent followed references through 18 files covering billing, permissions, caching, and the front end. It also ran broad searches through three months of export logs in the test environment, pulling thousands of lines into its context. The change it submitted copied a field name the team had since retired and altered the permission checks along the way. The reviewer spent an afternoon working out why one new field had touched so much code.
 
 The problem lay in the structure of the codebase. Tangled modules can quickly fill an agent’s context window. Weakly typed interfaces can let invalid states pass unnoticed.
 
