@@ -39,4 +39,4 @@
 | pass@k 与 pass^k | pass@k / pass^k | 同题独立运行 $k$ 次，至少成功 1 次的概率（`pass@k`，衡量探索上限）与 $k$ 次全部成功的概率（`pass^k`，衡量生产可靠性）。 | [9.4 节](../09_evals/9.4_experiments.md) |
 | 消融对照 | ablation study | 冻结其他条件、每次只移除或增补一项说明、技能或工具，测量该组件真实净收益的对照方法。 | [9.4 节](../09_evals/9.4_experiments.md) |
 | 幂等性 | idempotency | 同一业务请求或恢复脚本因中断重试执行多次时，对外部系统产生的结果与执行一次完全相同的性质。 | [10.3 节](../10_operations/10.3_recovery.md) |
-| 无人值守智能体 | unattended agent | 在夜间或后台脱离实时人工交互、按预设完成标准、沙箱边界与熔断上限自主执行并提交待人工审批 PR 的编码智能体。 | [11.3 节](../11_autonomy/11.3_unattended.md) |
+| 无人值守智能体 | unattended agent | 在夜间或后台独立运行、没有人实时盯着的编码智能体。它按预设的完成标准、沙箱边界和熔断上限工作，最后提交 PR 等人审批。 | [11.3 节](../11_autonomy/11.3_unattended.md) |
