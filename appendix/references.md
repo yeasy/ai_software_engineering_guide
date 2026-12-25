@@ -108,86 +108,90 @@
 
 51. [Hypothesis，Stateful tests](https://hypothesis.readthedocs.io/en/latest/stateful.html)　[7.2](../07_verification/7.2_independent_acceptance.md)
 
-52. [Pact](https://pact.io/)　[7.3](../07_verification/7.3_contracts_regression.md)
+52. [Are Coding Agents Generating Over-Mocked Tests?](https://arxiv.org/abs/2602.00409)　[7.2](../07_verification/7.2_independent_acceptance.md)　原文数据：修改测试的提交中，智能体有 36% 加入了 mock，非智能体为 26%
 
-53. [Git，git-bisect Documentation](https://git-scm.com/docs/git-bisect)　[7.3](../07_verification/7.3_contracts_regression.md)
+53. [Evaluating Test-Suite Reduction in Real Software Evolution](https://doi.org/10.1145/3213846.3213875)　[7.2](../07_verification/7.2_independent_acceptance.md)　原文数据：在 32 个项目的 1,478 次失败构建中，精简后的测试集最多有 52.2% 没能检出原测试集发现的全部缺陷
 
-54. [GOV.UK，Button](https://design-system.service.gov.uk/components/button/)　[7.4](../07_verification/7.4_ui_acceptance.md)
+54. [Pact](https://pact.io/)　[7.3](../07_verification/7.3_contracts_regression.md)
 
-55. [W3C，Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html)　[7.4](../07_verification/7.4_ui_acceptance.md)
+55. [Git，git-bisect Documentation](https://git-scm.com/docs/git-bisect)　[7.3](../07_verification/7.3_contracts_regression.md)
 
-56. [Storybook，Visual tests](https://storybook.js.org/docs/writing-tests/visual-testing)　[7.4](../07_verification/7.4_ui_acceptance.md)
+56. [GOV.UK，Button](https://design-system.service.gov.uk/components/button/)　[7.4](../07_verification/7.4_ui_acceptance.md)
 
-57. [Uber，Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/)　[7.5](../07_verification/7.5_risk_review.md)
+57. [W3C，Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html)　[7.4](../07_verification/7.4_ui_acceptance.md)
 
-58. [DORA，Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/)　[7.5](../07_verification/7.5_risk_review.md)
+58. [Storybook，Visual tests](https://storybook.js.org/docs/writing-tests/visual-testing)　[7.4](../07_verification/7.4_ui_acceptance.md)
 
-59. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893)　[8.1](../08_multi_agent/8.1_when_single.md)　8.1 引用数据：隐藏测试通过率提高约 1 到 5 个百分点，费用最高 3.8 倍
+59. [Uber，Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/)　[7.5](../07_verification/7.5_risk_review.md)
 
-60. [CooperBench](https://arxiv.org/abs/2601.13295)　[8.1](../08_multi_agent/8.1_when_single.md)　8.1 引用数据：协作时成功率平均低 30%
+60. [DORA，Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/)　[7.5](../07_verification/7.5_risk_review.md)
 
-61. [Anthropic，Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler)　[8.1](../08_multi_agent/8.1_when_single.md)、[8.2](../08_multi_agent/8.2_task_split.md)　8.1 引用数据：16 个智能体修复同一个 bug 并互相覆盖
+61. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893)　[8.1](../08_multi_agent/8.1_when_single.md)　8.1 引用数据：隐藏测试通过率提高约 1 到 5 个百分点，费用最高 3.8 倍
 
-62. [Cursor，Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents)　[8.1](../08_multi_agent/8.1_when_single.md)、[8.2](../08_multi_agent/8.2_task_split.md)　8.1 引用数据：20 个智能体的吞吐相当于两三个
+62. [CooperBench](https://arxiv.org/abs/2601.13295)　[8.1](../08_multi_agent/8.1_when_single.md)　8.1 引用数据：协作时成功率平均低 30%
 
-63. [Cognition，Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working)　[8.1](../08_multi_agent/8.1_when_single.md)
+63. [Anthropic，Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler)　[8.1](../08_multi_agent/8.1_when_single.md)、[8.2](../08_multi_agent/8.2_task_split.md)　8.1 引用数据：16 个智能体修复同一个 bug 并互相覆盖
 
-64. [GitHub，Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)　[8.4](../08_multi_agent/8.4_merge_queue.md)
+64. [Cursor，Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents)　[8.1](../08_multi_agent/8.1_when_single.md)、[8.2](../08_multi_agent/8.2_task_split.md)　8.1 引用数据：20 个智能体的吞吐相当于两三个
 
-65. [SLSA，Provenance](https://slsa.dev/spec/v1.2/provenance)　[8.4](../08_multi_agent/8.4_merge_queue.md)、[11.4](../11_autonomy/11.4_accountability.md)
+65. [Cognition，Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working)　[8.1](../08_multi_agent/8.1_when_single.md)
 
-66. [OpenAI，Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：500 道经人工确认的题目
+66. [GitHub，Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)　[8.4](../08_multi_agent/8.4_merge_queue.md)
 
-67. [METR，Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：3 个仓库的 4 位维护者复核 296 个补丁，约一半不会被合并
+67. [SLSA，Provenance](https://slsa.dev/spec/v1.2/provenance)　[8.4](../08_multi_agent/8.4_merge_queue.md)、[11.4](../11_autonomy/11.4_accountability.md)
 
-68. [Anthropic，Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)　[9.1](../09_evals/9.1_benchmarks.md)、[9.2](../09_evals/9.2_dataset.md)、[9.3](../09_evals/9.3_grading_diagnosis.md)、[9.4](../09_evals/9.4_experiments.md)
+68. [OpenAI，Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：500 道经人工确认的题目
 
-69. [SWE-bench，GitHub Repository](https://github.com/SWE-bench/SWE-bench)　[9.2](../09_evals/9.2_dataset.md)
+69. [METR，Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：3 个仓库的 4 位维护者复核 296 个补丁，约一半不会被合并
 
-70. [Trustworthiness of Coding Agents](https://arxiv.org/abs/2612.11858)　[9.3](../09_evals/9.3_grading_diagnosis.md)
+70. [Anthropic，Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)　[9.1](../09_evals/9.1_benchmarks.md)、[9.2](../09_evals/9.2_dataset.md)、[9.3](../09_evals/9.3_grading_diagnosis.md)、[9.4](../09_evals/9.4_experiments.md)
 
-71. [Anthropic，Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy)　[9.3](../09_evals/9.3_grading_diagnosis.md)、[11.1](../11_autonomy/11.1_ask_or_check.md)
+71. [SWE-bench，GitHub Repository](https://github.com/SWE-bench/SWE-bench)　[9.2](../09_evals/9.2_dataset.md)
 
-72. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)　[9.3](../09_evals/9.3_grading_diagnosis.md)
+72. [Trustworthiness of Coding Agents](https://arxiv.org/abs/2612.11858)　[9.3](../09_evals/9.3_grading_diagnosis.md)
 
-73. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198)　[9.3](../09_evals/9.3_grading_diagnosis.md)
+73. [Anthropic，Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy)　[9.3](../09_evals/9.3_grading_diagnosis.md)、[11.1](../11_autonomy/11.1_ask_or_check.md)
 
-74. [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640)　[9.4](../09_evals/9.4_experiments.md)
+74. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)　[9.3](../09_evals/9.3_grading_diagnosis.md)
 
-75. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404)　[9.4](../09_evals/9.4_experiments.md)　原文数据：运行耗时中位数降低 28.64%，输出 token 中位数降低 16.58%（10 个仓库、124 个 PR）
+75. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198)　[9.3](../09_evals/9.3_grading_diagnosis.md)
 
-76. [OpenAI，Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)　[9.5](../09_evals/9.5_model_migration.md)
+76. [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640)　[9.4](../09_evals/9.4_experiments.md)
+
+77. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404)　[9.4](../09_evals/9.4_experiments.md)　原文数据：运行耗时中位数降低 28.64%，输出 token 中位数降低 16.58%（10 个仓库、124 个 PR）
+
+78. [OpenAI，Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)　[9.5](../09_evals/9.5_model_migration.md)
 
 ### 第四部分：放手与组织
 
-77. [Google SRE Workbook，Canarying Releases](https://sre.google/workbook/canarying-releases/)　[10.1](../10_operations/10.1_rollout.md)
+79. [Google SRE Workbook，Canarying Releases](https://sre.google/workbook/canarying-releases/)　[10.1](../10_operations/10.1_rollout.md)
 
-78. [Google SRE，Postmortem Culture](https://sre.google/sre-book/postmortem-culture/)　[10.4](../10_operations/10.4_incident_to_defense.md)
+80. [Google SRE，Postmortem Culture](https://sre.google/sre-book/postmortem-culture/)　[10.4](../10_operations/10.4_incident_to_defense.md)
 
-79. [GitHub Actions，Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)　[11.2](../11_autonomy/11.2_permissions.md)
+81. [GitHub Actions，Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)　[11.2](../11_autonomy/11.2_permissions.md)
 
-80. [GitHub，About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)　[11.2](../11_autonomy/11.2_permissions.md)
+82. [GitHub，About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)　[11.2](../11_autonomy/11.2_permissions.md)
 
-81. [OpenAI，Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)　[11.2](../11_autonomy/11.2_permissions.md)
+83. [OpenAI，Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)　[11.2](../11_autonomy/11.2_permissions.md)
 
-82. [AWS，Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html)　[11.2](../11_autonomy/11.2_permissions.md)
+84. [AWS，Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html)　[11.2](../11_autonomy/11.2_permissions.md)
 
-83. [Stripe API，Idempotent requests](https://docs.stripe.com/api/idempotent_requests)　[11.2](../11_autonomy/11.2_permissions.md)
+85. [Stripe API，Idempotent requests](https://docs.stripe.com/api/idempotent_requests)　[11.2](../11_autonomy/11.2_permissions.md)
 
-84. [Anthropic，Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)　[11.3](../11_autonomy/11.3_unattended.md)
+86. [Anthropic，Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)　[11.3](../11_autonomy/11.3_unattended.md)
 
-85. [GitHub Docs，Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)　[11.3](../11_autonomy/11.3_unattended.md)
+87. [GitHub Docs，Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)　[11.3](../11_autonomy/11.3_unattended.md)
 
-86. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[11.3](../11_autonomy/11.3_unattended.md)
+88. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[11.3](../11_autonomy/11.3_unattended.md)
 
-87. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
+89. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
 
-88. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
+90. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
 
-89. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
+91. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
 
-90. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
+92. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
 
-91. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[11.4](../11_autonomy/11.4_accountability.md)
+93. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[11.4](../11_autonomy/11.4_accountability.md)
 
-92. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)
+94. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)
