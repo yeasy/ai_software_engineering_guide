@@ -11,17 +11,27 @@ async function check(page, mode, prefix) {
   const button = page.getByRole('button', {name:'重新查询'});
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.screenshot({path: prefix + '-' + mode + '.png'});
-  const covered = await button.evaluate(b => {
+  const {x, y, covered} = await button.evaluate(b => {
     const r = b.getBoundingClientRect();
-    // 取按钮底边上方两像素，核实实际接收点击的对象。
-    const target = document.elementFromPoint(r.x + r.width / 2, r.bottom - 2);
-    return !b.contains(target);
+    const x = r.x + r.width / 2, y = r.bottom - 2;
+    return {x, y, covered: !b.contains(document.elementFromPoint(x, y))};
   });
+  await page.mouse.click(x, y);
+  const returned = await page.locator('input').evaluate(el =>
+    document.activeElement === el && el.value === 'QY001');
+  assert.equal(returned, !covered, prefix + ' 底边点击结果不符');
+  if (covered) await page.keyboard.press('Escape');
   if (mode === 'ok') {
     assert.equal(covered, false, prefix + ' 修复后下边缘仍不可点');
-    await button.click();
-    assert.ok(await page.locator('input').evaluate(el =>
-      document.activeElement === el && el.value === 'QY001'));
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const visible = await button.evaluate(b => {
+      const r = b.getBoundingClientRect();
+      const bar = document.querySelector('footer').getBoundingClientRect();
+      return document.activeElement === b && r.left >= 0 && r.right <= innerWidth &&
+        r.top >= 0 && r.bottom <= Math.min(innerHeight, bar.top);
+    });
+    assert.ok(visible, prefix + ' 按钮获得键盘焦点后被遮挡');
   }
   return covered;
 }

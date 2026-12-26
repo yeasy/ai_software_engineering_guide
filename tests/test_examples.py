@@ -2,6 +2,8 @@
 
 import json
 import re
+import runpy
+import shutil
 import subprocess
 import sys
 import unittest
@@ -27,13 +29,86 @@ def table_rows(edition):
 class ExampleTests(unittest.TestCase):
     def test_scripts_run(self):
         for edition in EDITIONS:
-            for name in ("discount.py", "compare.py"):
+            for name in ("discount.py", "compare.py", "verify.py"):
                 with self.subTest(edition=edition.name, script=name):
                     result = subprocess.run(
                         [sys.executable, "-X", "utf8", str(edition / "examples" / name)],
                         capture_output=True, text=True, encoding="utf-8",
                     )
                     self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(shutil.which("node"), "Requires Node.js with TypeScript support")
+    def test_cents_are_checked_before_conversion(self):
+        probe = subprocess.run(["node", "-p", 'typeof require("node:module").stripTypeScriptTypes'],
+                               text=True, capture_output=True)
+        if probe.stdout.strip() != "function":
+            self.skipTest("Node.js lacks stripTypeScriptTypes")
+        for edition in EDITIONS:
+            text = (edition / "04_architecture/4.2_types_invariants.md").read_text(encoding="utf-8")
+            functions = re.findall(r"function toCents\(.*?\n\}", text, re.S)
+            script = """
+const assert = require('node:assert/strict');
+const source = require('node:module').stripTypeScriptTypes(process.argv[1]);
+const parse = new Function(source + '\\nreturn toCents;')();
+assert.throws(() => parse(JSON.parse('199.00000000000001')));
+for (const bad of ['199.00000000000001', '-1', '1e2', '', ' 1', '9007199254740992'])
+  assert.throws(() => parse(bad));
+for (const good of ['0', '199', '9007199254740991']) assert.equal(parse(good), Number(good));
+"""
+            with self.subTest(edition=edition.name):
+                result = subprocess.run(["node", "-e", script, "\n".join(functions)],
+                                        text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_pairing_depends_on_task_ids_only(self):
+        for edition in EDITIONS:
+            functions = runpy.run_path(str(edition / "examples/compare.py"))
+            old, new = functions["OLD"], functions["NEW"]
+            paired = functions["paired_runs"]
+            expected = paired(old, new)
+
+            def shuffled(batch):
+                return {name: " ".join(reversed(tasks.split()))
+                        for name, tasks in reversed(batch.items())}
+
+            self.assertEqual(paired(old, shuffled(new)), expected)
+            self.assertEqual(paired(shuffled(old), new), expected)
+            first = next(iter(new))
+            values = new[first].split()
+            for bad in (values[1:], [values[1], *values[1:]], ["extra:111", *values[1:]]):
+                with self.assertRaises(ValueError):
+                    paired(old, {**new, first: " ".join(bad)})
+
+    def test_reopening_fences_off_delayed_saves(self):
+        for edition, policy in zip(EDITIONS, ("只收较新稿", "Keep newest revision")):
+            save = runpy.run_path(str(edition / "examples/verify.py"))["save"]
+            old = [(1, 9, "old 9"), (1, 10, "old 10")]
+            for late in (old, old[::-1]):
+                with self.subTest(edition=edition.name, late=late):
+                    text, conflicts = save([(2, 9, "new"), *late], policy,
+                                           session=2, stored=(8, "base"))
+                    self.assertEqual(text, "new")
+                    self.assertCountEqual(conflicts, old)
+
+    def test_rounding_never_makes_a_line_negative(self):
+        for edition in EDITIONS:
+            funcs = runpy.run_path(str(edition / "examples/discount.py"))
+            for count, price in ((80, "2.50"), (20000, "0.01"), (4000, "0.05")):
+                items = [("", price)] * count + [("B", "300.00")]
+                with self.subTest(edition=edition.name, count=count):
+                    for shares in (funcs["cart"](items)[1], funcs["checkout"](items)):
+                        self.assertEqual(sum(shares), Decimal("30"))
+                        self.assertEqual(shares[-1], 0)
+                        self.assertTrue(all(0 <= x <= Decimal(price) for x in shares))
+
+    def test_fixture_catches_brand_and_price_tie_errors(self):
+        for edition in EDITIONS:
+            cases = json.loads((edition / FIXTURE).read_text(encoding="utf-8"))
+            orders = {case["id"]: case for case in cases["orders"]}
+            self.assertEqual(orders["M7"]["items"], [["", "150.00"], ["B", "100.00"]])
+            self.assertEqual(orders["F4"]["shares"], ["13.96", "13.95", "2.09"])
+            refund = next(case for case in cases["refunds"] if case["id"] == "F5")
+            self.assertEqual(refund["refund"], "86.04")
 
     def test_editions_share_one_fixture(self):
         self.assertEqual(*((edition / FIXTURE).read_bytes() for edition in EDITIONS))
@@ -49,7 +124,7 @@ class ExampleTests(unittest.TestCase):
                 with self.subTest(edition=edition.name, case=key):
                     prices = [Decimal(price) for _, price in order["items"]]
                     self.assertEqual(numbers(rows[key][0])[:len(prices)], prices)
-                    if key == "F1":
+                    if key in {"F1", "F4"}:
                         self.assertEqual(numbers(rows[key][1])[:3], [Decimal(s) for s in order["shares"]])
                         continue
                     self.assertEqual(numbers(rows[key][1]), [Decimal(order["eligible"])])

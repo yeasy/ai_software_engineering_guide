@@ -11,6 +11,27 @@ CASES = json.loads(
 CENT = Decimal("0.01")
 
 
+def adjust(prices, shares, discount, cent, bug=None):
+    """Apply one cent at a time, highest price first. Keep the original order for ties."""
+    remainder = discount - sum(shares)
+    if not remainder:
+        return
+    indices = list(range(len(prices)))
+    if bug == "prefer the last tied item":
+        indices.reverse()
+    indices.sort(key=prices.__getitem__, reverse=True)
+    if bug == "adjust the last item":
+        indices = reversed(range(len(prices)))
+    change = cent if remainder > 0 else -cent
+    for i in indices:
+        if 0 <= shares[i] + change <= prices[i]:
+            shares[i] += change
+            remainder -= change
+            if not remainder:
+                return
+    raise ValueError("Cannot allocate discount")
+
+
 def cart(items):
     """Preview an order using integers in hundredths of a yuan.
 
@@ -23,29 +44,30 @@ def cart(items):
     shares = [0] * len(items)
     if eligible >= threshold:
         shares = [(2 * c * discount + eligible) // (2 * eligible) for c in cents]
-        shares[cents.index(max(cents))] += discount - sum(shares)
+        adjust(cents, shares, discount, 1)
     short = max(threshold - eligible, 0)
     return Decimal(eligible) / 100, [Decimal(s) / 100 for s in shares], Decimal(short) / 100
 
 
 def checkout(items, bug=None):
-    """Settle an order with a separate Decimal implementation and return the recorded shares.
+    """Calculate shares with Decimal, then use the same rounding adjustment as the cart.
 
     Use bug to inject one of the errors described in Section 3.3.
     """
     threshold, discount = Decimal(CASES["threshold"]), Decimal(CASES["discount"])
-    excluded = [] if bug == "allocate to every item" else CASES["excluded"]
-    prices = [Decimal(price) if brand not in excluded else Decimal(0) for brand, price in items]
+    excluded = ["A"] if bug == "forget brand B" else CASES["excluded"]
+    allocation_excluded = [] if bug == "allocate to every item" else excluded
+    prices = [Decimal(price) if brand not in allocation_excluded else Decimal(0) for brand, price in items]
     eligible = sum((Decimal(price) for brand, price in items
-                    if brand not in CASES["excluded"]), Decimal(0))
+                    if brand not in excluded), Decimal(0))
     if bug == "round to whole yuan first":
         eligible = eligible.quantize(Decimal(1), ROUND_HALF_UP)
     reached = eligible > threshold if bug == "require more than 200" else eligible >= threshold
     if not reached:
         return [Decimal(0)] * len(items)
-    shares = [(discount * p / sum(prices)).quantize(CENT, ROUND_HALF_UP) for p in prices]
-    target = len(items) - 1 if bug == "adjust the last item" else prices.index(max(prices))
-    shares[target] += discount - sum(shares)
+    total = sum(prices)
+    shares = [(discount * p / total).quantize(CENT, ROUND_HALF_UP) for p in prices]
+    adjust(prices, shares, discount, CENT, bug)
     return shares
 
 
@@ -82,7 +104,9 @@ def main():
         "round to whole yuan first": ["M5"],
         "require more than 200": ["M6"],
         "allocate to every item": ["M3"],
-        "adjust the last item": ["F1"],
+        "adjust the last item": ["F1", "F4"],
+        "prefer the last tied item": ["F4"],
+        "forget brand B": ["M7"],
         "recalculate on return": ["F3"],
     }.items():
         assert failures(bug) == expected, (bug, failures(bug))

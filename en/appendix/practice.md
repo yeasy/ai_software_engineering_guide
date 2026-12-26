@@ -25,7 +25,7 @@ Review the decision records in [Chapter 3](../03_intent/README.md), the guidance
 python3 examples/evidence.py
 ```
 
-3. `examples/discount_cases.json` holds the cases from Tables 3-3 and 3-4 in [Section 3.3](../03_intent/3.3_spec_plan.md). The cart, checkout, and returns tests all read it. Run the script to see which case catches each of the five errors it injects.
+3. `examples/discount_cases.json` holds the cases from Tables 3-3 and 3-4 in [Section 3.3](../03_intent/3.3_spec_plan.md). The cart, checkout, and returns tests all read it. Run the script to see which case catches each of the seven errors it injects.
 
 ```bash
 python3 examples/discount.py
@@ -39,13 +39,13 @@ python3 examples/discount.py
 python3 examples/verify.py
 ```
 
-The script compares four ways to handle out-of-order writes. It then reduces a long sequence of shopping cart operations to three steps that reproduce a failure and checks the fix against 3,298 valid sequences. Finally, it counts the incorrect files produced when one of three copies of an export rule is missed and when internal notes leak into the export.
+The script compares four ways to handle out-of-order writes. It also checks that two late saves from an earlier session remain recoverable without overwriting the new draft. It then reduces a long sequence of shopping cart operations to three steps that reproduce a failure and checks the fix against 3,298 valid sequences. Finally, it counts the incorrect files produced when one of three copies of an export rule is missed and when internal notes leak into the export.
 
 ### Exercise 3. Viewports, Scrolling, and Obscured Controls (Section 7.4)
 
 Open `examples/layout.html` to try the parcel tracking page from the [preface](../README.md) and [Section 7.4](../07_verification/7.4_ui_acceptance.md). At 390 × 844 pixels, compare what a reader sees before scrolling when the page leads with a promotion and when it leads with the tracking form. Select the version with the overlap, enter `QY001`, and scroll to the bottom of the results. The fixed help bar covers the lower 20 pixels of **Track again**. Switch to the corrected layout and compare.
 
-If you have Node.js, Playwright, and Chromium installed, run the following check. It verifies whether a click two pixels above the button’s lower edge reaches the button.
+If you have Node.js, Playwright, and Chromium installed, run the following check. It clicks two pixels above the lower edge and checks that the field regains focus. Then it tabs back to the button and checks that the fixed bar leaves the entire button visible.
 
 ```bash
 node examples/check-layout.cjs
@@ -61,7 +61,7 @@ python3 examples/eval.py
 
 Which regression does the overall pass rate conceal? Pair the old and new versions task by task to find the tasks that newly pass and the ones that regress.
 
-The next script implements McNemar’s test, the paired bootstrap across tasks, and `pass^k` from [Section 9.4](../09_evals/9.4_experiments.md). You can call its functions on your own task results.
+The next script implements McNemar’s test, the paired bootstrap across tasks, and `pass^k` from [Section 9.4](../09_evals/9.4_experiments.md). For your own data, use a unique ID for each task. In `Q01:110`, task Q01 passed twice and then failed. Call `paired_runs` to match the two versions by ID before computing the interval.
 
 ```bash
 python3 examples/compare.py

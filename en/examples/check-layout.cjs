@@ -11,17 +11,27 @@ async function check(page, mode, prefix) {
   const button = page.getByRole('button', {name:'Track again'});
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.screenshot({path: prefix + '-' + mode + '.png'});
-  const covered = await button.evaluate(b => {
+  const {x, y, covered} = await button.evaluate(b => {
     const r = b.getBoundingClientRect();
-    // Check which element receives a click two pixels above the bottom edge.
-    const target = document.elementFromPoint(r.x + r.width / 2, r.bottom - 2);
-    return !b.contains(target);
+    const x = r.x + r.width / 2, y = r.bottom - 2;
+    return {x, y, covered: !b.contains(document.elementFromPoint(x, y))};
   });
+  await page.mouse.click(x, y);
+  const returned = await page.locator('input').evaluate(el =>
+    document.activeElement === el && el.value === 'QY001');
+  assert.equal(returned, !covered, prefix + ' unexpected result from lower-edge click');
+  if (covered) await page.keyboard.press('Escape');
   if (mode === 'ok') {
-    assert.equal(covered, false, prefix + ' The lower edge is still obscured after the fix.');
-    await button.click();
-    assert.ok(await page.locator('input').evaluate(el =>
-      document.activeElement === el && el.value === 'QY001'));
+    assert.equal(covered, false, prefix + ' lower edge still obscured');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const visible = await button.evaluate(b => {
+      const r = b.getBoundingClientRect();
+      const bar = document.querySelector('footer').getBoundingClientRect();
+      return document.activeElement === b && r.left >= 0 && r.right <= innerWidth &&
+        r.top >= 0 && r.bottom <= Math.min(innerHeight, bar.top);
+    });
+    assert.ok(visible, prefix + ' button obscured on keyboard focus');
   }
   return covered;
 }

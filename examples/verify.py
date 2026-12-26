@@ -7,10 +7,14 @@ from collections import Counter
 from itertools import product
 
 
-def save(arrivals, policy):
-    """一次只编辑一篇文档，按请求实际到达顺序写入。"""
-    records = {}
-    for revision, text in arrivals:
+def save(arrivals, policy, *, session=1, stored=None):
+    """服务端在打开文档时签发会话号。循环的每一步模拟一次原子校验和写入。"""
+    records = {} if stored is None else {stored[0]: stored[1]}
+    conflicts = []
+    for sender, revision, text in arrivals:
+        if sender != session:
+            conflicts.append((sender, revision, text))
+            continue
         if policy == "保留历史":
             records[revision] = text
         elif (
@@ -19,12 +23,12 @@ def save(arrivals, policy):
             or (policy == "只收较新稿" and revision > max(records))
         ):
             records = {revision: text}
-    return records[max(records)]
+    return records[max(records)] if records else None, conflicts
 
 
 def check_save():
-    first = (1, "周五见")
-    last = (2, "周五见，带上样书")
+    first = (1, 1, "周五见")
+    last = (1, 2, "周五见，带上样书")
     cases = [(first, last), (last, first)]
     print("自动保存　　　　甲先到　乙先到")
     for policy, expected in {
@@ -34,10 +38,17 @@ def check_save():
         "保留历史": [True, True],
     }.items():
         # 预期值取自编辑者最后的输入，与请求到达顺序无关。
-        actual = [save(order, policy) == last[1] for order in cases]
+        actual = [save(order, policy)[0] == last[2] for order in cases]
         assert actual == expected, (policy, actual)
         labels = ["通过" if ok else "拒绝" for ok in actual]
         print(policy.ljust(8, "　") + "　　".join(labels))
+
+    late = [(1, 9, "A9"), (1, 10, "A10")]
+    for order in (late, late[::-1]):
+        text, conflicts = save([(2, 9, "B9"), *order], "只收较新稿",
+                               session=2, stored=(8, "A8"))
+        assert text == "B9" and conflicts == order
+    print("重新打开文档后，新稿仍在，迟到的两稿都能找回。")
 
 
 def replay(steps, *, fixed=False):

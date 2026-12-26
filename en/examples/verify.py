@@ -7,10 +7,14 @@ from collections import Counter
 from itertools import product
 
 
-def save(arrivals, policy):
-    """Edit a single document and process save requests in arrival order."""
-    records = {}
-    for revision, text in arrivals:
+def save(arrivals, policy, *, session=1, stored=None):
+    """The server issued session when the document reopened. Each loop iteration is atomic."""
+    records = {} if stored is None else {stored[0]: stored[1]}
+    conflicts = []
+    for sender, revision, text in arrivals:
+        if sender != session:
+            conflicts.append((sender, revision, text))
+            continue
         if policy == "Keep history":
             records[revision] = text
         elif (
@@ -19,12 +23,12 @@ def save(arrivals, policy):
             or (policy == "Keep newest revision" and revision > max(records))
         ):
             records = {revision: text}
-    return records[max(records)]
+    return records[max(records)] if records else None, conflicts
 
 
 def check_save():
-    first = (1, "See you Friday.")
-    last = (2, "See you Friday. Bring the sample copy.")
+    first = (1, 1, "See you Friday.")
+    last = (1, 2, "See you Friday. Bring the sample copy.")
     cases = [(first, last), (last, first)]
     print("Autosave policy       A first   B first")
     for policy, expected in {
@@ -34,10 +38,17 @@ def check_save():
         "Keep history": [True, True],
     }.items():
         # Expect the last text entered by the editor, regardless of request order.
-        actual = [save(order, policy) == last[1] for order in cases]
+        actual = [save(order, policy)[0] == last[2] for order in cases]
         assert actual == expected, (policy, actual)
         labels = ["Pass" if ok else "Fail" for ok in actual]
         print(f"{policy:<22}{labels[0]:<10}{labels[1]}")
+
+    late = [(1, 9, "A9"), (1, 10, "A10")]
+    for order in (late, late[::-1]):
+        text, conflicts = save([(2, 9, "B9"), *order], "Keep newest revision",
+                               session=2, stored=(8, "A8"))
+        assert text == "B9" and conflicts == order
+    print("Reopened document kept the new draft and both conflicting saves.")
 
 
 def replay(steps, *, fixed=False):

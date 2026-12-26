@@ -25,7 +25,7 @@ mdpress-cli build --format html --output _book/index.html
 python3 examples/evidence.py
 ```
 
-3. `examples/discount_cases.json` 收录 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 与表 3-4，购物车、结算和退货的测试都读取它。运行脚本，看它注入的五种错误各被哪条用例拦下：
+3. `examples/discount_cases.json` 收录 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 与表 3-4，购物车、结算和退货的测试都读取它。运行脚本，看它注入的七种错误各被哪条用例拦下：
 
 ```bash
 python3 examples/discount.py
@@ -39,13 +39,13 @@ python3 examples/discount.py
 python3 examples/verify.py
 ```
 
-脚本会演示：乱序保存下的四种实现对比、把复杂购物车失败序列缩减成 3 步最小复现路径（并在修复后通过 3,298 条有效序列验证），以及导出规则分放三处时漏改月报、误带内部备注，各产生几份错误文件。
+脚本会演示：乱序保存的四种实现、重开文档后如何保留新稿和迟到的旧稿、把复杂购物车失败序列缩减成 3 步最小复现路径（并在修复后通过 3,298 条有效序列验证），以及导出规则分放三处时漏改月报、误带内部备注，各产生几份错误文件。
 
 ### 练习三：浏览器视口、滚动遮挡与页面自查（对应第 7 章 7.4 节）
 
 对应[前言](../README.md)与[7.4 节](../07_verification/7.4_ui_acceptance.md)的快递查件页验收。在浏览器中打开 `examples/layout.html`，页面右上角有两个下拉框，一个切换甲版（宣传优先）与乙版（查询优先），另一个切换“有遮挡”与“已修复”。先在 390 × 844 手机视口下对比甲、乙两版的首屏信息顺序；再选“有遮挡”，查询测试单号 `QY001` 并滚到页底，观察底部固定帮助条对“重新查询”按钮下边框的 20 像素遮挡；最后切到“已修复”对比。
 
-如本机已安装 Node.js、Playwright 与 Chromium，可运行自动化布局检查脚本，核对按钮底边上方 2 像素处能否接收点击：
+如本机已安装 Node.js、Playwright 与 Chromium，可运行自动化布局检查脚本，在按钮底边上方 2 像素处点击，确认焦点回到输入框。再按 Tab 键回到按钮，检查固定栏有没有挡住按钮。
 
 ```bash
 node examples/check-layout.cjs
@@ -61,7 +61,7 @@ python3 examples/eval.py
 
 观察输出中“总通过率”为何会掩盖特定类别的退步，以及逐题配对找出的新增合格与退步任务。
 
-[9.4 节](../09_evals/9.4_experiments.md)的 McNemar 检验、按题配对 bootstrap 和 `pass^k` 见下面的脚本，其中的函数可直接用于自己的逐题记录：
+[9.4 节](../09_evals/9.4_experiments.md)的 McNemar 检验、按题配对 bootstrap 和 `pass^k` 见下面的脚本，替换评测记录时，每题保留唯一题号。例如，`Q01:110` 表示第 1 题前两次通过，第三次失败。先用 `paired_runs` 按题号配对，再计算置信区间。
 
 ```bash
 python3 examples/compare.py

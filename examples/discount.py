@@ -11,6 +11,27 @@ CASES = json.loads(
 CENT = Decimal("0.01")
 
 
+def adjust(prices, shares, discount, cent, bug=None):
+    """按价格从高到低，每件最多调整一分。同价按原顺序。"""
+    remainder = discount - sum(shares)
+    if not remainder:
+        return
+    indices = list(range(len(prices)))
+    if bug == "并列时选最后一件":
+        indices.reverse()
+    indices.sort(key=prices.__getitem__, reverse=True)
+    if bug == "差额记在最后一件":
+        indices = reversed(range(len(prices)))
+    change = cent if remainder > 0 else -cent
+    for i in indices:
+        if 0 <= shares[i] + change <= prices[i]:
+            shares[i] += change
+            remainder -= change
+            if not remainder:
+                return
+    raise ValueError("Cannot allocate discount")
+
+
 def cart(items):
     """购物车试算，以分为单位做整数运算。返回计入门槛金额、各件分摊和还差金额。"""
     threshold, discount = (int(Decimal(CASES[k]) * 100) for k in ("threshold", "discount"))
@@ -20,26 +41,27 @@ def cart(items):
     shares = [0] * len(items)
     if eligible >= threshold:
         shares = [(2 * c * discount + eligible) // (2 * eligible) for c in cents]
-        shares[cents.index(max(cents))] += discount - sum(shares)
+        adjust(cents, shares, discount, 1)
     short = max(threshold - eligible, 0)
     return Decimal(eligible) / 100, [Decimal(s) / 100 for s in shares], Decimal(short) / 100
 
 
 def checkout(items, bug=None):
-    """结算服务，用 Decimal 独立实现。返回落库的各件分摊。bug 用来注入正文提到的错误。"""
+    """结算服务，用 Decimal 算分摊，再与购物车共用差额调整规则。bug 用来注入正文中的错误。"""
     threshold, discount = Decimal(CASES["threshold"]), Decimal(CASES["discount"])
-    excluded = [] if bug == "优惠摊到全部商品" else CASES["excluded"]
-    prices = [Decimal(price) if brand not in excluded else Decimal(0) for brand, price in items]
+    excluded = ["A"] if bug == "漏掉品牌 B" else CASES["excluded"]
+    allocation_excluded = [] if bug == "优惠摊到全部商品" else excluded
+    prices = [Decimal(price) if brand not in allocation_excluded else Decimal(0) for brand, price in items]
     eligible = sum((Decimal(price) for brand, price in items
-                    if brand not in CASES["excluded"]), Decimal(0))
+                    if brand not in excluded), Decimal(0))
     if bug == "先取整到元再比较":
         eligible = eligible.quantize(Decimal(1), ROUND_HALF_UP)
     reached = eligible > threshold if bug == "满 200 写成大于 200" else eligible >= threshold
     if not reached:
         return [Decimal(0)] * len(items)
-    shares = [(discount * p / sum(prices)).quantize(CENT, ROUND_HALF_UP) for p in prices]
-    target = len(items) - 1 if bug == "差额记在最后一件" else prices.index(max(prices))
-    shares[target] += discount - sum(shares)
+    total = sum(prices)
+    shares = [(discount * p / total).quantize(CENT, ROUND_HALF_UP) for p in prices]
+    adjust(prices, shares, discount, CENT, bug)
     return shares
 
 
@@ -76,7 +98,9 @@ def main():
         "先取整到元再比较": ["M5"],
         "满 200 写成大于 200": ["M6"],
         "优惠摊到全部商品": ["M3"],
-        "差额记在最后一件": ["F1"],
+        "差额记在最后一件": ["F1", "F4"],
+        "并列时选最后一件": ["F4"],
+        "漏掉品牌 B": ["M7"],
         "退货时重算": ["F3"],
     }.items():
         assert failures(bug) == expected, (bug, failures(bug))
