@@ -144,74 +144,76 @@
 
 69. [DORA, Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/) · [7.5](../07_verification/7.5_risk_review.md)
 
-70. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: hidden test pass rate up by about 1 to 5 percentage points at up to 3.8 times the cost
+70. [SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon Iterative Tasks](https://arxiv.org/abs/2603.24755) · [7.5](../07_verification/7.5_risk_review.md) · Data in 7.5 (version 2): 36 problems and 15 models; structural erosion rose in 77% of runs and verbosity in 75.5%
 
-71. [CooperBench](https://arxiv.org/abs/2601.13295) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: success rates 30% lower on average when agents collaborate
+71. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: hidden test pass rate up by about 1 to 5 percentage points at up to 3.8 times the cost
 
-72. [Anthropic, Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) · [8.1](../08_multi_agent/8.1_when_single.md), [8.2](../08_multi_agent/8.2_task_split.md) · Data in 8.1: 16 agents fixing the same bug and overwriting one another
+72. [CooperBench](https://arxiv.org/abs/2601.13295) · [8.1](../08_multi_agent/8.1_when_single.md) · Data in 8.1: success rates 30% lower on average when agents collaborate
 
-73. [Cursor, Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) · [8.1](../08_multi_agent/8.1_when_single.md), [8.2](../08_multi_agent/8.2_task_split.md) · Data in 8.1: 20 agents with the throughput of two or three
+73. [Anthropic, Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) · [8.1](../08_multi_agent/8.1_when_single.md), [8.2](../08_multi_agent/8.2_task_split.md) · Data in 8.1: 16 agents fixing the same bug and overwriting one another
 
-74. [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) · [8.1](../08_multi_agent/8.1_when_single.md)
+74. [Cursor, Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) · [8.1](../08_multi_agent/8.1_when_single.md), [8.2](../08_multi_agent/8.2_task_split.md) · Data in 8.1: 20 agents with the throughput of two or three
 
-75. [ShiJie Xie, Harness Engineering for Human Attention: The Core Mechanisms of MiniMax Bunny (in Chinese)](https://x.com/Shijie_MiniMax/status/2135958034560291222) · [8.1](../08_multi_agent/8.1_when_single.md), [8.2](../08_multi_agent/8.2_task_split.md), [11.3](../11_autonomy/11.3_unattended.md)
+75. [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) · [8.1](../08_multi_agent/8.1_when_single.md)
 
-76. [GitHub, Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) · [8.4](../08_multi_agent/8.4_merge_queue.md)
+76. [ShiJie Xie, Harness Engineering for Human Attention: The Core Mechanisms of MiniMax Bunny (in Chinese)](https://x.com/Shijie_MiniMax/status/2135958034560291222) · [8.1](../08_multi_agent/8.1_when_single.md), [8.2](../08_multi_agent/8.2_task_split.md), [11.3](../11_autonomy/11.3_unattended.md)
 
-77. [SLSA, Provenance](https://slsa.dev/spec/v1.2/provenance) · [8.4](../08_multi_agent/8.4_merge_queue.md), [11.4](../11_autonomy/11.4_accountability.md)
+77. [GitHub, Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) · [8.4](../08_multi_agent/8.4_merge_queue.md)
 
-78. [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: 500 tasks validated by human annotators
+78. [SLSA, Provenance](https://slsa.dev/spec/v1.2/provenance) · [8.4](../08_multi_agent/8.4_merge_queue.md), [11.4](../11_autonomy/11.4_accountability.md)
 
-79. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: four maintainers from three repositories reviewed 296 patches; about half would not be merged
+79. [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: 500 tasks validated by human annotators
 
-80. [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [9.1](../09_evals/9.1_benchmarks.md), [9.2](../09_evals/9.2_dataset.md), [9.3](../09_evals/9.3_grading_diagnosis.md), [9.4](../09_evals/9.4_experiments.md)
+80. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: four maintainers from three repositories reviewed 296 patches; about half would not be merged
 
-81. [SWE-bench, GitHub Repository](https://github.com/SWE-bench/SWE-bench) · [9.2](../09_evals/9.2_dataset.md)
+81. [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [9.1](../09_evals/9.1_benchmarks.md), [9.2](../09_evals/9.2_dataset.md), [9.3](../09_evals/9.3_grading_diagnosis.md), [9.4](../09_evals/9.4_experiments.md)
 
-82. [Trustworthiness of Coding Agents](https://arxiv.org/abs/2612.11858) · [9.3](../09_evals/9.3_grading_diagnosis.md)
+82. [SWE-bench, GitHub Repository](https://github.com/SWE-bench/SWE-bench) · [9.2](../09_evals/9.2_dataset.md)
 
-83. [Anthropic, Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) · [9.3](../09_evals/9.3_grading_diagnosis.md), [11.1](../11_autonomy/11.1_ask_or_check.md)
+83. [Trustworthiness of Coding Agents](https://arxiv.org/abs/2612.11858) · [9.3](../09_evals/9.3_grading_diagnosis.md)
 
-84. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) · [Judging the Judges](https://arxiv.org/abs/2604.23178) · [9.3](../09_evals/9.3_grading_diagnosis.md)
+84. [Anthropic, Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) · [9.3](../09_evals/9.3_grading_diagnosis.md), [11.1](../11_autonomy/11.1_ask_or_check.md)
 
-85. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198) · [9.3](../09_evals/9.3_grading_diagnosis.md)
+85. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) · [Judging the Judges](https://arxiv.org/abs/2604.23178) · [9.3](../09_evals/9.3_grading_diagnosis.md)
 
-86. [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640) · [9.4](../09_evals/9.4_experiments.md)
+86. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198) · [9.3](../09_evals/9.3_grading_diagnosis.md)
 
-87. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404) · [9.4](../09_evals/9.4_experiments.md) · Source data: median runtime down 28.64% and median output tokens down 16.58% (10 repositories, 124 pull requests)
+87. [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640) · [9.4](../09_evals/9.4_experiments.md)
 
-88. [OpenAI, Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) · [9.5](../09_evals/9.5_model_migration.md)
+88. [On the Impact of AGENTS.md Files](https://arxiv.org/abs/2601.20404) · [9.4](../09_evals/9.4_experiments.md) · Source data: median runtime down 28.64% and median output tokens down 16.58% (10 repositories, 124 pull requests)
+
+89. [OpenAI, Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) · [9.5](../09_evals/9.5_model_migration.md)
 
 ### Part IV · Autonomy and Organization
 
-89. [Google SRE Workbook, Canarying Releases](https://sre.google/workbook/canarying-releases/) · [10.1](../10_operations/10.1_rollout.md)
+90. [Google SRE Workbook, Canarying Releases](https://sre.google/workbook/canarying-releases/) · [10.1](../10_operations/10.1_rollout.md)
 
-90. [Google SRE, Postmortem Culture](https://sre.google/sre-book/postmortem-culture/) · [10.4](../10_operations/10.4_incident_to_defense.md)
+91. [Google SRE, Postmortem Culture](https://sre.google/sre-book/postmortem-culture/) · [10.4](../10_operations/10.4_incident_to_defense.md)
 
-91. [GitHub Actions, Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) · [11.2](../11_autonomy/11.2_permissions.md)
+92. [GitHub Actions, Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) · [11.2](../11_autonomy/11.2_permissions.md)
 
-92. [GitHub, About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [11.2](../11_autonomy/11.2_permissions.md)
+93. [GitHub, About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [11.2](../11_autonomy/11.2_permissions.md)
 
-93. [OpenAI, Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) · [11.2](../11_autonomy/11.2_permissions.md)
+94. [OpenAI, Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) · [11.2](../11_autonomy/11.2_permissions.md)
 
-94. [AWS, Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html) · [11.2](../11_autonomy/11.2_permissions.md)
+95. [AWS, Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html) · [11.2](../11_autonomy/11.2_permissions.md)
 
-95. [Stripe API, Idempotent requests](https://docs.stripe.com/api/idempotent_requests) · [Stripe, Advanced error handling](https://docs.stripe.com/error-low-level) · [11.2](../11_autonomy/11.2_permissions.md)
+96. [Stripe API, Idempotent requests](https://docs.stripe.com/api/idempotent_requests) · [Stripe, Advanced error handling](https://docs.stripe.com/error-low-level) · [11.2](../11_autonomy/11.2_permissions.md)
 
-96. [Anthropic, Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [11.3](../11_autonomy/11.3_unattended.md)
+97. [Anthropic, Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [11.3](../11_autonomy/11.3_unattended.md)
 
-97. [GitHub Docs, Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations) · [11.3](../11_autonomy/11.3_unattended.md)
+98. [GitHub Docs, Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations) · [11.3](../11_autonomy/11.3_unattended.md)
 
-98. [GitHub Docs, Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) · [GitHub Changelog, Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/) · [11.2](../11_autonomy/11.2_permissions.md), [11.3](../11_autonomy/11.3_unattended.md)
+99. [GitHub Docs, Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) · [GitHub Changelog, Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/) · [11.2](../11_autonomy/11.2_permissions.md), [11.3](../11_autonomy/11.3_unattended.md)
 
-99. [Thoughtworks Technology Radar, Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) · [11.3](../11_autonomy/11.3_unattended.md)
+100. [Thoughtworks Technology Radar, Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) · [11.3](../11_autonomy/11.3_unattended.md)
 
-100. [Linux kernel documentation, AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html) · [11.4](../11_autonomy/11.4_accountability.md)
+101. [Linux kernel documentation, AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html) · [11.4](../11_autonomy/11.4_accountability.md)
 
-101. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [Gentoo, AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy) · [11.4](../11_autonomy/11.4_accountability.md)
+102. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [Gentoo, AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy) · [11.4](../11_autonomy/11.4_accountability.md)
 
-102. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides) · [11.4](../11_autonomy/11.4_accountability.md)
+103. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides) · [11.4](../11_autonomy/11.4_accountability.md)
 
-103. [OpenSSF, Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) · [Veracode, GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/) · [11.4](../11_autonomy/11.4_accountability.md)
+104. [OpenSSF, Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) · [Veracode, GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/) · [11.4](../11_autonomy/11.4_accountability.md)
 
-104. [GOV.UK, Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) · [12.2](../12_organization/12.2_team_roles.md)
+105. [GOV.UK, Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) · [12.2](../12_organization/12.2_team_roles.md)
