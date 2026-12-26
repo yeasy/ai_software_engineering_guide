@@ -17,4 +17,4 @@ Once a change passes acceptance tests, how can the team get it to users safely? 
 **Questions for Discussion**
 
 1. Choose 20 tasks from the last three months of rework and incidents for an initial evaluation set. How would you distribute them across categories? Which two would best test compliance with critical rules left unstated?
-2. Consider one of your team’s agent workflows. Which matters more, `pass@k` or `pass^k`? Suppose independent attempts at the same task have a 70% chance of success each. If that rises to 90%, by how many percentage points does the probability of three successes in three attempts increase?
+2. Suppose independent attempts at the same task have a 70% chance of success each. If that rises to 90%, by how many percentage points does the probability of at least one success in three attempts increase? What about three successes in three? Consider one of your team’s agent workflows. Which matters more, `pass@k` or `pass^k`?
