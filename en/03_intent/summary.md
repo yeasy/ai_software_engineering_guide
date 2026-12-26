@@ -1,18 +1,18 @@
 ## Chapter Summary
 
-**An agent is more likely to deliver what the business intends when the team turns tacit agreements into a single, verifiable source of truth in the repository. Clever prompting cannot supply that knowledge.**
+**A specification should make the team’s assumptions explicit enough for people or agents working independently to reach the same result.**
 
-Document the scope, exclusions, and basis for each rule. Before coding, have the agent compare the requirements with the code and refer conflicts to the business owner.
+Document the scope, exceptions, and basis of each rule. Check the requirements against existing code and have the business owner resolve conflicts before work starts.
 
-Use the design document to establish who owns the data. Record rejected alternatives and conditions for reconsideration in an ADR so that agents do not repeat past mistakes.
+The design document explains how modules cooperate. An architecture decision record explains the choice and when to revisit it.
 
-Executable specifications, business invariants, and shared cases keep independent implementations consistent. Review the plan before complex changes.
+State business invariants in the specification and test every implementation against the same edge cases.
 
-Turn each change into a clear statement of scope. Have the agent list every place the rule applies, regardless of wording, and review the list before it edits anything. Add a failing test before changing the implementation, and finish high-risk changes with a blind check in a fresh session. Keep a single copy of volatile lists and configuration, and update current documents and test cases whenever the rule changes.
+When a rule changes, trace every use and test the same transaction on either side of the change. Keep one authoritative copy of any list that changes over time.
 
-Even clear requirements cannot prevent a small feature from exhausting an agent’s context window if the agent has to read half the repository. The [next chapter](../04_architecture/README.md) examines how to encode constraints in the codebase.
+Once the rules are clear, how can an agent change a feature without reading half the repository? The [next chapter](../04_architecture/README.md) starts with module boundaries.
 
 **Questions for Discussion**
 
-1. Choose a feature your team recently released. Identify two business exceptions everyone knew but no one documented. Where would a new hire or coding agent go wrong with only the repository and requirements to work from?
-2. Review the team’s requirements, design documents, and help pages. In how many places does a core rule appear, such as an access threshold, discount allocation policy, or billing cycle? Which of them use different wording that a keyword search would miss? If the rule changed next week, which places should read from a shared source, and which would need to be updated alongside it?
+1. Suppose the store offers 30 yuan off 200 on both May 31 and June 1. On May 31, a customer puts 150 yuan in regular items and a 100-yuan item from brand B in the cart. The customer places the order on June 1. What must the cart check again before checkout? How much should the customer receive for returning the brand B item?
+2. Suppose a common promotion rules engine takes over the exclusion list. Eligibility for brands A and B stays the same. Which entries in Table 3-5 need attention? Is recording the review outcome in ADR-014 still sufficient?

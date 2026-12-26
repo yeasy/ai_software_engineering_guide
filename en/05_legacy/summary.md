@@ -1,18 +1,18 @@
 ## Chapter Summary
 
-**Capture existing behavior first. Then isolate changes behind seams and divide the work between deterministic tools and coding agents.**
+**Before changing a legacy system, establish which behaviors must stay the same and which results should change.**
 
-Hyrum’s Law explains why legacy systems contain so many implicit contracts. An agent following greenfield practices may remove essential behavior as part of routine cleanup.
+Downstream systems may have depended for years on behavior the API documentation never promised.
 
-Begin with read-only investigation. Add characterization tests for the part of the system about to change so the team can distinguish deliberate fixes from regressions.
+Have the agent investigate the affected paths in read-only mode, then capture existing behavior in characterization tests.
 
-For a critical legacy module, introduce a seam without changing behavior. Compare the implementations on production traffic, resolve discrepancies, and use a feature flag to switch over gradually.
+When replacing a core module, separate structural changes from changes to business rules, run a shadow comparison, and resolve discrepancies before switching over gradually.
 
-For large migrations, use AST transformations and scripts for common patterns. Give agents feedback from builds and tests as they work through exceptions. Check scope independently and limit the pace to review capacity.
+For large migrations, use scripts for repeated patterns and agents for exceptions, and pace submissions to match review capacity.
 
-Even with clear intent, well-defined boundaries, and tests protecting legacy behavior, agents can overlook written instructions in a long session. The [next chapter](../06_harness/README.md) opens Part III with the design of a reliable agent harness that enforces constraints at runtime.
+A team may require characterization tests for every change, yet an agent can still skip them. How can the [execution environment](../06_harness/README.md) enforce that requirement?
 
 **Questions for Discussion**
 
-1. Choose a critical legacy module your team is reluctant to change. If you had to fix a bug in it next week, which three undocumented behaviors might downstream systems depend on? What is the smallest set of characterization tests you would need before letting an agent edit the code?
-2. Consider your team’s last cross-repository upgrade or API migration. What share could AST transformations or scripts have handled deterministically? What share consisted of exceptions? What risks would an automated check for out-of-scope changes have exposed?
+1. Choose a critical module your team is reluctant to change. If you had to fix a bug in it next week, which three undocumented behaviors might downstream systems depend on? What is the smallest set of characterization tests you would need?
+2. Think back to your team’s last API migration. Which call sites could a single rule have handled? Which of the remaining calls required a decision from a business owner?

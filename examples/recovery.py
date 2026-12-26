@@ -15,7 +15,7 @@ def reminders():
     waiting = {"预约甲", "预约丙"}
 
     def send(ticket, template, lose_reply=False):
-        if ticket not in waiting or template != approved.get(ticket):
+        if ticket not in approved or ticket not in waiting or template != approved[ticket]:
             raise PermissionError("超出批准范围，或读者已经取书")
         if ticket in accepted:
             raise AssertionError("重复提交同一封提醒")
@@ -25,7 +25,7 @@ def reminders():
 
     template = approved["预约甲"]
     for ticket, body in [
-        ("预约乙", template), ("预约丙", template), ("预约甲", "改过的正文")
+        ("预约乙", template), ("预约丙", template), ("预约丙", None), ("预约甲", "改过的正文")
     ]:
         try:
             send(ticket, body)
@@ -41,7 +41,7 @@ def reminders():
         if status != template:
             raise RuntimeError("无法核实原操作，暂停发送")
     assert accepted == {"预约甲": template}
-    print("第11章  拦下三项越权或失效操作。应答丢失后查到一次受理，未重发。")
+    print("第11章  拦下四次越权或失效的发送请求。应答丢失后查到一次受理，未重发。")
 
 
 def restore(root):

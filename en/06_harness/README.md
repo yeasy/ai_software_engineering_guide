@@ -1,11 +1,13 @@
 # Chapter 6. Enforcing Constraints in the Agent Harness
 
-A team running a multitenant SaaS product added a ticket export feature. Only tenant administrators could download the data, and the export was limited to public fields. In a subsequent update, a coding agent serialized the entire ticket model, exposing internal settlement costs and risk assessment notes to customers.
+A multitenant SaaS product allowed only tenant administrators to export tickets, and only public fields could appear in the export. During an update, a coding agent wrote the entire ticket object to a CSV file. Customers who downloaded it could see internal settlement costs and risk assessment notes.
 
-After reviewing the incident, the team added the rule “Customer exports must never include internal fields” in bold to `AGENTS.md` and the prompts. Two weeks later, another engineer asked an agent to add an endpoint for exporting monthly summaries. The same data leaked again. The new session had loaded the instruction, but the agent did not follow it.
+The team fixed the endpoint and added a warning in bold to `AGENTS.md` and the prompts. “Customer exports must never include internal fields.” Two weeks later, another engineer asked an agent to add an endpoint for monthly summaries. The same fields leaked again.
 
-**Agents can overlook reminders in a prompt. To prevent repeat failures, enforce the rules in the execution environment.**
+The new session had loaded the instruction. The agent ignored it, and no check flagged the violation before the change was committed.
 
-The environment around a coding agent is called a **harness**. It includes automated checks, tools with controlled access, a sandbox that limits permissions, feedback loops, and execution traces. For details on the execution loop and sandbox internals, see [*Harness Engineering Guide*](https://baohua.ai/books/harness_engineering_guide/en/).
+**A rule that applies to every export needs a check that covers every export.**
+
+The environment around a coding agent is called a **harness**. It includes automated checks, tools with controlled access, feedback loops, a sandbox, checkpoints, and execution traces. For details on the execution loop and sandbox internals, see [*Harness Engineering Guide*](https://baohua.ai/books/harness_engineering_guide/en/).
 
 This chapter explains why automated checks are more reliable than written instructions, how to design tools and feedback loops for agents, and how to use sandboxes and credentials to limit the damage from prompt injection. It concludes with ways to prepare for recovery before a large change and use execution traces to investigate failures.

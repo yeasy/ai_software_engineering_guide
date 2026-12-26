@@ -15,7 +15,7 @@ def reminders():
     waiting = {"Hold A", "Hold C"}
 
     def send(ticket, template, lose_reply=False):
-        if ticket not in waiting or template != approved.get(ticket):
+        if ticket not in approved or ticket not in waiting or template != approved[ticket]:
             raise PermissionError("The notice is outside the approval scope or the reader has collected the book.")
         if ticket in accepted:
             raise AssertionError("Duplicate notice submitted.")
@@ -25,7 +25,7 @@ def reminders():
 
     template = approved["Hold A"]
     for ticket, body in [
-        ("Hold B", template), ("Hold C", template), ("Hold A", "Revised message")
+        ("Hold B", template), ("Hold C", template), ("Hold C", None), ("Hold A", "Revised message")
     ]:
         try:
             send(ticket, body)
@@ -41,7 +41,7 @@ def reminders():
         if status != template:
             raise RuntimeError("Cannot verify the original request. Sending paused.")
     assert accepted == {"Hold A": template}
-    print("Chapter 11. Blocked three unauthorized or obsolete requests. After a lost reply, confirmed one acceptance and did not resend.")
+    print("Chapter 11. Blocked four unauthorized or obsolete requests. After a lost reply, confirmed one acceptance and did not resend.")
 
 
 def restore(root):

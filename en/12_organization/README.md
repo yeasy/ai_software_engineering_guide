@@ -1,9 +1,9 @@
 # Chapter 12. Engineering Teams and Professional Judgment
 
-The first eleven chapters traced software delivery from the decision to build a feature through design, implementation, verification, release, and recovery. At each stage, teams must decide what to delegate to agents and how to verify their work.
+A user imports a batch of contacts, edits one person’s phone number, and clicks “Undo import.” Is that contact still there?
 
-Consider two teams using the same coding agent. A year later, differences in their prompts are unlikely to explain why one team outperformed the other. How did they divide the work? How well did they understand their systems? How did they prepare engineers to make difficult decisions?
+An agent can quickly build a working import feature with an Undo button. The code might still delete a contact the user expects to keep. Who finds out what users expect? Who verifies that the software meets those expectations?
 
-**When teams use comparable tools, collaboration and engineering judgment make the difference.**
+**Even when teams use the same coding agent, how they divide the work and exercise engineering judgment shapes what they deliver.**
 
-This chapter follows a feature from request to release, examines how team roles are changing, and considers how organizations can limit comprehension debt and train new engineers. It returns to the book’s opening question. What do software engineers contribute in the age of AI?
+We’ll follow the contact import feature from the first discussion of its rules through its first production incident. Then we’ll look at how product managers, designers, testers, and engineers collaborate, how teams teach engineers to make decisions independently, and the question that opened this book.

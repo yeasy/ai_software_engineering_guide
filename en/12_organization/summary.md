@@ -2,13 +2,13 @@
 
 **Coding agents have changed the cost of writing software. Success still depends on how teams work together, the judgments engineers make, and the responsibility they take for them.**
 
-Match engineering effort to risk. Define verifiable requirements, enforce architectural and runtime constraints, and limit permissions. Verify changes in stages, release gradually, and use what you learn to improve evaluations.
+Follow each business rule from the initial request through acceptance testing and release. To preserve contacts users edit after an import, record each version at import time and check it again at deletion time.
 
 Product managers, designers, testers, and engineers increasingly concentrate on defining the problem and independently verifying the outcome. Small teams need shared platforms and verification infrastructure to work effectively.
 
 To limit comprehension debt and train future senior engineers, require PR authors to explain their changes. Give engineers regular troubleshooting practice, a chance to observe high-risk reviews, and specific exercises in the fundamentals without AI. Keep useful tools available in daily work.
 
-As code becomes cheap to produce, engineers remain indispensable for defining problems, managing complexity, checking evidence independently, and taking ultimate responsibility.
+Engineers define problems, manage complexity, weigh evidence, and take responsibility for the outcome.
 
 Whatever tools you use, I hope these principles and practices help you and your team build software people can rely on.
 

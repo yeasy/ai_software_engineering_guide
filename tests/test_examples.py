@@ -1,4 +1,4 @@
-"""Run the companion scripts for sections 3.3 and 9.4 and compare the fixture with the book."""
+"""Run both editions of the companion exercises and check the book’s worked examples."""
 
 import json
 import re
@@ -29,7 +29,7 @@ def table_rows(edition):
 class ExampleTests(unittest.TestCase):
     def test_scripts_run(self):
         for edition in EDITIONS:
-            for name in ("discount.py", "compare.py", "verify.py"):
+            for name in ("evidence.py", "discount.py", "verify.py", "eval.py", "compare.py", "recovery.py"):
                 with self.subTest(edition=edition.name, script=name):
                     result = subprocess.run(
                         [sys.executable, "-X", "utf8", str(edition / "examples" / name)],
@@ -59,6 +59,22 @@ for (const good of ['0', '199', '9007199254740991']) assert.equal(parse(good), N
                 result = subprocess.run(["node", "-e", script, "\n".join(functions)],
                                         text=True, capture_output=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_repeated_trials_match_the_two_tables(self):
+        for edition in EDITIONS:
+            with self.subTest(edition=edition.name):
+                text = (edition / "09_evals/9.4_experiments.md").read_text(encoding="utf-8")
+                results = re.findall(r"^\| [甲乙AB] \| ([✓× ]+) \| ([✓× ]+) \| 3/6 \|$", text, re.M)
+                self.assertEqual(len(results), 2, "Keep the two models and their trial results in Table 9-3.")
+                rates = runpy.run_path(str(edition / "examples/compare.py"))["pass_rates"]
+                for row, expected in zip(results, [(0.5, 0.5), (1, 0)]):
+                    tasks = [[mark == "✓" for mark in cell.split()] for cell in row]
+                    self.assertEqual([len(task) for task in tasks], [3, 3])
+                    self.assertEqual(sum(map(sum, tasks)), 3)
+                    self.assertEqual(rates(tasks, 3), expected)
+                for k in (1, 3, 5):
+                    self.assertIn(f"| {k} | {1 - 0.4**k:.1%} | {0.6**k:.1%} |", text,
+                                  "Recalculate Table 9-4 from independent trials with p = 0.6.")
 
     def test_pairing_depends_on_task_ids_only(self):
         for edition in EDITIONS:

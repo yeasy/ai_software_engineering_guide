@@ -1,18 +1,18 @@
 ## Chapter Summary
 
-**When generating code costs almost nothing, the key decision is where to invest engineering effort for the long term.**
+**Writing code has become cheaper. The cost of a poor decision still matters.**
 
-Vibe coding can speed up experiments with disposable prototypes. Never promote a prototype directly to production. Reimplement it under a proper architecture first.
+Even a one-time script can damage production data. Weigh the consequences of failure as well as the expected lifespan of the software.
 
-Local implementations and boilerplate are easy to replace. Data models, public interfaces, business invariants, and system boundaries remain expensive to change.
+A self-contained module may be easy to rewrite. Stored data, public interfaces, and system boundaries are harder to change.
 
-Coding agents tend to copy code and patch local symptoms. Left unchecked, these habits fill the codebase with AI slop and accelerate the growth of software entropy.
+An agent that adds a local exception can leave two implementations of a rule for the next developer to check.
 
-Distinguish a shared business rule from a coincidental resemblance. Judge simplicity by how much of the system a rule change affects. Line counts are a poor measure.
+Share code when a change in the underlying rule requires both implementations to change together.
 
-The next step is to make the team’s knowledge of business rules and boundaries explicit. An agent cannot infer unspoken agreements or read meeting notes it has no access to. The [next chapter](../03_intent/README.md) shows how to express this tacit knowledge in a form the team can verify.
+Even with a single source of truth, how will an agent know which exceptions apply? The [next chapter](../03_intent/README.md) starts with a storewide promotion.
 
 **Questions for Discussion**
 
-1. Consider an internal tool or feature your team released in the past six months. Was it a disposable experiment or part of a production system that will evolve over time? Did the team invest too much engineering effort or too little?
-2. Review an AI-generated pull request you recently merged. Did the agent add a special case in the caller just to pass a test, or copy an existing rule? If that rule changes again, how many places will the team have to update together?
+1. A temporary page used to display recommendations. Now evaluators can publish selected products directly to the store’s home page. The tool will still be used for just one day. What additional checks would you run before release, and why?
+2. The monthly finance report and the support team’s search results both sort orders by the time they were placed. Support now wants to sort by the most recent customer contact. What code can the teams still share? Which rules should they maintain separately?

@@ -1,18 +1,18 @@
 ## Chapter Summary
 
-**Coding agents deliver more reliably when the execution environment enforces rules, stopping conditions, and security boundaries. Longer prompts are no substitute.**
+**A reliable harness gives agents feedback on mistakes, limits what they can do, and lets the team recover from faulty changes.**
 
-An agent may not follow an instruction. Required checks run every time. When mistakes recur, improve the checks and hooks before considering a different model.
+Make critical rules required checks for merging and verify that the checks actually ran.
 
-Give the agent a small set of tools tailored to its task. Keep their output relevant and set clear stopping conditions to prevent false passes.
+Tools should return enough evidence to locate a problem, with clear stopping conditions when no new evidence emerges.
 
-Restrict both file and network access and issue short-lived credentials with minimal privileges to limit the damage from mistakes. To defend against injection, isolate the whole agent process, including its tools and hooks. Break one element of the lethal trifecta to stop prompt injection from leaking data, and treat write access that changes state, such as pushing, deleting, or editing CI, as another outlet that needs isolation or approval. Test that these controls work.
+Isolate processes, files, and networks, limit credential privileges, and test the defenses directly.
 
-Before a large change, make sure the team can rebuild the environment and knows what checkpoints cover. Keep redacted execution traces to diagnose failures and build evaluation cases.
+Save a checkpoint before a large change and record a redacted trace as the agent works so the team can recover and investigate failures.
 
-The harness prevents many unauthorized actions and simple mistakes. Human reviewers still struggle to examine every line of the changes agents produce. The [next chapter](../07_verification/README.md) explores how to reorganize verification and code review.
+An agent can misunderstand a requirement even when every check passes. How can [independent acceptance testing and review](../07_verification/README.md) catch that mistake?
 
 **Questions for Discussion**
 
-1. Which three rules in your team’s prompts or `AGENTS.md` do agents violate most often? Which could you turn into automated checks or fitness tests? Which should remain advisory?
-2. Examine the tools and credentials available to your coding agent. Are all three elements of the lethal trifecta present? If the ability to change state also counts, how many does a single session hold? Which would be easiest to remove?
+1. Which rule in your team’s `AGENTS.md` do agents break most often? If you automate the check, how will you know it ran before every merge?
+2. An agent investigating an export failure can read customer tickets, query production data, and send email. Which permission could you remove to prevent a leak without hindering the investigation? What shared resources could the agent still change?

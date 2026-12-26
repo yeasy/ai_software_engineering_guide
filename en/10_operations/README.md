@@ -1,11 +1,11 @@
 # Chapter 10. Releases, Troubleshooting, and Recovery
 
-On a Thursday morning, at the operations team’s request, an engineer had a coding agent write a batch job to archive trial tenants that had long since expired. The script finished in four seconds. Before long, employees at 420 paying companies could no longer log in. All of those companies had started on a trial years earlier, and the filter had not accounted for it.
+On Thursday morning, an engineer asked a coding agent to write a batch job to archive tenants whose trials had long since expired. The job ran in four seconds. Soon, employees at 420 paying companies could no longer sign in.
 
-The team wanted to restore service at once but hesitated. Rolling the whole database back to last night’s backup would erase every order from that morning. A second script from the agent to reverse the changes might overwrite records that support staff had just repaired.
+Those companies had all started on trials. Their records still contained the original trial expiration dates. The job checked the dates without checking which plans the customers were on.
 
-Release and troubleshooting practices once assumed that the author was nearby and knew what a change could affect. That assumption breaks down when agents sharply increase the pace of change.
+Restoring last night’s backup would erase the morning’s orders. Reversing the entire batch could overwrite corrections that support staff had already made.
 
-**When agents generate code rapidly and modify data directly, teams can no longer rely on the author’s knowledge to release, troubleshoot, or recover a system.**
+**An agent can update a batch of records in seconds. If something goes wrong, the team needs to know exactly which records changed, which to restore, and which to leave alone.**
 
-This chapter examines gradual rollouts and the business metrics that matter when AI accelerates delivery. It then explains how to trace a production failure to its cause when no one wrote the code by hand, how to contain and selectively undo faulty bulk updates, and how to prevent incidents from recurring.
+This chapter covers gradual rollouts, troubleshooting in production, recovery from faulty writes, and ways to prevent a repeat incident.

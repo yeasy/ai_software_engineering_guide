@@ -6,6 +6,6 @@ To meet the deadline, the team lead assigned the work to three coding agents in 
 
 Integration testing and merging took the entire afternoon. The front end read the waitlist position from `waitlist_rank`, while the back end returned `queue_position`. Two agents shared a local test database and overwrote each other’s data, causing intermittent failures. Once the team finally merged the changes into the main branch, two other changes developed in parallel caused a caching error in the attendee export endpoint.
 
-**Running several agents in parallel can save coding time, but it adds work to coordinate tasks, isolate environments, and integrate changes.**
+**Parallel work speeds up delivery only when the time saved on coding outweighs the time spent coordinating tasks, isolating environments, and integrating changes.**
 
-This chapter explains when one agent is enough, how to split work into tasks that can pass acceptance tests independently, and how to isolate databases, ports, and other external state. It concludes with merge queues and integration testing for teams that merge changes frequently.
+This chapter explains when one agent is enough, how to divide tasks and isolate their environments, and how to check that changes work together before merging them.

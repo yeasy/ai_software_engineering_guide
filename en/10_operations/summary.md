@@ -1,18 +1,18 @@
 ## Chapter Summary
 
-**When the pace of change rises sharply, production operations depend on gradual rollouts, evidence-based troubleshooting, selective recovery, and safeguards that prevent recurrence.**
+**The more often you release, the more important it is to catch problems early and limit how many users they affect.**
 
-Release changes in small batches behind feature flags. Track business outcomes by group during canary releases and test rollback in advance.
+Roll out features in stages. Compare business outcomes across versions for each user group. Decide in advance when to pause and when to roll back.
 
-When no one wrote the code by hand, contain the damage first. Then use version information, logs, and execution traces to reproduce the failure in a minimal test. Patching symptoms can conceal the cause.
+Contain an incident first. Then use release records, logs, and execution traces to find the smallest example that reproduces the failure.
 
-After a faulty bulk update, stop further writes from the job. Compare records with a pre-incident snapshot and classify them. Repair in small batches with version checks to preserve legitimate edits made since the incident.
+Before restoring each record, check its values before and after the faulty update and verify its current version. Preserve legitimate edits made since the incident.
 
-For each high-risk production incident, add a regression test, a constraint in the harness, and a new evaluation task. These safeguards outlast verbal reminders.
+Use the postmortem to design a regression test that reproduces the failure, a safeguard that blocks similar mistakes, and an evaluation that tests the agent’s judgment.
 
-The [next chapter](../11_autonomy/README.md) examines how to grant agents autonomy in stages, which decisions require human approval, and who is accountable for unattended work.
+May an agent pause a rollout on its own? Who can authorize it to restore production data? The [next chapter](../11_autonomy/README.md) examines how to grant agents authority and who is accountable when things go wrong.
 
 **Questions for Discussion**
 
-1. Review your team’s last canary release. How many metrics measured only API success rates? How many measured business outcomes? If high-value customers account for just 10% of traffic, would aggregate metrics reveal a regression in time?
-2. Choose a recent production incident and propose three actions to prevent a recurrence. Define a regression test, a constraint in the harness, and a new evaluation task. Which would be hardest to implement, and why?
+1. Enterprise customers account for 10% of requests on each version. Their valid export rate falls by 5 percentage points. All other rates stay the same. How far does the overall rate fall? Would an alert set to trigger at a drop of 2 percentage points catch the problem?
+2. Think of a recent production incident. What regression test would reproduce it? What safeguard in the harness could prevent a similar mistake? How would you test whether the agent makes the same mistake in another setting?

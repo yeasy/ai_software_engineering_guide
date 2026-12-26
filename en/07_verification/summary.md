@@ -1,20 +1,20 @@
 ## Chapter Summary
 
-**Keeping pace with coding agents requires four layers of verification. Static constraints, automated tests, independent acceptance testing, and risk-based review work together to protect software quality.**
+**For each change, identify the harm an error could cause and the check that would catch it.**
 
-Human reviewers cannot keep up by reading every line. Automate deterministic checks so people can concentrate on intent, architecture, and irreversible risks.
+Static checks and automated tests can enforce explicit rules repeatedly, leaving reviewers time for high-risk decisions that require judgment.
 
-Base independent acceptance testing on the requirements, without sharing implementation details. Use mutation testing and property-based testing to expose false confidence when an agent writes its own tests.
+Independent acceptance tests derive expected results from requirements. Mutation testing checks whether the tests catch faults, and property-based testing helps find counterexamples.
 
-Use shared contract tests to catch inconsistencies between mocks, static impact analysis to set regression coverage, and `git bisect` to locate regressions introduced in a batch of merges.
+Contract tests check that callers and providers agree, impact analysis determines regression coverage, and `git bisect` helps locate the change that introduced a failure.
 
-Have agents check their work in a real browser with fixed viewports, scrolling, and data that exercise edge cases. People remain responsible for approving visual baselines and assessing usability with real users.
+For a user interface, assess how easily users can complete their main task and check the page’s appearance and behavior in a real browser at different viewport sizes.
 
-Match review effort to the risks in each module. Require evidence with every PR, keep changes small, and scrutinize changes to test assertions that could let an agent pass without fixing the underlying problem.
+Match review effort to risk, submit changes in independently verifiable batches, and include evidence with every PR.
 
-Once a team can reliably verify one agent’s work, it may try to shorten delivery time by assigning work to several agents in parallel. Agents editing the same repository can interfere with one another, just as human developers do. The [next chapter](../08_multi_agent/README.md) examines multi-agent collaboration and parallel integration.
+When [several agents](../08_multi_agent/README.md) work in the same repository and each change passes its own tests, what can still go wrong when the changes are combined?
 
 **Questions for Discussion**
 
 1. Classify your team’s last 10 merged PRs as low, medium, or high risk using Table 7-3. How much time spent reviewing low-risk changes could have gone to high-risk changes?
-2. Choose a unit test you trust for a core business rule. Deliberately break a key condition in the code under test, for example by changing `>` to `>=` or removing a permission check. Does the test fail immediately? If it passes, what did it miss?
+2. Choose a unit test you trust for a core business rule. In an isolated copy, introduce an error in the code under test, for example by changing `>` to `>=`. Does the test fail? If it still passes, which case is missing?

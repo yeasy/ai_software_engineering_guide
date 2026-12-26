@@ -2,7 +2,7 @@
 
 ### 第一部分：范式倒置
 
-1. [Demirer、Musolff、Yang，Writing Code vs. Shipping Code，NBER 工作论文 35275，2026 年 9 月修订](https://www.nber.org/papers/w35275)　[前言](../README.md)　前言引用数据：研究覆盖 50 多万名开发者；自主编程智能体使提交次数累计增加 240%，发布次数增加 30%
+1. [Demirer、Musolff、Yang，Writing Code vs. Shipping Code，NBER 工作论文 35275，2026 年 9 月修订](https://www.nber.org/papers/w35275)　[前言](../README.md)　研究覆盖 50 多万名开发者。研究人员估算，从代码补全到自主编程，三代工具使提交次数累计增加 240%，发布次数累计增加 30%
 
 2. [From Code Completion to Agentic Development](https://link.springer.com/article/10.1007/s41019-026-00371-9)　[第一章导读](../01_intro/README.md)
 
@@ -64,7 +64,7 @@
 
 30. [Amazon，Correcting the Financial Times report about recent Amazon.com service incidents and AI](https://www.aboutamazon.com/news/company-news/amazon-outage-ai-financial-times-correction)　[4.3](../04_architecture/4.3_repo_knowledge.md)
 
-31. [Google，Agent Distraction](https://developers.googleblog.com/agent-distraction/)　[4.3](../04_architecture/4.3_repo_knowledge.md)　4.3 引用数据：13% 的会话读到缺陷单引用，其中 6% 采取后续动作，83% 未经要求；41% 追查已关闭的缺陷单；步骤增加 70%，token 增加 77%
+31. [Google，Agent Distraction](https://developers.googleblog.com/agent-distraction/)　[4.3](../04_architecture/4.3_repo_knowledge.md)　读取过文件的会话中，13% 遇到引用缺陷单的注释。遇到这类注释时，6% 的情况会引发后续行动。其中 83% 未经开发者要求，这些行动中有 41% 追查的是已关闭的工单。擅自追查的会话多用 70% 的步骤和 77% 的 token
 
 32. [RFC 4180，Common Format and MIME Type for CSV Files](https://www.rfc-editor.org/rfc/rfc4180.html)　[4.4](../04_architecture/4.4_dependencies_retire.md)
 
@@ -76,7 +76,7 @@
 
 36. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：JUnit3 迁移到 JUnit4 时，约 87% 的 AI 生成代码未经修改即提交
 
-37. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[InfoQ，Rewriting All of Spotify's Code Base, All the Time（团队后来撤掉模型裁判）](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/)　[5.4](../05_legacy/5.4_bulk_migration.md)　5.4 引用数据：数千次运行中约 25% 的输出被模型裁判否决
+37. [Spotify Engineering，Background Coding Agents: Predictable Results Through Strong Feedback Loops（Honk, Part 3）](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)　[InfoQ，Rewriting All of Spotify's Code Base, All the Time（团队后来撤掉模型裁判）](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/)　[5.4](../05_legacy/5.4_bulk_migration.md)　在数千次智能体会话中，模型裁判否决了约四分之一
 
 ### 第三部分：约束与验证
 
@@ -96,7 +96,7 @@
 
 45. [Addy Osmani，Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/)　[6.2](../06_harness/6.2_tools_loops.md)
 
-46. [Anthropic，Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)　[Jer Crane，The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248)　[Tom's Hardware，Victim of AI agent that deleted company's entire database gets their data back](https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy)　[6.3](../06_harness/6.3_sandbox_injection.md)
+46. [Anthropic，Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)　[Jer Crane，The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248)　[Railway，Your AI wants to nuke your database. Guardrails fix that.](https://blog.railway.com/p/your-ai-wants-to-nuke-your-database)　[Tom's Hardware，Victim of AI agent that deleted company's entire database gets their data back](https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy)　[6.3](../06_harness/6.3_sandbox_injection.md)
 
 47. [Simon Willison，The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)　[6.3](../06_harness/6.3_sandbox_injection.md)
 
@@ -112,7 +112,7 @@
 
 53. [Addy Osmani，Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/)　[7.1](../07_verification/7.1_review_crisis.md)
 
-54. [Photoroom，The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory)　[7.2](../07_verification/7.2_independent_acceptance.md)　7.2 引用数据：部分 API 用户中断 24 分钟
+54. [Photoroom，The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory)　[PostgreSQL, Row-Level Locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)　[7.2](../07_verification/7.2_independent_acceptance.md)　7.2 引用数据：部分 API 用户中断 24 分钟
 
 55. [PITest，Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/)　[7.2](../07_verification/7.2_independent_acceptance.md)
 
@@ -132,7 +132,7 @@
 
 63. [GOV.UK，Button](https://design-system.service.gov.uk/components/button/)　[7.4](../07_verification/7.4_ui_acceptance.md)
 
-64. [W3C，Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html)　[7.4](../07_verification/7.4_ui_acceptance.md)
+64. [W3C，Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)　[W3C，Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html)　[7.4](../07_verification/7.4_ui_acceptance.md)
 
 65. [Storybook，Visual tests](https://storybook.js.org/docs/writing-tests/visual-testing)　[7.4](../07_verification/7.4_ui_acceptance.md)
 
@@ -202,7 +202,7 @@
 
 97. [GitHub Docs，Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)　[11.3](../11_autonomy/11.3_unattended.md)
 
-98. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[GitHub Changelog，Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)　[11.3](../11_autonomy/11.3_unattended.md)
+98. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[GitHub Changelog，Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)　[11.2](../11_autonomy/11.2_permissions.md)、[11.3](../11_autonomy/11.3_unattended.md)
 
 99. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
 

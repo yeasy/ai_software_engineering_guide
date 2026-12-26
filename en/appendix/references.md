@@ -2,7 +2,7 @@
 
 ### Part I · The Shifting Bottleneck
 
-1. [Demirer, Musolff, and Yang, Writing Code vs. Shipping Code, NBER Working Paper 35275, revised September 2026](https://www.nber.org/papers/w35275) · [Preface](../README.md) · Data in the preface: more than 500,000 developers; autonomous agents raised commits by a cumulative 240% and releases by 30%
+1. [Demirer, Musolff, and Yang, Writing Code vs. Shipping Code, NBER Working Paper 35275, revised September 2026](https://www.nber.org/papers/w35275) · [Preface](../README.md) · The study covered more than 500,000 developers. Across three generations of coding tools, the estimated cumulative increases were 240% in commits and 30% in releases.
 
 2. [From Code Completion to Agentic Development](https://link.springer.com/article/10.1007/s41019-026-00371-9) · [Chapter 1](../01_intro/README.md)
 
@@ -64,7 +64,7 @@
 
 30. [Amazon, Correcting the Financial Times report about recent Amazon.com service incidents and AI](https://www.aboutamazon.com/news/company-news/amazon-outage-ai-financial-times-correction) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
-31. [Google, Agent Distraction](https://developers.googleblog.com/agent-distraction/) · [4.3](../04_architecture/4.3_repo_knowledge.md) · Data in 4.3: 13% of sessions read a bug reference; 6% of those led to action, 83% of it unprompted; 41% chased closed tickets; 70% more steps and 77% more tokens
+31. [Google, Agent Distraction](https://developers.googleblog.com/agent-distraction/) · [4.3](../04_architecture/4.3_repo_knowledge.md) · Agents encountered a bug reference in 13% of sessions that read files. They acted on 6% of encounters. Of these actions, 83% were unprompted and 41% of the unprompted actions pursued closed tickets. Sessions with unprompted detours took 70% more steps and used 77% more tokens.
 
 32. [RFC 4180, Common Format and MIME Type for CSV Files](https://www.rfc-editor.org/rfc/rfc4180.html) · [4.4](../04_architecture/4.4_dependencies_retire.md)
 
@@ -76,7 +76,7 @@
 
 36. [How is Google Using AI for Internal Code Migrations?](https://arxiv.org/abs/2501.06972) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: about 87% of AI-generated code committed without changes in the JUnit3 to JUnit4 migration
 
-37. [Spotify Engineering, Background Coding Agents: Predictable Results Through Strong Feedback Loops (Honk, Part 3)](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) · [InfoQ, Rewriting All of Spotify’s Code Base, All the Time (on removing the model judge)](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/) · [5.4](../05_legacy/5.4_bulk_migration.md) · Data in 5.4: about 25% of outputs vetoed by a model judge across thousands of sessions
+37. [Spotify Engineering, Background Coding Agents: Predictable Results Through Strong Feedback Loops (Honk, Part 3)](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) · [InfoQ, Rewriting All of Spotify’s Code Base, All the Time (on removing the model judge)](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/) · [5.4](../05_legacy/5.4_bulk_migration.md) · The model judge vetoed about a quarter of the thousands of agent sessions Spotify tracked.
 
 ### Part III · Constraints and Verification
 
@@ -96,7 +96,7 @@
 
 45. [Addy Osmani, Practical Loop Engineering](https://addyosmani.com/blog/practical-loop-engineering/) · [6.2](../06_harness/6.2_tools_loops.md)
 
-46. [Anthropic, Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing) · [Jer Crane, The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248) · [Tom's Hardware, Victim of AI agent that deleted company's entire database gets their data back](https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy) · [6.3](../06_harness/6.3_sandbox_injection.md)
+46. [Anthropic, Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing) · [Jer Crane, The PocketOS incident](https://x.com/lifeof_jer/status/2048103471019434248) · [Railway, Your AI wants to nuke your database. Guardrails fix that.](https://blog.railway.com/p/your-ai-wants-to-nuke-your-database) · [Tom's Hardware, Victim of AI agent that deleted company's entire database gets their data back](https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
 47. [Simon Willison, The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [6.3](../06_harness/6.3_sandbox_injection.md)
 
@@ -112,7 +112,7 @@
 
 53. [Addy Osmani, Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/) · [7.1](../07_verification/7.1_review_crisis.md)
 
-54. [Photoroom, The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory) · [7.2](../07_verification/7.2_independent_acceptance.md) · Data in 7.2: 24 minutes of downtime for some API users
+54. [Photoroom, The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory) · [PostgreSQL, Row-Level Locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS) · [7.2](../07_verification/7.2_independent_acceptance.md) · Data in 7.2: 24 minutes of downtime for some API users
 
 55. [PITest, Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/) · [7.2](../07_verification/7.2_independent_acceptance.md)
 
@@ -132,7 +132,7 @@
 
 63. [GOV.UK, Button](https://design-system.service.gov.uk/components/button/) · [7.4](../07_verification/7.4_ui_acceptance.md)
 
-64. [W3C, Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html) · [7.4](../07_verification/7.4_ui_acceptance.md)
+64. [W3C, Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) · [W3C, Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html) · [7.4](../07_verification/7.4_ui_acceptance.md)
 
 65. [Storybook, Visual tests](https://storybook.js.org/docs/writing-tests/visual-testing) · [7.4](../07_verification/7.4_ui_acceptance.md)
 
@@ -202,7 +202,7 @@
 
 97. [GitHub Docs, Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations) · [11.3](../11_autonomy/11.3_unattended.md)
 
-98. [GitHub Docs, Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) · [GitHub Changelog, Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/) · [11.3](../11_autonomy/11.3_unattended.md)
+98. [GitHub Docs, Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) · [GitHub Changelog, Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/) · [11.2](../11_autonomy/11.2_permissions.md), [11.3](../11_autonomy/11.3_unattended.md)
 
 99. [Thoughtworks Technology Radar, Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) · [11.3](../11_autonomy/11.3_unattended.md)
 

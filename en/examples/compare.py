@@ -79,7 +79,7 @@ def self_test():
     assert mcnemar(5, 3) == 186 / 256
     assert mcnemar(7, 1) > 0.05 > mcnemar(8, 0)
     assert mcnemar(0, 0) == 1
-    # Table 9-3: a single task with a 60% success rate per attempt.
+    # Table 9-4: a single task with a 60% success rate per attempt.
     table = {1: (60.0, 60.0), 3: (93.6, 21.6), 5: (99.0, 7.8)}
     for k, expected in table.items():
         assert (round(100 * (1 - 0.4**k), 1), round(100 * 0.6**k, 1)) == expected

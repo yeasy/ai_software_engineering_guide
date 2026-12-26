@@ -1,13 +1,11 @@
 # Chapter 2. The Economics of Nearly Free Code
 
-A startup built an internal operations dashboard in two weeks with a coding agent. The founder estimated that the team had become ten times as productive. Three months later, the team wanted to add role-based permissions and a log of approvals. Each change broke three other parts of the system. The team had to put new features on hold and spend a month untangling the data and permissions and rebuilding the system.
+A startup used a coding agent to build an internal operations dashboard in two weeks. Three months later, the team wanted to introduce role-based permissions and an approval log. Only then did the engineers discover that the data model could not distinguish the person who submitted a request from the person who approved it. The team put new features on hold and spent a month redesigning the data model and permissions.
 
-Another team needed a temporary page where internal evaluators could inspect the results of a new recommendation algorithm. The engineers applied the same standards they would have used for a production system. They spent two weeks on design reviews and built three service layers. By the time the page went live, the team had moved on to a different approach.
+Another team needed a temporary page so staff could compare the results of two recommendation algorithms. The engineers spent two weeks reviewing the design and divided the application into three service layers, just as they would for a production system. By the time the page was ready, the team had moved on to another algorithm.
 
-The first team built a system that would evolve for years as if it were a disposable prototype. The second designed a disposable tool to last a decade.
+**Both teams were building internal tools. Why did the first spend too little time on design and the second too much?**
 
-**As the marginal cost of writing code approaches zero, the economics of engineering decisions change.**
+“Nearly free” refers to the labor required to write another piece of code. Teams still pay for model calls, review, and verification. Those costs can even rise.
 
-That cost is the labor of writing code. It excludes model usage, review, and verification, which may well cost more than before.
-
-This chapter distinguishes two kinds of software by lifespan and risk. It examines which assumptions no longer hold, which constraints become more valuable, and why AI can accelerate the growth of complexity in a codebase. It closes by weighing the speed of a single change against the cost of maintaining the whole system.
+This chapter examines how much engineering a task warrants, which costs fall as coding gets cheaper, and how to keep a growing codebase easy to change.

@@ -1,9 +1,9 @@
 # Chapter 4. Encoding Constraints in the Codebase
 
-A team working on a multitenant SaaS application needed to add a tax ID field (`tax_id`) to the monthly invoice export. The requirements and specification were precise. A coding agent followed references through 18 files covering billing, permissions, caching, and the front end. It also ran broad searches through three months of export logs in the test environment, pulling thousands of lines into its context. The change it submitted copied a field name the team had since retired and altered the permission checks along the way. The reviewer spent an afternoon working out why one new field had touched so much code.
+A multitenant SaaS provider needed to add a tax ID column (`tax_id`) to its monthly invoice CSV. The invoice details already included the tax ID, and anyone authorized to export invoices could see it. The specification called for one extra column.
 
-The problem lay in the structure of the codebase. Tangled modules can quickly fill an agent’s context window. Weakly typed interfaces can let invalid states pass unnoticed.
+A coding agent followed calls through 18 files and searched three months of export logs in the test environment. Its patch used an obsolete field name and changed the permission checks. A reviewer spent an afternoon figuring out why one extra column had touched so much code.
 
-**Module boundaries determine how much code an agent needs to read for a change and how likely it is to break something elsewhere.**
+**The specification tells the agent what to change. The structure of the codebase determines how much code it has to understand first.**
 
-This chapter examines how architectural boundaries limit the context an agent needs and how the compiler can reject invalid states. It then covers `AGENTS.md`, skills, and handoff notes between sessions. The final section explains how to assess third-party dependencies and retire old interfaces safely.
+This chapter uses the invoice export to show how to draw module boundaries, have the compiler check business rules, and document conventions the code cannot express. It closes with two decisions that require tracing the effects of a change beyond the codebase. Who will be affected when the team adds a dependency or retires an interface?
