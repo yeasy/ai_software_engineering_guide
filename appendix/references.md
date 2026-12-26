@@ -140,7 +140,7 @@
 
 67. [Uber，Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/)　[7.5](../07_verification/7.5_risk_review.md)、[9.4](../09_evals/9.4_experiments.md)　9.4 引用数据：100 多个工具的说明占 5 万到 7 万 token；脚本方式节省一半以上 token；单次会话费用较峰值下降 52%
 
-68. [Kiro，Keeping a Software Factory Stable at 1,000 PRs a Week](https://kiro.dev/blog/software-factory-stability/)　[7.5](../07_verification/7.5_risk_review.md)
+68. [Kiro，Keeping a Software Factory Stable at 1,000 PRs a Week](https://kiro.dev/blog/software-factory-stability/)　[7.5](../07_verification/7.5_risk_review.md)、[11.3](../11_autonomy/11.3_unattended.md)
 
 69. [DORA，Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/)　[7.5](../07_verification/7.5_risk_review.md)
 
@@ -208,12 +208,16 @@
 
 100. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
 
-101. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
+101. [Addy Osmani，Software Factories, Light and Dark](https://addyosmani.com/blog/software-factories/)　[Cusumano，Factory Concepts and Practices in Software Development: An Historical Overview](https://dspace.mit.edu/handle/1721.1/47992)　[11.3](../11_autonomy/11.3_unattended.md)
 
-102. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
+102. [(When) Should a Software Factory be Lights-off? Benchmarking Code Review Agents on Bug Detection](https://arxiv.org/abs/2610.13668)　[11.3](../11_autonomy/11.3_unattended.md)　11.3 引用数据（第 1 版）：98 个开源仓库的 1,000 个评审任务，最好的智能体用前 5 条意见找出 71.9% 的缺陷；另有企业私有仓库的 800 个任务，成绩最多下降 25.5%
 
-103. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
+103. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
 
-104. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[Veracode，GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/)　[11.4](../11_autonomy/11.4_accountability.md)
+104. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
 
-105. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)
+105. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
+
+106. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[Veracode，GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/)　[11.4](../11_autonomy/11.4_accountability.md)
+
+107. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)

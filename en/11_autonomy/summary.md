@@ -6,7 +6,7 @@ Let agents verify facts through code, logs, and tests. When a choice affects cus
 
 Approve code changes and production actions separately. Before retrying, check that the action is still appropriate and that a retry won’t duplicate it.
 
-Before leaving an agent unattended, define acceptance criteria, isolate the environment, and have the system verify the work independently and enforce stopping conditions. Require review by an engineer other than the person who started the task.
+Before leaving an agent unattended, define acceptance criteria, isolate the environment, and have the system verify the work independently and enforce stopping conditions. Require review by an engineer other than the person who started the task, except for low-risk changes separately authorized to merge automatically.
 
 The submitter must understand the code. The approver must be able to explain the decision to accept it. The team remains responsible for security and license review.
 

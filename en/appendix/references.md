@@ -140,7 +140,7 @@
 
 67. [Uber, Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/) · [7.5](../07_verification/7.5_risk_review.md), [9.4](../09_evals/9.4_experiments.md) · Data in 9.4: descriptions of 100+ tools took 50,000 to 70,000 tokens; scripting cut token use by more than half; cost per session fell 52% from its peak
 
-68. [Kiro, Keeping a Software Factory Stable at 1,000 PRs a Week](https://kiro.dev/blog/software-factory-stability/) · [7.5](../07_verification/7.5_risk_review.md)
+68. [Kiro, Keeping a Software Factory Stable at 1,000 PRs a Week](https://kiro.dev/blog/software-factory-stability/) · [7.5](../07_verification/7.5_risk_review.md), [11.3](../11_autonomy/11.3_unattended.md)
 
 69. [DORA, Working in Small Batches](https://dora.dev/capabilities/working-in-small-batches/) · [7.5](../07_verification/7.5_risk_review.md)
 
@@ -208,12 +208,16 @@
 
 100. [Thoughtworks Technology Radar, Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) · [11.3](../11_autonomy/11.3_unattended.md)
 
-101. [Linux kernel documentation, AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html) · [11.4](../11_autonomy/11.4_accountability.md)
+101. [Addy Osmani, Software Factories, Light and Dark](https://addyosmani.com/blog/software-factories/) · [Cusumano, Factory Concepts and Practices in Software Development: An Historical Overview](https://dspace.mit.edu/handle/1721.1/47992) · [11.3](../11_autonomy/11.3_unattended.md)
 
-102. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [Gentoo, AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy) · [11.4](../11_autonomy/11.4_accountability.md)
+102. [(When) Should a Software Factory be Lights-off? Benchmarking Code Review Agents on Bug Detection](https://arxiv.org/abs/2610.13668) · [11.3](../11_autonomy/11.3_unattended.md) · Data in 11.3 (version 1): across 1,000 review tasks from 98 open-source repositories, the best agent caught 71.9% of bugs within its top five comments; on 800 tasks from private company repositories, performance fell by up to 25.5%
 
-103. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides) · [11.4](../11_autonomy/11.4_accountability.md)
+103. [Linux kernel documentation, AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html) · [11.4](../11_autonomy/11.4_accountability.md)
 
-104. [OpenSSF, Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) · [Veracode, GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/) · [11.4](../11_autonomy/11.4_accountability.md)
+104. [Linux kernel documentation, Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html) · [Gentoo, AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy) · [11.4](../11_autonomy/11.4_accountability.md)
 
-105. [GOV.UK, Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) · [12.2](../12_organization/12.2_team_roles.md)
+105. [GitHub Docs, GitHub Copilot in IDEs (code referencing)](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides) · [11.4](../11_autonomy/11.4_accountability.md)
+
+106. [OpenSSF, Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) · [Veracode, GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/) · [11.4](../11_autonomy/11.4_accountability.md)
+
+107. [GOV.UK, Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) · [12.2](../12_organization/12.2_team_roles.md)
