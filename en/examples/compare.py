@@ -9,6 +9,7 @@ from math import comb, sqrt
 
 # Three runs per task, where 1 is a pass. The first digit is the single-run result in Section 9.4.
 # Task IDs precede the three outcomes, e.g. Q01:110.
+HOLDOUT = {"Q03", "Q07", "Q10", "Q14", "Q18", "Q22", "Q26", "Q30"}
 OLD = {
     "Bug fixes": "Q01:111 Q02:111 Q03:110 Q04:111 Q05:011 Q06:001 Q07:010 Q08:011 Q09:001 Q10:000",
     "API and schema changes": "Q11:111 Q12:110 Q13:111 Q14:111 Q15:111 Q16:101 Q17:110 Q18:010",
@@ -48,6 +49,20 @@ def paired_runs(left, right):
             raise ValueError(f"Different category or run count: {task}")
         pairs.append((category, a, b))
     return pairs
+
+
+def split_scores(batch):
+    """Report first-run and all-run passes separately for tuning and holdout tasks."""
+    rows = runs(batch)
+    if not HOLDOUT < rows.keys():
+        raise ValueError("Missing holdout or tuning tasks")
+    scores = []
+    for ids in (rows.keys() - HOLDOUT, HOLDOUT):
+        trials = [rows[task][1] for task in ids]
+        first = sum(t[0] for t in trials)
+        total = sum(map(sum, trials))
+        scores.append((f"{first}/{len(ids)}", f"{total}/{sum(map(len, trials))}"))
+    return scores
 
 
 def mcnemar(gained, lost):
@@ -102,6 +117,10 @@ def main():
     assert (len(first), sum(a for a, _ in first), sum(b for _, b in first)) == (30, 21, 23)
     assert (gained, lost) == (5, 3)
     print("Synthetic results. Do not use them to compare real models.")
+    groups = ("Tuning", "Holdout")
+    for name, a, b in zip(groups, split_scores(OLD), split_scores(NEW)):
+        print(f"{name}, old to new: first run {a[0]} → {b[0]}, all runs {a[1]} → {b[1]}")
+    print("All 30 tasks combined for the statistical examples:")
     print(f"First run only: 21 vs. 23 passed, {gained} gained, {lost} lost, "
           f"McNemar p = {mcnemar(gained, lost):.2f}")
     for category in OLD:

@@ -6,7 +6,7 @@ Downstream systems may have depended for years on behavior the API documentation
 
 Have the agent investigate the affected paths in read-only mode, then capture existing behavior in characterization tests.
 
-When replacing a core module, separate structural changes from changes to business rules, run a shadow comparison, and resolve discrepancies before switching over gradually.
+When replacing a core module, separate structural changes from changes to business rules, run a shadow comparison, and check every difference. Fix and retest any errors before switching over gradually.
 
 For large migrations, use scripts for repeated patterns and agents for exceptions, and pace submissions to match review capacity.
 

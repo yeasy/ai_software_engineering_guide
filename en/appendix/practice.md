@@ -73,7 +73,9 @@ Now repeat the comparison from [Section 9.4](../09_evals/9.4_experiments.md) wit
 python3 examples/compare.py
 ```
 
-Use the first attempt at each task to run McNemar’s test on the five gains and three losses. Then use all three attempts and the paired bootstrap to estimate the difference in average pass rates. The new version scores about 97% on `pass@3` but only 50% on `pass^3`. How many tasks did it pass at least once? How many did it pass every time?
+The script lists the eight simulated holdout tasks in `HOLDOUT`. Check each group separately. Which one accounts for the net gain of two passes in the first run?
+
+Combine all 30 tasks to practice the statistical methods. Use the first attempt at each task to run McNemar’s test on the five gains and three losses. Then use all three attempts and the paired bootstrap to estimate the difference in average pass rates. The new version scores about 97% on `pass@3` but only 50% on `pass^3`. How many tasks did it pass at least once? How many did it pass every time?
 
 ### Exercise 5. Safe Retries, Permission Checks, and Selective Undo (Chapters 10–12)
 

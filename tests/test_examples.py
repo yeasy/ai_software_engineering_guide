@@ -36,6 +36,9 @@ class ExampleTests(unittest.TestCase):
                         capture_output=True, text=True, encoding="utf-8",
                     )
                     self.assertEqual(result.returncode, 0, result.stderr)
+                    if name == "compare.py":
+                        self.assertRegex(result.stdout, r"16/22.*18/22.*50/66.*51/66")
+                        self.assertRegex(result.stdout, r"5/8.*5/8.*13/24.*17/24")
 
     @unittest.skipUnless(shutil.which("node"), "Requires Node.js with TypeScript support")
     def test_cents_are_checked_before_conversion(self):
@@ -89,7 +92,12 @@ for (const good of ['0', '199', '9007199254740991']) assert.equal(parse(good), N
 
             self.assertEqual(paired(old, shuffled(new)), expected)
             self.assertEqual(paired(shuffled(old), new), expected)
+            split = functions["split_scores"]
+            self.assertEqual(split(shuffled(old)), [("16/22", "50/66"), ("5/8", "13/24")])
+            self.assertEqual(split(shuffled(new)), [("18/22", "51/66"), ("5/8", "17/24")])
             first = next(iter(new))
+            with self.assertRaises(ValueError):
+                split({**new, first: new[first].replace("Q03:", "extra:")})
             values = new[first].split()
             for bad in (values[1:], [values[1], *values[1:]], ["extra:111", *values[1:]]):
                 with self.assertRaises(ValueError):

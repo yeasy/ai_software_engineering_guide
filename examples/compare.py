@@ -6,6 +6,7 @@ from math import comb, sqrt
 
 # 每题连跑 3 次，1 为通过。每题的首个数字对应正文“每题只跑 1 次”的结果。
 # 冒号前为题号，后面是三次结果，例如 Q01:110。
+HOLDOUT = {"Q03", "Q07", "Q10", "Q14", "Q18", "Q22", "Q26", "Q30"}
 OLD = {
     "真实缺陷修复": "Q01:111 Q02:111 Q03:110 Q04:111 Q05:011 Q06:001 Q07:010 Q08:011 Q09:001 Q10:000",
     "API 与 Schema 改动": "Q11:111 Q12:110 Q13:111 Q14:111 Q15:111 Q16:101 Q17:110 Q18:010",
@@ -45,6 +46,20 @@ def paired_runs(left, right):
             raise ValueError(f"Different category or run count: {task}")
         pairs.append((category, a, b))
     return pairs
+
+
+def split_scores(batch):
+    """按题号分组，分别统计首轮和全部运行的通过次数。"""
+    rows = runs(batch)
+    if not HOLDOUT < rows.keys():
+        raise ValueError("Missing holdout or tuning tasks")
+    scores = []
+    for ids in (rows.keys() - HOLDOUT, HOLDOUT):
+        trials = [rows[task][1] for task in ids]
+        first = sum(t[0] for t in trials)
+        total = sum(map(sum, trials))
+        scores.append((f"{first}/{len(ids)}", f"{total}/{sum(map(len, trials))}"))
+    return scores
 
 
 def mcnemar(gained, lost):
@@ -99,6 +114,10 @@ def main():
     assert (len(first), sum(a for a, _ in first), sum(b for _, b in first)) == (30, 21, 23)
     assert (gained, lost) == (5, 3)
     print("合成记录，不能用来比较真实模型。")
+    groups = ("调优题", "留出题")
+    for name, a, b in zip(groups, split_scores(OLD), split_scores(NEW)):
+        print(f"{name}，旧版到新版，首轮 {a[0]} → {b[0]}，全部运行 {a[1]} → {b[1]}")
+    print("以下合并 30 道题演示统计方法。")
     print(f"只看第 1 次运行，21 比 23，新增通过 {gained} 题，退步 {lost} 题，"
           f"McNemar p = {mcnemar(gained, lost):.2f}")
     for category in OLD:
