@@ -2,7 +2,7 @@
 
 ### 第一部分：范式倒置
 
-1. [Demirer、Musolff、Yang，Writing Code vs. Shipping Code，NBER 工作论文 35275，2026 年 9 月修订](https://www.nber.org/papers/w35275)　[前言](../README.md)　研究覆盖 50 多万名开发者。研究人员估算，从代码补全到自主编程，三代工具使提交次数累计增加 240%，发布次数累计增加 30%
+1. [Demirer、Musolff、Yang，Writing Code vs. Shipping Code，NBER 工作论文 35275，2026 年 9 月修订](https://www.nber.org/papers/w35275)　[前言](../README.md)　[论文表 6 和附录 C.4.8](https://www.mertdemirer.com/Papers/Demirer_Writing_vs_shipping_code.pdf)　每位开发者每周的提交次数累计增加约 240%。在其近 12 周提交过代码的仓库中，当周有发布记录的仓库数增加约 30%。同一仓库一周内发布多次只计一次。研究未单独估算异步智能体对发布的影响
 
 2. [From Code Completion to Agentic Development](https://link.springer.com/article/10.1007/s41019-026-00371-9)　[第一章导读](../01_intro/README.md)
 
@@ -50,7 +50,7 @@
 
 23. [AGENTS.md](https://agents.md/)　[4.3](../04_architecture/4.3_repo_knowledge.md)
 
-24. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　9.4 引用数据：推理成本平均上升 20% 以上，任务成功率总体未提高
+24. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)　[4.3](../04_architecture/4.3_repo_knowledge.md)、[9.4](../09_evals/9.4_experiments.md)　9.4 引用数据：使用模型生成的仓库说明，两套评测集上的推理成本平均分别增加 20% 和 23%，任务成功率均未显著提高（原文 4.2 节）
 
 25. [Agent Skills，Specification](https://agentskills.io/specification)　[4.3](../04_architecture/4.3_repo_knowledge.md)
 
@@ -112,7 +112,7 @@
 
 53. [Addy Osmani，Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/)　[7.1](../07_verification/7.1_review_crisis.md)
 
-54. [Photoroom，The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory)　[PostgreSQL, Row-Level Locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)　[7.2](../07_verification/7.2_independent_acceptance.md)　7.2 引用数据：部分 API 用户中断 24 分钟
+54. [Photoroom，The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory)　[PostgreSQL, Row-Level Locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)　[PostgreSQL, Serialization Failure Handling](https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html)　[7.2](../07_verification/7.2_independent_acceptance.md)　7.2 引用数据：部分 API 用户中断 24 分钟
 
 55. [PITest，Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/)　[7.2](../07_verification/7.2_independent_acceptance.md)
 
@@ -124,7 +124,7 @@
 
 59. [Are Coding Agents Generating Over-Mocked Tests?](https://arxiv.org/abs/2602.00409)　[7.2](../07_verification/7.2_independent_acceptance.md)　原文数据：修改测试的提交中，智能体有 36% 加入了 mock，非智能体为 26%
 
-60. [Evaluating Test-Suite Reduction in Real Software Evolution](https://doi.org/10.1145/3213846.3213875)　[7.2](../07_verification/7.2_independent_acceptance.md)　原文数据：在 32 个项目的 1,478 次失败构建中，精简后的测试集最多有 52.2% 没能检出原测试集发现的全部缺陷
+60. [Evaluating Test-Suite Reduction in Real Software Evolution](https://doi.org/10.1145/3213846.3213875)　[7.2](../07_verification/7.2_independent_acceptance.md)　原文表 3 排除了只有新增测试失败的构建。用基于覆盖率的贪心算法精简测试，并假定不同的失败用例对应不同的缺陷，平均有 52.2% 的失败构建会漏检至少一个缺陷
 
 61. [Pact](https://pact.io/)　[7.3](../07_verification/7.3_contracts_regression.md)
 
@@ -164,7 +164,7 @@
 
 79. [OpenAI，Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：500 道经人工确认的题目
 
-80. [METR，Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：3 个仓库的 4 位维护者复核 296 个补丁，约一半不会被合并
+80. [METR，Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)　[9.1](../09_evals/9.1_benchmarks.md)　9.1 引用数据：4 位维护者复核了 296 份补丁。按附录 A1 的五组数据合计，通过自动评分的 265 份中约六成仍需修改。另有 31 份未通过自动评分（附录 A3）
 
 81. [Anthropic，Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)　[9.1](../09_evals/9.1_benchmarks.md)、[9.2](../09_evals/9.2_dataset.md)、[9.3](../09_evals/9.3_grading_diagnosis.md)、[9.4](../09_evals/9.4_experiments.md)
 
@@ -190,7 +190,7 @@
 
 91. [Google SRE，AI in SRE: How Google is Engineering the Future of Reliable Operations](https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/)　[10.2](../10_operations/10.2_debugging.md)
 
-92. [ORCA-bench: How Ready Are Language Model Agents for Oncall?](https://arxiv.org/abs/2607.28545)　[10.2](../10_operations/10.2_debugging.md)　10.2 引用数据（第 3 版）：中等难度任务的根因准确率最高为 25.3%，只说“网站有问题”的高难度任务最高为 10.0%；虚报根因的报告占 7% 至 40%
+92. [ORCA-bench: How Ready Are Language Model Agents for Oncall?](https://arxiv.org/abs/2607.28545)　[10.2](../10_operations/10.2_debugging.md)　第 3 版表 J.4 中，找全根因的比例在 316 道中等难度题上最高为 25.3%，在 280 道高难度题上最高为 10.0%。合计各难度的 884 道事故题，模型列出根因却无一命中的比例为 7.2% 至 40.2%（表 J.1、式 2）
 
 93. [Google SRE，Postmortem Culture](https://sre.google/sre-book/postmortem-culture/)　[10.4](../10_operations/10.4_incident_to_defense.md)
 

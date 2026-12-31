@@ -29,10 +29,14 @@ NEW = {
 def runs(batch):
     rows = {}
     for category, records in batch.items():
+        if not category.strip() or not records.strip():
+            raise ValueError("Each category needs a name and task records")
         for record in records.split():
-            task, scores = record.split(":")
-            if not task or task in rows or not scores or set(scores) - {"0", "1"}:
-                raise ValueError(f"Invalid or duplicate task: {record}")
+            task, _, scores = record.partition(":")
+            if not task or task in rows:
+                raise ValueError(f"Missing or duplicate task ID: {record}")
+            if len(scores) != 3 or set(scores) - {"0", "1"}:
+                raise ValueError(f"Each task needs three results, each 0 or 1: {record}")
             rows[task] = category, [int(c) for c in scores]
     return rows
 
@@ -45,8 +49,8 @@ def paired_runs(left, right):
     for task in sorted(old):
         category, a = old[task]
         other, b = new[task]
-        if category != other or len(a) != len(b):
-            raise ValueError(f"Different category or run count: {task}")
+        if category != other:
+            raise ValueError(f"Different task categories: {task}")
         pairs.append((category, a, b))
     return pairs
 
@@ -54,7 +58,7 @@ def paired_runs(left, right):
 def split_scores(batch):
     """Report first-run and all-run passes separately for tuning and holdout tasks."""
     rows = runs(batch)
-    if not HOLDOUT < rows.keys():
+    if not HOLDOUT or not HOLDOUT < rows.keys():
         raise ValueError("Missing holdout or tuning tasks")
     scores = []
     for ids in (rows.keys() - HOLDOUT, HOLDOUT):
@@ -74,10 +78,12 @@ def mcnemar(gained, lost):
 
 def paired_bootstrap(pairs, rounds=10_000, seed=0):
     """Resample tasks and return the mean difference in success rate with its 95% confidence interval."""
-    gaps = [sum(b) / len(b) - sum(a) / len(a) for _, a, b in pairs]
+    # Three runs per task. Sum integer differences first to keep zero exact.
+    gaps = [sum(b) - sum(a) for _, a, b in pairs]
+    trials = 3 * len(gaps)
     rng = random.Random(seed)
-    means = sorted(sum(rng.choices(gaps, k=len(gaps))) / len(gaps) for _ in range(rounds))
-    return sum(gaps) / len(gaps), means[int(rounds * 0.025)], means[int(rounds * 0.975) - 1]
+    means = sorted(sum(rng.choices(gaps, k=len(gaps))) / trials for _ in range(rounds))
+    return sum(gaps) / trials, means[int(rounds * 0.025)], means[int(rounds * 0.975) - 1]
 
 
 def pass_rates(tasks, k):
@@ -106,33 +112,43 @@ def self_test():
     assert round(100 * 1.96 * sqrt(0.7 * 0.3 / 30)) == 16
 
 
+def report(left, right):
+    records = paired_runs(left, right)
+    _, old, new = zip(*records)
+    first = [(a[0], b[0]) for _, a, b in records]
+    gained, lost = first.count((0, 1)), first.count((1, 0))
+    old_passed, new_passed = map(sum, zip(*first))
+    p = mcnemar(gained, lost)
+    p_text = "< 0.01" if p < 0.01 else f"= {p:.2f}"
+    print("The book uses synthetic data. These results describe only the supplied sample.")
+    groups = ("Tuning", "Holdout")
+    for name, a, b in zip(groups, split_scores(left), split_scores(right)):
+        print(f"{name}, old to new: first run {a[0]} → {b[0]}, all runs {a[1]} → {b[1]}")
+    print(f"All {len(records)} tasks combined for the statistical examples.")
+    print(f"First run only: {old_passed} vs. {new_passed} passed, {gained} gained, "
+          f"{lost} lost, McNemar p {p_text}")
+    for category in left:
+        pairs = [(a[0], b[0]) for name, a, b in records if name == category]
+        print(f"  {category}: gained {pairs.count((0, 1))}, lost {pairs.count((1, 0))}")
+    gap, low, high = paired_bootstrap(records)
+    print(f"Three runs per task: difference in pass rates (new minus old) {100 * gap:+.1f} "
+          f"percentage points, 95% CI {100 * low:+.1f} to {100 * high:+.1f}.")
+    if low > 0:
+        print("The interval lies above zero. The new version has a higher pass rate.")
+    elif high < 0:
+        print("The interval lies below zero. The new version has a lower pass rate.")
+    else:
+        print("The interval includes zero. We cannot tell which version has a higher pass rate.")
+    for name, tasks in (("Old", old), ("New", new)):
+        some, every = pass_rates(tasks, 3)
+        print(f"{name} pass@3 = {some:.0%}, pass^3 = {every:.0%}")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Enable Python assertions to run this exercise.")
     self_test()
-    records = paired_runs(OLD, NEW)
-    _, old, new = zip(*records)
-    first = [(a[0], b[0]) for _, a, b in records]
-    gained, lost = first.count((0, 1)), first.count((1, 0))
-    assert (len(first), sum(a for a, _ in first), sum(b for _, b in first)) == (30, 21, 23)
-    assert (gained, lost) == (5, 3)
-    print("Synthetic results. Do not use them to compare real models.")
-    groups = ("Tuning", "Holdout")
-    for name, a, b in zip(groups, split_scores(OLD), split_scores(NEW)):
-        print(f"{name}, old to new: first run {a[0]} → {b[0]}, all runs {a[1]} → {b[1]}")
-    print("All 30 tasks combined for the statistical examples:")
-    print(f"First run only: 21 vs. 23 passed, {gained} gained, {lost} lost, "
-          f"McNemar p = {mcnemar(gained, lost):.2f}")
-    for category in OLD:
-        pairs = [(a[0], b[0]) for name, a, b in records if name == category]
-        print(f"  {category}: gained {pairs.count((0, 1))}, lost {pairs.count((1, 0))}")
-    gap, low, high = paired_bootstrap(records)
-    assert low < 0 < high
-    print(f"Three runs per task: difference {100 * gap:+.1f} percentage points, "
-          f"95% CI {100 * low:+.1f} to {100 * high:+.1f}. It includes zero, so it is not a conclusion.")
-    for name, tasks in (("Old", old), ("New", new)):
-        some, every = pass_rates(tasks, 3)
-        print(f"{name} pass@3 = {some:.0%}, pass^3 = {every:.0%}")
+    report(OLD, NEW)
 
 
 if __name__ == "__main__":

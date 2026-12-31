@@ -1,4 +1,4 @@
-"""第 3 章练习。购物车、结算、退货的测试读取同一份 discount_cases.json。"""
+"""第 3 章练习。按品牌 B 续签前的规则，每单最多减 30 元。"""
 
 import json
 from decimal import ROUND_HALF_UP, Decimal
@@ -50,7 +50,11 @@ def checkout(items, bug=None):
     """结算服务，用 Decimal 算分摊，再与购物车共用差额调整规则。bug 用来注入正文中的错误。"""
     threshold, discount = Decimal(CASES["threshold"]), Decimal(CASES["discount"])
     excluded = ["A"] if bug == "漏掉品牌 B" else CASES["excluded"]
+    if bug == "仍排除品牌 C":
+        excluded = [*excluded, "C"]
     allocation_excluded = [] if bug == "优惠摊到全部商品" else excluded
+    if bug == "品牌 B 也分摊优惠":
+        allocation_excluded = ["A"]
     prices = [Decimal(price) if brand not in allocation_excluded else Decimal(0) for brand, price in items]
     eligible = sum((Decimal(price) for brand, price in items
                     if brand not in excluded), Decimal(0))
@@ -59,6 +63,8 @@ def checkout(items, bug=None):
     reached = eligible > threshold if bug == "满 200 写成大于 200" else eligible >= threshold
     if not reached:
         return [Decimal(0)] * len(items)
+    if bug == "每满 200 减 30":
+        discount *= eligible // threshold
     total = sum(prices)
     shares = [(discount * p / total).quantize(CENT, ROUND_HALF_UP) for p in prices]
     adjust(prices, shares, discount, CENT, bug)
@@ -97,10 +103,13 @@ def main():
     for bug, expected in {
         "先取整到元再比较": ["M5"],
         "满 200 写成大于 200": ["M6"],
-        "优惠摊到全部商品": ["M3"],
+        "优惠摊到全部商品": ["M3", "M8"],
         "差额记在最后一件": ["F1", "F4"],
         "并列时选最后一件": ["F4"],
-        "漏掉品牌 B": ["M7"],
+        "漏掉品牌 B": ["M7", "M8"],
+        "仍排除品牌 C": ["M8"],
+        "品牌 B 也分摊优惠": ["M8"],
+        "每满 200 减 30": ["M9"],
         "退货时重算": ["F3"],
     }.items():
         assert failures(bug) == expected, (bug, failures(bug))

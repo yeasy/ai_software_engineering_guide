@@ -22,7 +22,7 @@ The developer opens the page on a phone and finds a button partly covered. Asked
 
 ## Why I Wrote This Book
 
-A [study of more than 500,000 GitHub developers](https://www.nber.org/papers/w35275) compared three generations of tools, from code completion to autonomous programming. The researchers estimated that, across all three generations, commits rose by **240%** while releases rose by only **30%**. As coding gets faster, the rest of the delivery process matters more.
+A [study of more than 500,000 GitHub developers](https://www.nber.org/papers/w35275) compared three generations of tools, from code completion to autonomous programming. The researchers estimated a cumulative **240%** increase in weekly commits per developer. Among the repositories each developer had recently worked on, the number with a release that week rose by only **30%**. As coding gets faster, the rest of the delivery process matters more.
 
 **When coding is no longer the bottleneck, where should engineers focus their efforts?**
 

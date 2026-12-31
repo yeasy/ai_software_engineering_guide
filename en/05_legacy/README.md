@@ -4,7 +4,7 @@ A company had run its ordering and billing system as a monolith for six years. A
 
 The change shipped that day. That night, the amounts on all 1,200 cross-currency enterprise orders failed to reconcile.
 
-The pricing method had been caching the result of rounding the exchange rate. The invoicing code read it back. The agent had removed what looked like an unnecessary cache write. Its tests checked the pricing result but never checked the amount on the invoice.
+The pricing method rounded the exchange rate to the agreed precision and cached it for the invoicing code to read. The agent had removed what looked like an unnecessary cache write. Its tests checked the pricing result but never checked the amount on the invoice.
 
 **The easiest behavior to overlook in a legacy system is one that downstream code depends on but the documentation never mentions.**
 

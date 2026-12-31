@@ -21,6 +21,8 @@
   .chapter-content, .chapter-content :is(ul, ol) { line-height: 1.56; }
   .chapter-content p { margin: .63em 0; }
   .chapter-content :is(th, td) { line-height: 1.4; padding: .55em .7em; }
+  /* Keep short case IDs such as M8 and F1 on one line. */
+  .chapter-content :is(th, td):first-child { min-width: 3.25em; }
   .chapter-content :is(tr, pre) { break-inside: avoid; }
   .chapter-content :is(img, .mermaid-diagram, p:has(> img), p:has(+ table)) { break-after: avoid; }
   .chapter-content .mermaid-diagram svg { max-height: 180mm; }

@@ -13,7 +13,7 @@
 | 架构决策记录 | architecture decision record (ADR) | 记录某项关键架构取舍的背景、决定、状态与后果的短文档，常附放弃的方案与复查条件。 | [3.2 节](../03_intent/3.2_design_adr.md) |
 | 规格驱动开发 | spec-driven development (SDD) | 先以可检验的行为规格与验收用例界定预期，再由规格推导实施计划、代码实现与测试的开发方式。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
 | 业务不变式 | business invariant | 无论操作顺序或实现方式如何变化，业务上必须始终成立的硬性条件。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
-| 上下文腐化 | context rot | 随着上下文窗口填充大量无关或过期内容，模型表现明显下滑的现象。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
+| 上下文腐化 | context rot | 随着上下文变长，模型利用其中相关信息的能力可能下降。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
 | 深模块 | deep module | 用简单的接口封装复杂实现和内部状态的模块。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
 | AGENTS.md | AGENTS.md | 放在仓库中、面向编码智能体的项目入口说明文件，交代无法从代码直接看出的约定与验证命令。 | [4.3 节](../04_architecture/4.3_repo_knowledge.md) |
 | 智能体技能 | agent skill | 按需加载的任务操作手册（常以 `SKILL.md` 为入口），可附带检查脚本与参考材料。 | [4.3 节](../04_architecture/4.3_repo_knowledge.md) |
@@ -22,7 +22,7 @@
 | 绞杀者模式 | strangler fig pattern | 保留稳定的调用入口，让新实现逐项接管旧系统的功能，直到旧实现可以下线。 | [5.3 节](../05_legacy/5.3_incremental.md) |
 | Harness 工程 | harness engineering | 在模型之外，为编码智能体设计工具、自动检查、反馈回路、沙箱权限、检查点与轨迹记录的工程实践。 | [第六章导读](../06_harness/README.md) |
 | 钩子 | hook | 运行环境在特定时机自动调用的程序。要阻止一次工具调用，检查必须在调用前完成。调用后再检查，可以发现问题，但操作已经发生。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
-| 架构适应度函数 | architectural fitness function | 嵌入 CI 的自动化检查，持续验证依赖方向、模块边界或安全规范未被破坏。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
+| 架构适应度函数 | architectural fitness function | 衡量系统是否满足某项架构目标的检查或指标。例如，检查模块间的依赖方向是否符合约定。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
 | 模型上下文协议 | Model Context Protocol (MCP) | 将 AI 应用与外部数据源、业务工具以统一接口连接的开放协议。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
 | 反馈回路 | feedback loop | 智能体修改代码后运行检查，根据结果决定是继续修改，还是结束任务。达到预设的停止条件也要停下。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
 | 提示注入 | prompt injection | 攻击者将恶意指令藏入外部资料、网页、注释或工具返回中，诱骗智能体偏离原任务的攻击方式。 | [6.3 节](../06_harness/6.3_sandbox_injection.md) |

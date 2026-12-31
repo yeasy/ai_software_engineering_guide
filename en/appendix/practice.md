@@ -16,16 +16,16 @@ Include the `examples/` directory with the offline edition so readers can run th
 
 ### Exercise 1. Instructions, Skills, and Isolation (Chapters 3, 4, and 8)
 
-Review the decision records in [Chapter 3](../03_intent/README.md), the guidance on `AGENTS.md` and skills in [Chapter 4](../04_architecture/4.3_repo_knowledge.md), and the discussion of resources outside the workspace in [Chapter 8](../08_multi_agent/8.3_isolation.md). The sample files are `examples/AGENTS.md.example`, `examples/decision.txt`, and `examples/SKILL.md.example`.
+These exercises cover decision records and specifications from [Chapter 3](../03_intent/README.md), repository instructions and skills from [Chapter 4](../04_architecture/4.3_repo_knowledge.md), and resource isolation from [Chapter 8](../08_multi_agent/8.3_isolation.md).
 
-1. Start a new agent session. Give the agent only `examples/AGENTS.md.example` and `examples/decision.txt`. Ask which date the reader’s loan history should show. Can the agent follow the project instructions to the decision that settles the question?
+1. Start a fresh agent session with read access to `examples/`. Give it just the path `examples/AGENTS.md.example` as a starting point. Ask which date belongs in the return date field of a reader’s downloaded loan history and why. Check the file access log to see whether the agent followed the instructions to `decision.txt`.
 2. Run the script below, or have an agent follow the steps in `examples/SKILL.md.example`. The script writes a reader report and a staff report to the same path, one after the other. How does the second overwrite the first and put internal notes in the reader’s file? See what changes when each report has its own working directory.
 
 ```bash
 python3 examples/evidence.py
 ```
 
-3. `examples/discount_cases.json` holds the cases from Tables 3-3 and 3-4 in [Section 3.3](../03_intent/3.3_spec_plan.md). The cart, checkout, and returns tests all read it. Run the script to see which case catches each of the seven errors it injects.
+3. The cart, checkout, and returns tests share `examples/discount_cases.json`, which holds the cases from Tables 3-3 and 3-4 in [Section 3.3](../03_intent/3.3_spec_plan.md). The cases use the rules in effect before brand B renewed its agreement, with a maximum discount of 30 yuan per order. Run the script to see which cases catch each of the ten errors it injects.
 
 ```bash
 python3 examples/discount.py
@@ -67,7 +67,7 @@ python3 examples/eval.py
 
 Both versions passed 8 of the 10 tasks. Which task now passes and which one regressed? In the separate cost example, both approaches cost 360 yuan. Why did the cost per accepted delivery differ?
 
-Now repeat the comparison from [Section 9.4](../09_evals/9.4_experiments.md) with three runs on each of 30 tasks. For example, `Q01:110` means that task Q01 passed twice and then failed. When replacing the records, keep a unique ID for each task so that `paired_runs` can match the versions.
+Now repeat the comparison from [Section 9.4](../09_evals/9.4_experiments.md) with three runs on each of 30 tasks. For example, `Q01:110` means that task Q01 passed twice and then failed.
 
 ```bash
 python3 examples/compare.py
@@ -76,6 +76,8 @@ python3 examples/compare.py
 The script lists the eight simulated holdout tasks in `HOLDOUT`. Check each group separately. Which one accounts for the net gain of two passes in the first run?
 
 Combine all 30 tasks to practice the statistical methods. Use the first attempt at each task to run McNemar’s test on the five gains and three losses. Then use all three attempts and the paired bootstrap to estimate the difference in average pass rates. The new version scores about 97% on `pass@3` but only 50% on `pass^3`. How many tasks did it pass at least once? How many did it pass every time?
+
+Change `Q01:111` to `Q01:011` in `NEW` and run the script again. How many tasks does the new version now pass on the first attempt? If you replace the entire dataset, give each task a unique ID. Use matching IDs and categories in both versions and record three runs per task. Update `HOLDOUT` if the IDs change, keeping at least one task in each group.
 
 ### Exercise 5. Safe Retries, Permission Checks, and Selective Undo (Chapters 10–12)
 

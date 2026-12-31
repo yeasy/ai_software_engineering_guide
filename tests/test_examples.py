@@ -1,5 +1,6 @@
 """Run both editions of the companion exercises and check the book’s worked examples."""
 
+import io
 import json
 import re
 import runpy
@@ -7,8 +8,10 @@ import shutil
 import subprocess
 import sys
 import unittest
+from contextlib import redirect_stdout
 from decimal import Decimal
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +42,8 @@ class ExampleTests(unittest.TestCase):
                     if name == "compare.py":
                         self.assertRegex(result.stdout, r"16/22.*18/22.*50/66.*51/66")
                         self.assertRegex(result.stdout, r"5/8.*5/8.*13/24.*17/24")
+                        self.assertRegex(result.stdout, r"21 (?:比|vs\.) 23.*5.*3.*McNemar p = 0\.73")
+                        self.assertRegex(result.stdout, r"\+5\.6.*-3\.3.*\+14\.4")
 
     @unittest.skipUnless(shutil.which("node"), "Requires Node.js with TypeScript support")
     def test_cents_are_checked_before_conversion(self):
@@ -102,6 +107,31 @@ for (const good of ['0', '199', '9007199254740991']) assert.equal(parse(good), N
             for bad in (values[1:], [values[1], *values[1:]], ["extra:111", *values[1:]]):
                 with self.assertRaises(ValueError):
                     paired(old, {**new, first: " ".join(bad)})
+            for scores in ("01", "1111", "10x"):
+                invalid = {**new, first: new[first].replace("Q01:111", f"Q01:{scores}")}
+                with self.assertRaises(ValueError):
+                    paired(invalid, invalid)
+
+    def test_compare_reports_replacement_scores(self):
+        for edition in EDITIONS:
+            module = runpy.run_path(str(edition / "examples/compare.py"))
+            old, new = module["OLD"].copy(), module["NEW"].copy()
+
+            def render(left, right):
+                out = io.StringIO()
+                with patch.dict(module["OLD"], left, clear=True), patch.dict(module["NEW"], right, clear=True):
+                    with redirect_stdout(out):
+                        module["main"]()
+                return out.getvalue()
+
+            changed = {k: v.replace("Q01:111", "Q01:011") for k, v in new.items()}
+            with self.subTest(edition=edition.name):
+                self.assertRegex(render(old, changed), r"21 (?:比|vs\.) 22.*5.*4.*McNemar p = 1\.00")
+                improved = {k: " ".join(task[:-2] + "11" for task in v.split()) for k, v in new.items()}
+                self.assertRegex(render(old, improved), r"(?s)\+12\.2.*\+32\.2.*(全在 0 以上|above zero)")
+                self.assertRegex(render(improved, old), r"(?s)-32\.2.*-12\.2.*(全在 0 以下|below zero)")
+                extra = {**old, "Extra": "Q31:101"}
+                self.assertRegex(render(extra, extra), r"(?s)31 (道题|tasks).*?(包含 0|includes zero)")
 
     def test_reopening_fences_off_delayed_saves(self):
         for edition, policy in zip(EDITIONS, ("只收较新稿", "Keep newest revision")):
@@ -130,6 +160,11 @@ for (const good of ['0', '199', '9007199254740991']) assert.equal(parse(good), N
             cases = json.loads((edition / FIXTURE).read_text(encoding="utf-8"))
             orders = {case["id"]: case for case in cases["orders"]}
             self.assertEqual(orders["M7"]["items"], [["", "150.00"], ["B", "100.00"]])
+            self.assertEqual(orders["M8"]["items"], [["C", "220.00"], ["B", "100.00"]])
+            self.assertEqual(orders["M8"]["eligible"], "220.00")
+            self.assertEqual(orders["M8"]["shares"], ["30.00", "0.00"])
+            self.assertEqual(orders["M9"]["items"], [["", "400.00"]])
+            self.assertEqual(orders["M9"]["shares"], ["30.00"])
             self.assertEqual(orders["F4"]["shares"], ["13.96", "13.95", "2.09"])
             refund = next(case for case in cases["refunds"] if case["id"] == "F5")
             self.assertEqual(refund["refund"], "86.04")

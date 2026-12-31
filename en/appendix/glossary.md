@@ -13,7 +13,7 @@ Entries follow the order in which the book introduces the concepts. The last col
 | architecture decision record (ADR) | A short account of an architectural decision, its context, status, and consequences, often with the alternatives rejected and the conditions for revisiting it. | [3.2](../03_intent/3.2_design_adr.md) |
 | spec-driven development (SDD) | A development method that starts with verifiable behavior and acceptance cases. The specification guides planning, implementation, and testing. | [3.3](../03_intent/3.3_spec_plan.md) |
 | business invariant | A business rule that must hold regardless of the implementation or the order of operations. | [3.3](../03_intent/3.3_spec_plan.md) |
-| context rot | A marked decline in model performance as irrelevant or outdated material fills the context window. | [4.1](../04_architecture/4.1_context_boundary.md) |
+| context rot | A decline in a model’s ability to use relevant information as the context grows longer. | [4.1](../04_architecture/4.1_context_boundary.md) |
 | deep module | A module that hides substantial complexity and internal state behind a small interface. | [4.1](../04_architecture/4.1_context_boundary.md) |
 | AGENTS.md | A repository’s starting point for coding agents. It records conventions and verification commands that the code alone does not reveal. | [4.3](../04_architecture/4.3_repo_knowledge.md) |
 | agent skill | A task guide that an agent loads on demand. A skill typically starts with `SKILL.md` and may include scripts and reference material. | [4.3](../04_architecture/4.3_repo_knowledge.md) |
@@ -22,7 +22,7 @@ Entries follow the order in which the book introduces the concepts. The last col
 | strangler fig pattern | A gradual migration in which callers keep using a stable interface while a new implementation takes over one function at a time until the old system can be retired. | [5.3](../05_legacy/5.3_incremental.md) |
 | harness engineering | The design of the environment around a coding agent, including tools, automated checks, feedback loops, sandbox permissions, recovery mechanisms, and execution traces. | [Chapter 6](../06_harness/README.md) |
 | hook | A routine the runtime invokes at a specific point in a task. To block a tool call, a hook must run before the call. A hook that runs afterward can detect a problem, but the action has already taken place. | [6.1](../06_harness/6.1_checks_over_prompts.md) |
-| architectural fitness function | An automated check in continuous integration that enforces an architectural constraint, such as a dependency rule, a module boundary, or a security requirement. | [6.1](../06_harness/6.1_checks_over_prompts.md) |
+| architectural fitness function | A check or metric that measures how well a system meets an architectural goal. For example, a check can verify that dependencies between modules run in the intended direction. | [6.1](../06_harness/6.1_checks_over_prompts.md) |
 | Model Context Protocol (MCP) | An open protocol that gives AI applications a common interface to external data sources and tools. | [6.2](../06_harness/6.2_tools_loops.md) |
 | feedback loop | A cycle in which an agent makes a change, runs deterministic checks, and uses the errors to revise its work until the checks pass or a stopping condition applies. | [6.2](../06_harness/6.2_tools_loops.md) |
 | prompt injection | An attack in which instructions embedded in external material, such as a web page, code comment, or tool result, divert an agent from its assigned task. | [6.3](../06_harness/6.3_sandbox_injection.md) |

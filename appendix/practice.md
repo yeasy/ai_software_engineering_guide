@@ -16,16 +16,16 @@ mdpress-cli build --format html --output _book
 
 ### 练习一：仓库入口、技能与隔离冲突（对应第 3、4、8 章）
 
-结合[第三章](../03_intent/README.md)的决策记录、[第四章](../04_architecture/4.3_repo_knowledge.md)的 `AGENTS.md` 与技能规范，以及[第八章](../08_multi_agent/8.3_isolation.md)的工作区外资源隔离，用 `examples/AGENTS.md.example`、`examples/decision.txt` 和 `examples/SKILL.md.example` 做前两次实验，再运行一份共享测试夹具：
+这组练习涉及[第三章](../03_intent/README.md)的决策记录和规格、[第四章](../04_architecture/4.3_repo_knowledge.md)的仓库说明和技能，以及[第八章](../08_multi_agent/8.3_isolation.md)的资源隔离。
 
-1. 新开一个智能体会话，只给它 `examples/AGENTS.md.example` 和 `examples/decision.txt`，问它借阅记录里的归还日期应填哪个日期，检验它能否顺着入口说明找到权威决策依据。
+1. 新开一个能读取 `examples/` 目录的智能体会话，只给它入口文件的路径 `examples/AGENTS.md.example`。请它说明读者下载的借阅记录中，归还日期该填哪一天，依据是什么。再核对读取记录，看它是否顺着入口说明找到了 `decision.txt`。
 2. 运行隔离冲突演示脚本，或把 `examples/SKILL.md.example` 交给智能体按步骤核对，观察读者和馆员两份报表先后写入同一输出路径时，后写的怎样覆盖先写的，让内部备注混进读者文件，再对比改用独立工作目录后的结果：
 
 ```bash
 python3 examples/evidence.py
 ```
 
-3. `examples/discount_cases.json` 收录 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 与表 3-4，购物车、结算和退货的测试都读取它。运行脚本，看它注入的七种错误各被哪条用例拦下：
+3. 购物车、结算和退货的测试共用 `examples/discount_cases.json`。其中的用例来自 [3.3 节](../03_intent/3.3_spec_plan.md)的表 3-3 和表 3-4，按品牌 B 续约前的规则计算，每单最多减 30 元。运行脚本，看看哪些用例能发现脚本注入的 10 种错误。
 
 ```bash
 python3 examples/discount.py
@@ -67,7 +67,7 @@ python3 examples/eval.py
 
 两版都通过了 10 项任务中的 8 项。哪一项由失败变为通过，哪一项退步了？再看另一组成本记录。两种方案都花了 360 元，每项合格交付的成本为什么不同？
 
-再用 [9.4 节](../09_evals/9.4_experiments.md)的 30 道题复算。每题有 3 次运行记录。例如，`Q01:110` 表示第 1 题前两次通过，第三次失败。替换记录时要保留唯一的题号，`paired_runs` 靠它把两版结果配在一起。
+再用 [9.4 节](../09_evals/9.4_experiments.md)的 30 道题复算。每题有 3 次运行记录。例如，`Q01:110` 表示第 1 题前两次通过，第三次失败。
 
 ```bash
 python3 examples/compare.py
@@ -76,6 +76,8 @@ python3 examples/compare.py
 脚本用 `HOLDOUT` 标出 8 道模拟留出题。先核对两组成绩。首轮净增的两题来自哪一组？
 
 再合并 30 道题练习统计方法。用首轮新增通过的 5 题和退步的 3 题做 McNemar 检验。再看全部 3 次的结果，用配对自助法估计两版平均通过率之差。新版的 `pass@3` 约为 97%，`pass^3` 却只有 50%。有多少道题至少通过了一次，又有多少道题每次都通过？
+
+把 `NEW` 里的 `Q01:111` 改成 `Q01:011`，再跑一次。新版首轮还通过了多少题？替换整批记录时，题号不能重复。同一道题在两版中的题号和类别要一致，每版各跑 3 次。题号变了，还要更新 `HOLDOUT`，调优题和留出题都要有。
 
 ### 练习五：中断重试幂等、权限拦截与选择性撤销（对应第 10、11、12 章）
 

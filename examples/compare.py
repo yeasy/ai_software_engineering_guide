@@ -26,10 +26,14 @@ NEW = {
 def runs(batch):
     rows = {}
     for category, records in batch.items():
+        if not category.strip() or not records.strip():
+            raise ValueError("类别和题目记录不能为空")
         for record in records.split():
-            task, scores = record.split(":")
-            if not task or task in rows or not scores or set(scores) - {"0", "1"}:
-                raise ValueError(f"Invalid or duplicate task: {record}")
+            task, _, scores = record.partition(":")
+            if not task or task in rows:
+                raise ValueError(f"题号缺失或重复：{record}")
+            if len(scores) != 3 or set(scores) - {"0", "1"}:
+                raise ValueError(f"每题须有 3 次结果，分别用 0 或 1 表示：{record}")
             rows[task] = category, [int(c) for c in scores]
     return rows
 
@@ -37,13 +41,13 @@ def runs(batch):
 def paired_runs(left, right):
     old, new = runs(left), runs(right)
     if not old or old.keys() != new.keys():
-        raise ValueError("Both versions must contain the same task IDs")
+        raise ValueError("两版题号必须相同，且不能为空")
     pairs = []
     for task in sorted(old):
         category, a = old[task]
         other, b = new[task]
-        if category != other or len(a) != len(b):
-            raise ValueError(f"Different category or run count: {task}")
+        if category != other:
+            raise ValueError(f"两版题目类别不同：{task}")
         pairs.append((category, a, b))
     return pairs
 
@@ -51,8 +55,8 @@ def paired_runs(left, right):
 def split_scores(batch):
     """按题号分组，分别统计首轮和全部运行的通过次数。"""
     rows = runs(batch)
-    if not HOLDOUT < rows.keys():
-        raise ValueError("Missing holdout or tuning tasks")
+    if not HOLDOUT or not HOLDOUT < rows.keys():
+        raise ValueError("请核对 HOLDOUT，留出题和调优题都不能缺少")
     scores = []
     for ids in (rows.keys() - HOLDOUT, HOLDOUT):
         trials = [rows[task][1] for task in ids]
@@ -71,10 +75,12 @@ def mcnemar(gained, lost):
 
 def paired_bootstrap(pairs, rounds=10_000, seed=0):
     """按题重抽样，返回平均成功率差值及其 95% 置信区间。"""
-    gaps = [sum(b) / len(b) - sum(a) / len(a) for _, a, b in pairs]
+    # 每题都跑 3 次。先用整数累计通过次数之差，避免舍入误差改变零点判断。
+    gaps = [sum(b) - sum(a) for _, a, b in pairs]
+    trials = 3 * len(gaps)
     rng = random.Random(seed)
-    means = sorted(sum(rng.choices(gaps, k=len(gaps))) / len(gaps) for _ in range(rounds))
-    return sum(gaps) / len(gaps), means[int(rounds * 0.025)], means[int(rounds * 0.975) - 1]
+    means = sorted(sum(rng.choices(gaps, k=len(gaps))) / trials for _ in range(rounds))
+    return sum(gaps) / trials, means[int(rounds * 0.025)], means[int(rounds * 0.975) - 1]
 
 
 def pass_rates(tasks, k):
@@ -103,33 +109,43 @@ def self_test():
     assert round(100 * 1.96 * sqrt(0.7 * 0.3 / 30)) == 16
 
 
+def report(left, right):
+    records = paired_runs(left, right)
+    _, old, new = zip(*records)
+    first = [(a[0], b[0]) for _, a, b in records]
+    gained, lost = first.count((0, 1)), first.count((1, 0))
+    old_passed, new_passed = map(sum, zip(*first))
+    p = mcnemar(gained, lost)
+    p_text = "< 0.01" if p < 0.01 else f"= {p:.2f}"
+    print("随书数据为合成记录。以下结果只描述输入的样本。")
+    groups = ("调优题", "留出题")
+    for name, a, b in zip(groups, split_scores(left), split_scores(right)):
+        print(f"{name}，旧版到新版，首轮 {a[0]} → {b[0]}，全部运行 {a[1]} → {b[1]}")
+    print(f"以下合并 {len(records)} 道题演示统计方法。")
+    print(f"只看第 1 次运行，{old_passed} 比 {new_passed}，新增通过 {gained} 题，"
+          f"退步 {lost} 题，McNemar p {p_text}")
+    for category in left:
+        pairs = [(a[0], b[0]) for name, a, b in records if name == category]
+        print(f"  {category}，新增 {pairs.count((0, 1))}，退步 {pairs.count((1, 0))}")
+    gap, low, high = paired_bootstrap(records)
+    print(f"每题 3 次，成功率差（新版减旧版）{100 * gap:+.1f} 个百分点，"
+          f"95% 置信区间 {100 * low:+.1f} 到 {100 * high:+.1f}。")
+    if low > 0:
+        print("区间全在 0 以上，新版通过率更高。")
+    elif high < 0:
+        print("区间全在 0 以下，新版通过率更低。")
+    else:
+        print("区间包含 0，尚不能断定哪一版通过率更高。")
+    for name, tasks in (("旧版", old), ("新版", new)):
+        some, every = pass_rates(tasks, 3)
+        print(f"{name} pass@3 = {some:.0%}，pass^3 = {every:.0%}")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("请启用 Python 断言")
     self_test()
-    records = paired_runs(OLD, NEW)
-    _, old, new = zip(*records)
-    first = [(a[0], b[0]) for _, a, b in records]
-    gained, lost = first.count((0, 1)), first.count((1, 0))
-    assert (len(first), sum(a for a, _ in first), sum(b for _, b in first)) == (30, 21, 23)
-    assert (gained, lost) == (5, 3)
-    print("合成记录，不能用来比较真实模型。")
-    groups = ("调优题", "留出题")
-    for name, a, b in zip(groups, split_scores(OLD), split_scores(NEW)):
-        print(f"{name}，旧版到新版，首轮 {a[0]} → {b[0]}，全部运行 {a[1]} → {b[1]}")
-    print("以下合并 30 道题演示统计方法。")
-    print(f"只看第 1 次运行，21 比 23，新增通过 {gained} 题，退步 {lost} 题，"
-          f"McNemar p = {mcnemar(gained, lost):.2f}")
-    for category in OLD:
-        pairs = [(a[0], b[0]) for name, a, b in records if name == category]
-        print(f"  {category}，新增 {pairs.count((0, 1))}，退步 {pairs.count((1, 0))}")
-    gap, low, high = paired_bootstrap(records)
-    assert low < 0 < high
-    print(f"每题 3 次，成功率差 {100 * gap:+.1f} 个百分点，"
-          f"95% 置信区间 {100 * low:+.1f} 到 {100 * high:+.1f}，跨过 0，不能当作结论")
-    for name, tasks in (("旧版", old), ("新版", new)):
-        some, every = pass_rates(tasks, 3)
-        print(f"{name} pass@3 = {some:.0%}，pass^3 = {every:.0%}")
+    report(OLD, NEW)
 
 
 if __name__ == "__main__":

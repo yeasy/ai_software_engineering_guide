@@ -2,7 +2,7 @@
 
 ### Part I · The Shifting Bottleneck
 
-1. [Demirer, Musolff, and Yang, Writing Code vs. Shipping Code, NBER Working Paper 35275, revised September 2026](https://www.nber.org/papers/w35275) · [Preface](../README.md) · The study covered more than 500,000 developers. Across three generations of coding tools, the estimated cumulative increases were 240% in commits and 30% in releases.
+1. [Demirer, Musolff, and Yang, Writing Code vs. Shipping Code, NBER Working Paper 35275, revised September 2026](https://www.nber.org/papers/w35275) · [Preface](../README.md) · [Table 6 and Appendix C.4.8](https://www.mertdemirer.com/Papers/Demirer_Writing_vs_shipping_code.pdf) · The estimated cumulative gain in weekly commits per developer was 240%. For each developer, the researchers tracked repositories they had committed to over a rolling 12-week window. The number of those repositories with at least one release in the current week rose by about 30%. The study could not isolate the effect of asynchronous agents on releases.
 
 2. [From Code Completion to Agentic Development](https://link.springer.com/article/10.1007/s41019-026-00371-9) · [Chapter 1](../01_intro/README.md)
 
@@ -50,7 +50,7 @@
 
 23. [AGENTS.md](https://agents.md/) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
-24. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md) · Data in 9.4: inference cost up by more than 20% on average, with no general improvement in success rates
+24. [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) · [4.3](../04_architecture/4.3_repo_knowledge.md), [9.4](../09_evals/9.4_experiments.md) · Data in 9.4: model-generated instructions raised average inference costs by 20% and 23% on the two benchmarks, with no significant gain in task success on either (paper, Section 4.2)
 
 25. [Agent Skills, Specification](https://agentskills.io/specification) · [4.3](../04_architecture/4.3_repo_knowledge.md)
 
@@ -112,7 +112,7 @@
 
 53. [Addy Osmani, Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/) · [7.1](../07_verification/7.1_review_crisis.md)
 
-54. [Photoroom, The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory) · [PostgreSQL, Row-Level Locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS) · [7.2](../07_verification/7.2_independent_acceptance.md) · Data in 7.2: 24 minutes of downtime for some API users
+54. [Photoroom, The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory) · [PostgreSQL, Row-Level Locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS) · [PostgreSQL, Serialization Failure Handling](https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html) · [7.2](../07_verification/7.2_independent_acceptance.md) · Data in 7.2: 24 minutes of downtime for some API users
 
 55. [PITest, Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/) · [7.2](../07_verification/7.2_independent_acceptance.md)
 
@@ -124,7 +124,7 @@
 
 59. [Are Coding Agents Generating Over-Mocked Tests?](https://arxiv.org/abs/2602.00409) · [7.2](../07_verification/7.2_independent_acceptance.md) · Source data: 36% of agents’ test commits added mocks, compared with 26% for non-agents
 
-60. [Evaluating Test-Suite Reduction in Real Software Evolution](https://doi.org/10.1145/3213846.3213875) · [7.2](../07_verification/7.2_independent_acceptance.md) · Source data: across 1,478 failed builds in 32 projects, reduced suites missed some of the faults the original suite detected in up to 52.2% of the builds
+60. [Evaluating Test-Suite Reduction in Real Software Evolution](https://doi.org/10.1145/3213846.3213875) · [7.2](../07_verification/7.2_independent_acceptance.md) · Table 3 excludes builds in which only new tests failed. With greedy, coverage-based test reduction and the assumption that each failing test exposed a distinct fault, reduced suites missed at least one fault in an average of 52.2% of the failed builds.
 
 61. [Pact](https://pact.io/) · [7.3](../07_verification/7.3_contracts_regression.md)
 
@@ -164,7 +164,7 @@
 
 79. [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: 500 tasks validated by human annotators
 
-80. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: four maintainers from three repositories reviewed 296 patches; about half would not be merged
+80. [METR, Many SWE-bench-Passing PRs Would Not Be Merged into Main](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) · [9.1](../09_evals/9.1_benchmarks.md) · Data in 9.1: four maintainers reviewed 296 patches. Across the five groups in Appendix A1, about 60% of the 265 patches that passed automated grading still needed changes. The other 31 failed automated grading (Appendix A3).
 
 81. [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [9.1](../09_evals/9.1_benchmarks.md), [9.2](../09_evals/9.2_dataset.md), [9.3](../09_evals/9.3_grading_diagnosis.md), [9.4](../09_evals/9.4_experiments.md)
 
@@ -190,7 +190,7 @@
 
 91. [Google SRE, AI in SRE: How Google is Engineering the Future of Reliable Operations](https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/) · [10.2](../10_operations/10.2_debugging.md)
 
-92. [ORCA-bench: How Ready Are Language Model Agents for Oncall?](https://arxiv.org/abs/2607.28545) · [10.2](../10_operations/10.2_debugging.md) · Data cited in Section 10.2 (version 3): the best root cause accuracy was 25.3% on medium-difficulty tasks and 10.0% on hard tasks, where the report said only that users were seeing site issues. Between 7% and 40% of reports named an implausible root cause.
+92. [ORCA-bench: How Ready Are Language Model Agents for Oncall?](https://arxiv.org/abs/2607.28545) · [10.2](../10_operations/10.2_debugging.md) · In version 3, Table J.4 gives the best rates of identifying all root causes as 25.3% on 316 medium tasks and 10.0% on 280 hard tasks. Across all 884 incident tasks, the proportion where a model named at least one cause but got none right ranged from 7.2% to 40.2% by model (Table J.1, Eq. 2).
 
 93. [Google SRE, Postmortem Culture](https://sre.google/sre-book/postmortem-culture/) · [10.4](../10_operations/10.4_incident_to_defense.md)
 

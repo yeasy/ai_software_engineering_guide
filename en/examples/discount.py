@@ -1,4 +1,4 @@
-"""Chapter 3 exercise. Cart, checkout, and returns tests read the same discount_cases.json."""
+"""Chapter 3 exercise. Before brand B's renewal, the discount is capped at 30 yuan per order."""
 
 import json
 from decimal import ROUND_HALF_UP, Decimal
@@ -56,7 +56,11 @@ def checkout(items, bug=None):
     """
     threshold, discount = Decimal(CASES["threshold"]), Decimal(CASES["discount"])
     excluded = ["A"] if bug == "forget brand B" else CASES["excluded"]
+    if bug == "still exclude brand C":
+        excluded = [*excluded, "C"]
     allocation_excluded = [] if bug == "allocate to every item" else excluded
+    if bug == "allocate a share to brand B":
+        allocation_excluded = ["A"]
     prices = [Decimal(price) if brand not in allocation_excluded else Decimal(0) for brand, price in items]
     eligible = sum((Decimal(price) for brand, price in items
                     if brand not in excluded), Decimal(0))
@@ -65,6 +69,8 @@ def checkout(items, bug=None):
     reached = eligible > threshold if bug == "require more than 200" else eligible >= threshold
     if not reached:
         return [Decimal(0)] * len(items)
+    if bug == "discount every 200 yuan":
+        discount *= eligible // threshold
     total = sum(prices)
     shares = [(discount * p / total).quantize(CENT, ROUND_HALF_UP) for p in prices]
     adjust(prices, shares, discount, CENT, bug)
@@ -103,10 +109,13 @@ def main():
     for bug, expected in {
         "round to whole yuan first": ["M5"],
         "require more than 200": ["M6"],
-        "allocate to every item": ["M3"],
+        "allocate to every item": ["M3", "M8"],
         "adjust the last item": ["F1", "F4"],
         "prefer the last tied item": ["F4"],
-        "forget brand B": ["M7"],
+        "forget brand B": ["M7", "M8"],
+        "still exclude brand C": ["M8"],
+        "allocate a share to brand B": ["M8"],
+        "discount every 200 yuan": ["M9"],
         "recalculate on return": ["F3"],
     }.items():
         assert failures(bug) == expected, (bug, failures(bug))
