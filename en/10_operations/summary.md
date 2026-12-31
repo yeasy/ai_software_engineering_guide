@@ -4,7 +4,7 @@
 
 Roll out features in stages. Compare business outcomes across versions for each user group. Decide in advance when to pause and when to roll back.
 
-Contain an incident first. Then use release records, logs, and execution traces to find the smallest example that reproduces the failure.
+Contain an incident first. Then use release records, logs, and execution traces to find the smallest example that reproduces the failure. An agent can gather the evidence, but an engineer confirms the cause and the fix.
 
 Before restoring each record, check its values before and after the faulty update and verify its current version. Preserve legitimate edits made since the incident.
 

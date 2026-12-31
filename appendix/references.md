@@ -188,36 +188,40 @@
 
 90. [Google SRE Workbook，Canarying Releases](https://sre.google/workbook/canarying-releases/)　[10.1](../10_operations/10.1_rollout.md)
 
-91. [Google SRE，Postmortem Culture](https://sre.google/sre-book/postmortem-culture/)　[10.4](../10_operations/10.4_incident_to_defense.md)
+91. [Google SRE，AI in SRE: How Google is Engineering the Future of Reliable Operations](https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/)　[10.2](../10_operations/10.2_debugging.md)
 
-92. [GitHub Actions，Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)　[11.2](../11_autonomy/11.2_permissions.md)
+92. [ORCA-bench: How Ready Are Language Model Agents for Oncall?](https://arxiv.org/abs/2607.28545)　[10.2](../10_operations/10.2_debugging.md)　10.2 引用数据（第 3 版）：中等难度任务的根因准确率最高为 25.3%，只说“网站有问题”的高难度任务最高为 10.0%；虚报根因的报告占 7% 至 40%
 
-93. [GitHub，About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)　[11.2](../11_autonomy/11.2_permissions.md)
+93. [Google SRE，Postmortem Culture](https://sre.google/sre-book/postmortem-culture/)　[10.4](../10_operations/10.4_incident_to_defense.md)
 
-94. [OpenAI，Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)　[11.2](../11_autonomy/11.2_permissions.md)
+94. [GitHub Actions，Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)　[11.2](../11_autonomy/11.2_permissions.md)
 
-95. [AWS，Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html)　[11.2](../11_autonomy/11.2_permissions.md)
+95. [GitHub，About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)　[11.2](../11_autonomy/11.2_permissions.md)
 
-96. [Stripe API，Idempotent requests](https://docs.stripe.com/api/idempotent_requests)　[Stripe，Advanced error handling](https://docs.stripe.com/error-low-level)　[11.2](../11_autonomy/11.2_permissions.md)
+96. [OpenAI，Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)　[11.2](../11_autonomy/11.2_permissions.md)
 
-97. [Anthropic，Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)　[11.3](../11_autonomy/11.3_unattended.md)
+97. [AWS，Ensuring Idempotency in Amazon EC2 API Requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html)　[11.2](../11_autonomy/11.2_permissions.md)
 
-98. [GitHub Docs，Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)　[11.3](../11_autonomy/11.3_unattended.md)
+98. [Stripe API，Idempotent requests](https://docs.stripe.com/api/idempotent_requests)　[Stripe，Advanced error handling](https://docs.stripe.com/error-low-level)　[11.2](../11_autonomy/11.2_permissions.md)
 
-99. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[GitHub Changelog，Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)　[11.2](../11_autonomy/11.2_permissions.md)、[11.3](../11_autonomy/11.3_unattended.md)
+99. [Anthropic，Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)　[11.3](../11_autonomy/11.3_unattended.md)
 
-100. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
+100. [GitHub Docs，Risks and Mitigations for GitHub Copilot Cloud Agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)　[11.3](../11_autonomy/11.3_unattended.md)
 
-101. [Addy Osmani，Software Factories, Light and Dark](https://addyosmani.com/blog/software-factories/)　[Cusumano，Factory Concepts and Practices in Software Development: An Historical Overview](https://dspace.mit.edu/handle/1721.1/47992)　[11.3](../11_autonomy/11.3_unattended.md)
+101. [GitHub Docs，Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)　[GitHub Changelog，Copilot code review can now approve pull requests](https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)　[11.2](../11_autonomy/11.2_permissions.md)、[11.3](../11_autonomy/11.3_unattended.md)
 
-102. [(When) Should a Software Factory be Lights-off? Benchmarking Code Review Agents on Bug Detection](https://arxiv.org/abs/2610.13668)　[11.3](../11_autonomy/11.3_unattended.md)　11.3 引用数据（第 1 版）：98 个开源仓库的 1,000 个评审任务，最好的智能体用前 5 条意见找出 71.9% 的缺陷；另有企业私有仓库的 800 个任务，成绩最多下降 25.5%
+102. [Thoughtworks 技术雷达，Unattended Overnight Agentic Builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds)　[11.3](../11_autonomy/11.3_unattended.md)
 
-103. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
+103. [Addy Osmani，Software Factories, Light and Dark](https://addyosmani.com/blog/software-factories/)　[Cusumano，Factory Concepts and Practices in Software Development: An Historical Overview](https://dspace.mit.edu/handle/1721.1/47992)　[11.3](../11_autonomy/11.3_unattended.md)
 
-104. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
+104. [(When) Should a Software Factory be Lights-off? Benchmarking Code Review Agents on Bug Detection](https://arxiv.org/abs/2610.13668)　[11.3](../11_autonomy/11.3_unattended.md)　11.3 引用数据（第 1 版）：98 个开源仓库的 1,000 个评审任务，最好的智能体用前 5 条意见找出 71.9% 的缺陷；另有企业私有仓库的 800 个任务，成绩最多下降 25.5%
 
-105. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
+105. [Linux 内核文档，AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html)　[11.4](../11_autonomy/11.4_accountability.md)
 
-106. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[Veracode，GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/)　[11.4](../11_autonomy/11.4_accountability.md)
+106. [Linux 内核文档，Kernel Guidelines for Tool-Generated Content](https://docs.kernel.org/process/generated-content.html)　[Gentoo，AI policy](https://wiki.gentoo.org/wiki/Project:Council/AI_policy)　[11.4](../11_autonomy/11.4_accountability.md)
 
-107. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)
+107. [GitHub Docs，GitHub Copilot in IDEs（代码引用部分）](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides)　[11.4](../11_autonomy/11.4_accountability.md)
+
+108. [OpenSSF，Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)　[Veracode，GenAI Code Security Fall 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/)　[11.4](../11_autonomy/11.4_accountability.md)
+
+109. [GOV.UK，Understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs)　[12.2](../12_organization/12.2_team_roles.md)
