@@ -36,27 +36,39 @@ def section_headings(text, title):
     return [heading for heading in re.findall(r"^#{2,3} (.+)$", text, re.M) if heading != title]
 
 
-def restore_bookmarks(pdf, directory):
-    # Chromium can repeat the first line or drop spaces in wrapped bookmarks.
-    # Keep its precise destinations and use the manuscript for labels and nesting.
+def expected_bookmarks(directory):
+    """Return the contents as nested [title, children]: a page's own headings, then the pages below it."""
     entries = re.findall(r"^( *)- \[(.+?)\]\((.+?\.md)\)$",
                          (directory / "SUMMARY.md").read_text(encoding="utf-8"), re.M)
+    root, parents = [], []
+    for indent, title, path in entries:
+        text = (directory / path).read_text(encoding="utf-8")
+        node = [title, [[heading, []] for heading in section_headings(text, title)]]
+        parents = [(depth, parent) for depth, parent in parents if depth < len(indent)]
+        (parents[-1][1][1] if parents else root).append(node)
+        parents.append((len(indent), node))
+    return root
+
+
+def relabel(bookmarks, expected):
+    for bookmark, (title, children) in zip(bookmarks, expected, strict=True):
+        # mdPress numbers the headings below a numbered page.
+        number = re.match(r"(?:\d+\.)+\d+ ", bookmark.title)
+        if number and not title.startswith(number[0]):
+            title = number[0] + title
+        if not bookmark.title.replace(" ", "").startswith("".join(title.split()[:2])[:12]):
+            raise ValueError(f"Unexpected bookmark for {title}: {bookmark.title}")
+        bookmark.title = title
+        relabel(bookmark.children, children)
+
+
+def restore_bookmarks(pdf, directory):
+    # Chromium can drop spaces in wrapped bookmarks. mdPress gives them their
+    # nesting and destinations; the manuscript gives them their labels.
     with pdf.open_outline() as outline:
         contents, *pages = outline.root
         contents.title = "Contents"
-        outline.root[:] = [contents]
-        for page, (indent, title, path) in zip(pages, entries, strict=True):
-            if not page.title.replace(" ", "").startswith(title.split()[0]):
-                raise ValueError(f"Unexpected bookmark for {path}: {page.title}")
-            page.title = title
-            if page.children:
-                labels = section_headings((directory / path).read_text(encoding="utf-8"), title)
-                for child, label in zip(page.children, labels, strict=True):
-                    child.title = label
-            if indent:
-                outline.root[-1].children.append(page)
-            else:
-                outline.root.append(page)
+        relabel(pages, expected_bookmarks(directory))
 
 
 def main():
