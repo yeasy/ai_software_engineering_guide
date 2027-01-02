@@ -1,0 +1,6 @@
+@media print {
+  .chapter-content table { break-inside: avoid; }
+  .chapter-content p:has(+ table) { break-after: avoid; }
+  /* Keep short row labels such as 低风险 on one line. */
+  .chapter-content :is(th, td):first-child { min-width: 5.5em; }
+}

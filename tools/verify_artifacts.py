@@ -15,6 +15,9 @@ import tempfile
 from pathlib import Path
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 class ArtifactVerificationError(ValueError):
     """Raised when a built artifact fails an identity or integrity check."""
 
@@ -92,6 +95,36 @@ def verify_cover(pdf: Path, cover: Path) -> None:
             raise ArtifactVerificationError(f"Rebuild {pdf} with {cover} on the first page")
 
 
+def plain(text: str) -> str:
+    """Drop Markdown marks and spaces, which line wrapping can change."""
+    return re.sub(r"\]\([^)]*\)|[\s*`_\\\[]", "", text)
+
+
+def captioned_tables(directory: Path) -> list[tuple[str, list[str]]]:
+    """Return each numbered table's caption and the start of the longest cell in each row."""
+    tables = []
+    for path in re.findall(r"^ *- \[.+?\]\((.+?\.md)\)$",
+                           (directory / "SUMMARY.md").read_text(encoding="utf-8"), re.M):
+        text = (directory / path).read_text(encoding="utf-8")
+        for caption, table in re.findall(r"^\*((?:表|Table) \d.*)\*\n\n((?:\|.*\n?)+)", text, re.M):
+            rows = [[plain(cell) for cell in line.strip("|").split("|")] for line in table.splitlines()[2:]]
+            tables.append((plain(caption), [max(row, key=len)[:9] for row in rows]))
+    return tables
+
+
+def verify_tables(pdf: Path, directory: Path) -> None:
+    pages = [plain(page) for page in command_output(["pdftotext", str(pdf), "-"]).split("\f")]
+    for caption, rows in captioned_tables(directory):
+        if not any(caption in page and all(row in page for row in rows) for page in pages):
+            raise ArtifactVerificationError(f"Keep this table and its caption on one page of {pdf}: {caption}")
+
+
+def verify_fonts(pdf: Path) -> None:
+    # mdPress falls back to system fonts once the book sets its own style.
+    if "MDPressSerifSC" not in command_output(["pdffonts", str(pdf)]):
+        raise ArtifactVerificationError(f"Rebuild {pdf} with the book fonts that come with mdPress")
+
+
 def write_checksums(paths: list[Path], destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     lines = []
@@ -144,12 +177,15 @@ def main() -> int:
     try:
         if args.pdf is not None:
             verify_pdf(args.pdf, args.title)
+            verify_fonts(args.pdf)
+            verify_tables(args.pdf, ROOT)
             artifacts.append(args.pdf)
         if args.english_pdf is not None:
-            config = Path(__file__).resolve().parents[1] / "en" / "book.json"
+            config = ROOT / "en" / "book.json"
             english_title = json.loads(config.read_text(encoding="utf-8"))["title"]
             verify_pdf(args.english_pdf, english_title)
             verify_cover(args.english_pdf, config.with_name("cover.jpg"))
+            verify_tables(args.english_pdf, config.parent)
             artifacts.append(args.english_pdf)
         if args.html is not None:
             verify_html(args.html, args.title)

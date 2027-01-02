@@ -26,6 +26,7 @@ state = Path(os.environ["FAKE_MDPRESS_STATE"])
 attempt = int(state.read_text(encoding="utf-8")) + 1 if state.exists() else 1
 state.write_text(str(attempt), encoding="utf-8")
 print("editions:", sorted(name for name in ("LANGS.md", "README.md", "en") if Path(name).exists()))
+print("print style:", "break-inside: avoid" in Path("README.md").read_text(encoding="utf-8"))
 mode = os.environ["FAKE_MDPRESS_MODE"]
 
 if mode == "retry-success":
@@ -146,6 +147,8 @@ class BuildPdfTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("editions: ['README.md']", (self.logs / "attempt-1.log").read_text(encoding="utf-8"))
+        self.assertIn("print style: True", (self.logs / "attempt-1.log").read_text(encoding="utf-8"))
+        self.assertNotIn("<style>", (ROOT / "README.md").read_text(encoding="utf-8"))
 
     def test_double_failure_keeps_both_attempt_logs(self):
         result = self.run_builder("double-failure")

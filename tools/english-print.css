@@ -23,14 +23,16 @@
   .chapter-content :is(th, td) { line-height: 1.4; padding: .55em .7em; }
   /* Keep short case IDs such as M8 and F1 on one line. */
   .chapter-content :is(th, td):first-child { min-width: 3.25em; }
-  .chapter-content :is(tr, pre) { break-inside: avoid; }
+  .chapter-content :is(table, tr, pre) { break-inside: avoid; }
   .chapter-content :is(img, .mermaid-diagram, p:has(> img), p:has(+ table)) { break-after: avoid; }
   .chapter-content .mermaid-diagram svg { max-height: 180mm; }
-  .chapter-content p:has(> em:only-child) { font-size: .94em; color: #38516a; }
+  .chapter-content p.caption { font-size: .94em; color: #38516a; }
   body .chapter:not([id^="chapter-"]), body .chapter[id^="chapter-summary"] {
     break-before: auto;
   }
   body .chapter .chapter-title {
+    /* CJK fonts set the apostrophe in “Engineer’s” a full character wide. */
+    font-family: Arial, "Liberation Sans", sans-serif;
     break-after: avoid;
     text-wrap: balance;
     line-height: 1.19;

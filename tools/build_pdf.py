@@ -16,6 +16,7 @@ from pathlib import Path
 
 
 MAX_ATTEMPTS = 3
+PRINT_CSS = Path(__file__).with_name("chinese-print.css")
 
 
 def positive_float(value: str) -> float:
@@ -138,6 +139,9 @@ def single_edition():
         copy = Path(tmp) / "book"
         shutil.copytree(source, copy, ignore=shutil.ignore_patterns(
             "LANGS.md", "en", "_book", "dist", "node_modules", ".git", ".mdpress*", "mdpress-serve-*.tmp"))
+        # A custom_css setting would make mdPress drop its bundled book fonts.
+        with (copy / "README.md").open("a", encoding="utf-8") as readme:
+            readme.write(f"\n<style>\n{PRINT_CSS.read_text(encoding='utf-8')}</style>\n")
         yield copy
 
 
