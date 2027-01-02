@@ -1,6 +1,6 @@
 # AI 时代的软件工程
 
-**用编码智能体交付可靠的软件。** 当代码都由 AI 编写，软件工程师还需要做什么？本书沿软件生命周期，讲解怎样让编码智能体理解需求、独立验证、评测选型和安全发布。
+**用编码智能体交付可靠的软件。** 当代码都由 AI 编写，软件工程师还需要做什么？本书沿软件生命周期，讲解怎样让编码智能体理解需求，以及团队怎样独立验证、评测选型和安全发布。
 
 **[在线阅读](https://baohua.ai/books/ai_software_engineering_guide/)** · [English](https://baohua.ai/books/ai_software_engineering_guide/en/) · [全书目录（GitHub）](https://github.com/yeasy/ai_software_engineering_guide/blob/main/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/ai_software_engineering_guide/releases/latest/download/ai_software_engineering_guide-zh.pdf)
 
@@ -14,7 +14,7 @@
 
 **既然一眼就能看出来，为什么非得要返工呢？**
 
-现在写代码的工作完全可以交给[编码智能体](01_intro/README.md)，但是还需要工程师进行逐项检查，验证已经成为新的瓶颈。
+现在写代码的工作完全可以交给[编码智能体](01_intro/README.md)，但还需要工程师逐项检查，验证已经成为新的瓶颈。
 
 **当所有的代码都由 AI 编写，软件工程会发生哪些变化？**
 
@@ -33,17 +33,17 @@
 本书面向软件工程师、架构师和研发团队负责人，默认读者用过至少一种编码智能体。
 
 - **第一次读** · 从[第一章](01_intro/README.md)和[第二章](02_economics/README.md)开始，看清瓶颈转到了哪里、哪些成本变了，再按全书顺序读下去。
-- **在老系统里引入 AI** · 先读[第五章](05_legacy/README.md)，用特征测试固定现有行为，再结合新旧影子比对、确定性规则与智能体安全改造存量代码。
-- **被代码评审和页面返工拖慢** · 读[第七章](07_verification/README.md)，搭建分层验证漏斗、页面自查和风险分级评审，跟着[配套练习](appendix/practice.md)做一次验收。
+- **在老系统里引入 AI** · 先读[第五章](05_legacy/README.md)，用特征测试固定现有行为，再结合新旧影子比对、确定性规则与智能体，安全改造存量代码。
+- **被代码评审和页面返工拖慢** · 读[第七章](07_verification/README.md)，搭建分层验证漏斗，做好页面自查和风险分级评审，跟着[配套练习](appendix/practice.md)做一次验收。
 - **要为团队选模型或换模型** · 读[第九章](09_evals/README.md)，用项目里的真实历史任务构建轻量评测集，低风险完成迁移。
 - **负责智能体的权限、发布与团队治理** · 读[第六章](06_harness/README.md)的沙箱与提示注入，再读[第十章](10_operations/README.md)至[第十二章](12_organization/README.md)，划定发布、恢复、无人值守与组织分工的边界。
 
 ## 全书结构
 
-- **第一部分：范式倒置（第 1–2 章）** · 从[第一章](01_intro/README.md)看清瓶颈从写代码转向验证与理解，再在[第二章](02_economics/README.md)拆解零成本代码下的工程经济学与系统熵增。
-- **第二部分：意图与架构（第 3–5 章）** · 从[第三章](03_intent/README.md)把隐性知识写成可验证的意图，到[第四章](04_architecture/README.md)把约束写进代码库的模块边界、类型与仓库知识，再到[第五章](05_legacy/README.md)在存量系统中安全引入智能体。
-- **第三部分：约束与验证（第 6–9 章）** · 从[第六章](06_harness/README.md)把约束写进运行环境，到[第七章](07_verification/README.md)搭建分层验证与按风险评审，再到[第八章](08_multi_agent/README.md)多智能体并行集成，以及[第九章](09_evals/README.md)用真实任务评测与选型。
-- **第四部分：放手与组织（第 10–12 章）** · 从[第十章](10_operations/README.md)的渐进发布、AI 排障与误操作恢复，到[第十一章](11_autonomy/README.md)的渐进授权、无人值守与责任归属，最后在[第十二章](12_organization/README.md)贯通端到端交付并探讨研发组织演化与工程素养。
+- **第一部分：范式倒置（第 1–2 章）** · 看清瓶颈从写代码转向验证与理解（[第一章](01_intro/README.md)），拆解零成本代码下的工程经济学与系统熵增（[第二章](02_economics/README.md)）。
+- **第二部分：意图与架构（第 3–5 章）** · 把隐性知识写成可验证的意图（[第三章](03_intent/README.md)），把约束写进模块边界、类型与仓库知识（[第四章](04_architecture/README.md)），在存量系统中安全引入智能体（[第五章](05_legacy/README.md)）。
+- **第三部分：约束与验证（第 6–9 章）** · 把约束写进运行环境（[第六章](06_harness/README.md)），搭建分层验证、按风险评审（[第七章](07_verification/README.md)），集成多个智能体并行完成的改动（[第八章](08_multi_agent/README.md)），用真实任务评测与选型（[第九章](09_evals/README.md)）。
+- **第四部分：放手与组织（第 10–12 章）** · 做好渐进发布、AI 排障与误操作恢复（[第十章](10_operations/README.md)），落实渐进授权、无人值守与责任归属（[第十一章](11_autonomy/README.md)），贯通端到端交付，并探讨研发组织演化与工程素养（[第十二章](12_organization/README.md)）。
 - **附录** · 查阅[配套项目与练习索引](appendix/practice.md)、[术语表](appendix/glossary.md)和[参考文献](appendix/references.md)。
 
 ## 延伸阅读

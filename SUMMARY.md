@@ -43,7 +43,7 @@
 
 ## 第三部分：约束与验证
 
-- [第六章：Harness：把约束写进运行环境](06_harness/README.md)
+- [第六章：把约束写进运行环境（Harness）](06_harness/README.md)
   - [6.1 把关键规则写成必需检查](06_harness/6.1_checks_over_prompts.md)
   - [6.2 为智能体设计工具与反馈回路](06_harness/6.2_tools_loops.md)
   - [6.3 沙箱、凭据与提示注入防线](06_harness/6.3_sandbox_injection.md)
@@ -52,7 +52,7 @@
 
 - [第七章：分层验证与按风险评审](07_verification/README.md)
   - [7.1 人工评审为何失效](07_verification/7.1_review_crisis.md)
-  - [7.2 独立验收与防“自欺测试”](07_verification/7.2_independent_acceptance.md)
+  - [7.2 用独立验收防止“自欺测试”](07_verification/7.2_independent_acceptance.md)
   - [7.3 契约、影响分析与回归防线](07_verification/7.3_contracts_regression.md)
   - [7.4 页面视觉与交互验收](07_verification/7.4_ui_acceptance.md)
   - [7.5 按风险分级评审与变更证据包](07_verification/7.5_risk_review.md)
@@ -66,7 +66,7 @@
   - [本章小结](08_multi_agent/summary.md)
 
 - [第九章：用真实任务评测与选型](09_evals/README.md)
-  - [9.1 公开榜单只能粗筛，团队任务才算数](09_evals/9.1_benchmarks.md)
+  - [9.1 公开榜单只能粗筛，选型要看团队任务](09_evals/9.1_benchmarks.md)
   - [9.2 构建轻量、防泄露的团队评测集](09_evals/9.2_dataset.md)
   - [9.3 可靠评分与失败归因](09_evals/9.3_grading_diagnosis.md)
   - [9.4 对比实验与稳定性判断](09_evals/9.4_experiments.md)
@@ -76,7 +76,7 @@
 ## 第四部分：放手与组织
 
 - [第十章：发布、排障与误操作恢复](10_operations/README.md)
-  - [10.1 面向高速 AI 变更的渐进发布](10_operations/10.1_rollout.md)
+  - [10.1 用渐进发布应对频繁变更](10_operations/10.1_rollout.md)
   - [10.2 没人手写过代码，线上故障怎么查](10_operations/10.2_debugging.md)
   - [10.3 批量误操作的止血与选择性恢复](10_operations/10.3_recovery.md)
   - [10.4 把生产事故沉淀为工程防线](10_operations/10.4_incident_to_defense.md)

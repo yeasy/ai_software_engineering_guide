@@ -112,7 +112,7 @@
 
 53. [Addy Osmani，Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/)　[7.1](../07_verification/7.1_review_crisis.md)
 
-54. [Photoroom，The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory)　[PostgreSQL, Row-Level Locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)　[PostgreSQL, Serialization Failure Handling](https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html)　[7.2](../07_verification/7.2_independent_acceptance.md)　7.2 引用数据：部分 API 用户中断 24 分钟
+54. [Photoroom，The Good, the Bad, and the Ugly of Our Agentic Coding Factory](https://www.photoroom.com/inside-photoroom/the-good-the-bad-and-the-ugly-of-our-agentic-coding-factory)　[PostgreSQL, Row-Level Locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)　[PostgreSQL, Serialization Failure Handling](https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html)　[7.2](../07_verification/7.2_independent_acceptance.md)　7.2 引用数据：部分 API 用户的服务中断 24 分钟
 
 55. [PITest，Mutation Testing Basic Concepts](https://pitest.org/quickstart/basic_concepts/)　[7.2](../07_verification/7.2_independent_acceptance.md)
 

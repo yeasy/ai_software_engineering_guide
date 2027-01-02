@@ -11,7 +11,7 @@
 | AI 垃圾代码 | AI slop | 能通过眼前的测试，却难以维护的生成代码。常见问题有大段重复、逻辑过于复杂、特例过多。 | [2.3 节](../02_economics/2.3_entropy.md) |
 | 单一事实来源 | single source of truth | 每条业务规则或权威数据只在一处维护。其他模块从这里取得同一份定义。 | [2.4 节](../02_economics/2.4_abstraction.md) |
 | 架构决策记录 | architecture decision record (ADR) | 记录某项关键架构取舍的背景、决定、状态与后果的短文档，常附放弃的方案与复查条件。 | [3.2 节](../03_intent/3.2_design_adr.md) |
-| 规格驱动开发 | spec-driven development (SDD) | 先以可检验的行为规格与验收用例界定预期，再由规格推导实施计划、代码实现与测试的开发方式。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
+| 规格驱动开发 | spec-driven development (SDD) | 先用可检验的行为规格和验收用例写清预期结果，再据此制订实施计划、编写代码和测试的开发方式。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
 | 业务不变式 | business invariant | 无论操作顺序或实现方式如何变化，业务上必须始终成立的硬性条件。 | [3.3 节](../03_intent/3.3_spec_plan.md) |
 | 上下文腐化 | context rot | 随着上下文变长，模型利用其中相关信息的能力可能下降。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
 | 深模块 | deep module | 用简单的接口封装复杂实现和内部状态的模块。 | [4.1 节](../04_architecture/4.1_context_boundary.md) |
@@ -23,7 +23,7 @@
 | Harness 工程 | harness engineering | 在模型之外，为编码智能体设计工具、自动检查、反馈回路、沙箱权限、检查点与轨迹记录的工程实践。 | [第六章导读](../06_harness/README.md) |
 | 钩子 | hook | 运行环境在特定时机自动调用的程序。要阻止一次工具调用，检查必须在调用前完成。调用后再检查，可以发现问题，但操作已经发生。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
 | 架构适应度函数 | architectural fitness function | 衡量系统是否满足某项架构目标的检查或指标。例如，检查模块间的依赖方向是否符合约定。 | [6.1 节](../06_harness/6.1_checks_over_prompts.md) |
-| 模型上下文协议 | Model Context Protocol (MCP) | 将 AI 应用与外部数据源、业务工具以统一接口连接的开放协议。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
+| 模型上下文协议 | Model Context Protocol (MCP) | 用统一接口把 AI 应用连接到外部数据源和业务工具的开放协议。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
 | 反馈回路 | feedback loop | 智能体修改代码后运行检查，根据结果决定是继续修改，还是结束任务。达到预设的停止条件也要停下。 | [6.2 节](../06_harness/6.2_tools_loops.md) |
 | 提示注入 | prompt injection | 攻击者将恶意指令藏入外部资料、网页、注释或工具返回中，诱骗智能体偏离原任务的攻击方式。 | [6.3 节](../06_harness/6.3_sandbox_injection.md) |
 | 致命三要素 | lethal trifecta | 同一个智能体同时具备接触私密数据、读取不可信内容与对外发送信息三种能力的高危组合。 | [6.3 节](../06_harness/6.3_sandbox_injection.md) |
@@ -32,7 +32,7 @@
 | 变异测试 | mutation testing | 在代码副本中引入细小改动，检查原有测试能否发现由此造成的错误。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
 | 基于属性的测试 | property-based testing | 先写出应当成立的性质，再由测试框架生成输入或操作序列寻找反例。发现反例后，框架可以将其简化，方便复现。 | [7.2 节](../07_verification/7.2_independent_acceptance.md) |
 | 契约测试 | contract testing | 按同一份接口约定分别验证调用方和提供方，检查双方对请求和响应的理解是否一致。 | [7.3 节](../07_verification/7.3_contracts_regression.md) |
-| 视觉回归测试 | visual regression testing | 在固定视口、字体、数据与滚动状态下对比页面新图与基准图，捕捉意外布局与样式退化的测试。 | [7.4 节](../07_verification/7.4_ui_acceptance.md) |
+| 视觉回归测试 | visual regression testing | 在固定视口、字体、数据与滚动状态下截图，与基准截图对比，检查布局和样式是否意外退化。 | [7.4 节](../07_verification/7.4_ui_acceptance.md) |
 | 合并队列 | merge queue | 把最新主干、排在前面的改动和当前 PR 合成候选提交。必需检查通过后才允许合并。 | [8.4 节](../08_multi_agent/8.4_merge_queue.md) |
 | 留出集 | holdout set | 不参与调优、专门用来检查改进对其他任务是否也有效的一组题。 | [9.2 节](../09_evals/9.2_dataset.md) |
 | 模型裁判 | LLM-as-a-Judge | 使用大模型按评分细则自动评判开放式任务产出的方法，必须定期以人工标注校准偏差。 | [9.3 节](../09_evals/9.3_grading_diagnosis.md) |
