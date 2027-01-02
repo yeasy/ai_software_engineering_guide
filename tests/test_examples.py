@@ -73,7 +73,7 @@ for (const good of ['0', '199', '9007199254740991']) assert.equal(parse(good), N
             with self.subTest(edition=edition.name):
                 text = (edition / "09_evals/9.4_experiments.md").read_text(encoding="utf-8")
                 results = re.findall(r"^\| [甲乙AB] \| ([✓× ]+) \| ([✓× ]+) \| 3/6 \|$", text, re.M)
-                self.assertEqual(len(results), 2, "Keep the two models and their trial results in Table 9-3.")
+                self.assertEqual(len(results), 2, "Keep the two models and their trial results in Table 9-4.")
                 rates = runpy.run_path(str(edition / "examples/compare.py"))["pass_rates"]
                 for row, expected in zip(results, [(0.5, 0.5), (1, 0)]):
                     tasks = [[mark == "✓" for mark in cell.split()] for cell in row]
@@ -82,7 +82,17 @@ for (const good of ['0', '199', '9007199254740991']) assert.equal(parse(good), N
                     self.assertEqual(rates(tasks, 3), expected)
                 for k in (1, 3, 5):
                     self.assertIn(f"| {k} | {1 - 0.4**k:.1%} | {0.6**k:.1%} |", text,
-                                  "Recalculate Table 9-4 from independent trials with p = 0.6.")
+                                  "Recalculate Table 9-5 from independent trials with p = 0.6.")
+
+    def test_split_scores_match_the_table(self):
+        for edition in EDITIONS:
+            with self.subTest(edition=edition.name):
+                text = (edition / "09_evals/9.4_experiments.md").read_text(encoding="utf-8")
+                data = runpy.run_path(str(edition / "examples/compare.py"))
+                old, new = (data["split_scores"](data[name]) for name in ("OLD", "NEW"))
+                for (first_old, all_old), (first_new, all_new) in zip(old, new):
+                    self.assertIn(f"| {first_old} | {first_new} | {all_old} | {all_new} |", text,
+                                  "Update Table 9-3 to match the sample data.")
 
     def test_pairing_depends_on_task_ids_only(self):
         for edition in EDITIONS:

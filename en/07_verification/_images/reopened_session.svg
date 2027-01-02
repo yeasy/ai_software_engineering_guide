@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" width="720" height="364" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">After a document is reopened, a late draft from the old session overwrites the new one</title>
+<desc id="d">Time runs from top to bottom. The server has stored draft 8. Session A sends drafts 9 and 10, which are delayed by the network. The user reopens the document in session B, reads draft 8, and saves a new draft 9. Draft 10 from session A then arrives. The server compares only the numbers. Because 10 is greater than 9, old content from session A overwrites the new content from session B.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="364" fill="#FFFFFF"/>
+<path d="M130 52V352" fill="none" stroke="#C6C6C6" stroke-width="1.5"/>
+<path d="M290 52V352" fill="none" stroke="#C6C6C6" stroke-width="1.5"/>
+<path d="M430 52V352" fill="none" stroke="#C6C6C6" stroke-width="1.5"/>
+<rect x="70" y="8" width="120" height="44" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="130" y="34.9" font-size="14" text-anchor="middle" fill="#161616">Session A</text>
+<rect x="230" y="8" width="120" height="44" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="290" y="34.9" font-size="14" text-anchor="middle" fill="#161616">Session B</text>
+<rect x="370" y="8" width="120" height="44" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="430" y="34.9" font-size="14" text-anchor="middle" fill="#161616">Save service</text>
+<text x="634" y="35" font-size="13" font-weight="600" text-anchor="middle" fill="#161616">Stored on the server</text>
+<path d="M130 104L426 320" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<path d="M430 128L294 142" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M290 180L426 196" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<circle cx="130" cy="104" r="4" fill="#8D8D8D"/>
+<text x="116" y="109" font-size="14" text-anchor="end" fill="#161616">Send 9 and 10</text>
+<circle cx="290" cy="142" r="4" fill="#8D8D8D"/>
+<text x="278" y="139" font-size="14" text-anchor="end" fill="#161616" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Reopen</text>
+<circle cx="290" cy="180" r="4" fill="#8D8D8D"/>
+<text x="360" y="122" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">read draft 8</text>
+<text x="360" y="174" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">draft 9</text>
+<text x="252" y="282" font-size="13" text-anchor="middle" fill="#A2191F" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Draft 10 from A arrives late</text>
+<rect x="566" y="68" width="136" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="634" y="90.9" font-size="14" font-weight="600" text-anchor="middle" fill="#161616">Draft 8</text>
+<text x="634" y="110.9" font-size="13" text-anchor="middle" fill="#161616">from session A</text>
+<rect x="566" y="168" width="136" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="634" y="190.9" font-size="14" font-weight="600" text-anchor="middle" fill="#161616">Draft 9</text>
+<text x="634" y="210.9" font-size="13" text-anchor="middle" fill="#161616">new, from session B</text>
+<rect x="566" y="292" width="136" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="634" y="314.9" font-size="14" font-weight="600" text-anchor="middle" fill="#161616">Draft 10</text>
+<text x="634" y="334.9" font-size="13" text-anchor="middle" fill="#161616">new content lost</text>
+<path d="M430 196L566 196" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="498" y="187" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">9 &gt; 8, store</text>
+<path d="M430 320L566 320" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="498" y="311" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">10 &gt; 9, replace</text>
+<path d="M634 124L634 168" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M634 224L634 292" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+</svg>

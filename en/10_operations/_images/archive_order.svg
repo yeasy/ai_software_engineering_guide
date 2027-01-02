@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The same snapshot and current state, but a different order of upgrade and archive</title>
+<desc id="d">Both timelines start with a trial plan in last night’s snapshot and end with an Enterprise plan now. The job archives the tenant at the same moment in both. In case 1, the customer upgraded first, so the tenant was already on Enterprise when archived, and the archive was a mistake. In case 2, the tenant still qualified when archived and upgraded later, so the archive was correct.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="330" fill="#FFFFFF"/>
+<path d="M120 40V314" fill="none" stroke="#C6C6C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="120" y="28" font-size="14" font-weight="600" text-anchor="middle" fill="#161616">Last night’s snapshot</text>
+<path d="M360 40V314" fill="none" stroke="#C6C6C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="360" y="28" font-size="14" font-weight="600" text-anchor="middle" fill="#161616">Job archives tenant</text>
+<path d="M600 40V314" fill="none" stroke="#C6C6C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="600" y="28" font-size="14" font-weight="600" text-anchor="middle" fill="#161616">Now</text>
+<text x="24" y="74" font-size="14" font-weight="600" text-anchor="start" fill="#161616" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Case 1: upgraded, then archived</text>
+<path d="M120 116H240" stroke="#8D8D8D" stroke-width="8"/>
+<path d="M240 116H600" stroke="#4589FF" stroke-width="8"/>
+<circle cx="240" cy="116" r="7" fill="#FFFFFF" stroke="#4589FF" stroke-width="2"/>
+<text x="240" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#0043CE" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Upgrade</text>
+<rect x="352" y="108" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#FA4D56" stroke-width="2.5"/>
+<text x="110" y="121" font-size="13" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Trial</text>
+<text x="612" y="121" font-size="13" text-anchor="start" fill="#0043CE" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Enterprise</text>
+<rect x="242" y="136" width="236" height="34" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="360" y="157.7" font-size="13" text-anchor="middle" fill="#161616">Already on Enterprise: a mistake</text>
+<text x="24" y="204" font-size="14" font-weight="600" text-anchor="start" fill="#161616" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Case 2: archived, then upgraded</text>
+<path d="M120 246H480" stroke="#8D8D8D" stroke-width="8"/>
+<path d="M480 246H600" stroke="#4589FF" stroke-width="8"/>
+<circle cx="480" cy="246" r="7" fill="#FFFFFF" stroke="#4589FF" stroke-width="2"/>
+<text x="480" y="230" font-size="13" font-weight="600" text-anchor="middle" fill="#0043CE" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Upgrade</text>
+<rect x="352" y="238" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#8D8D8D" stroke-width="2.5"/>
+<text x="110" y="251" font-size="13" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Trial</text>
+<text x="612" y="251" font-size="13" text-anchor="start" fill="#0043CE" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Enterprise</text>
+<rect x="242" y="266" width="236" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="287.7" font-size="13" text-anchor="middle" fill="#161616">Still qualified: correct</text>
+</svg>
